@@ -71705,8 +71705,8 @@
   },
   "AmazonRDSFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonRDSFullAccess",
-    "latestVersionId": "v13",
-    "versionsCount": 13,
+    "latestVersionId": "v14",
+    "versionsCount": 14,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:52.000Z",
@@ -72396,10 +72396,97 @@
             }
           ]
         }
+      },
+      "v14": {
+        "createdDate": "2015-02-06T18:40:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "rds:*",
+                "application-autoscaling:DeleteScalingPolicy",
+                "application-autoscaling:DeregisterScalableTarget",
+                "application-autoscaling:DescribeScalableTargets",
+                "application-autoscaling:DescribeScalingActivities",
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-autoscaling:PutScalingPolicy",
+                "application-autoscaling:RegisterScalableTarget",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:PutMetricAlarm",
+                "cloudwatch:DeleteAlarms",
+                "cloudwatch:ListMetrics",
+                "cloudwatch:GetMetricData",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeCoipPools",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeLocalGatewayRouteTablePermissions",
+                "ec2:DescribeLocalGatewayRouteTables",
+                "ec2:DescribeLocalGatewayRouteTableVpcAssociations",
+                "ec2:DescribeLocalGateways",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcs",
+                "ec2:GetCoipPoolUsage",
+                "sns:ListSubscriptions",
+                "sns:ListTopics",
+                "sns:Publish",
+                "logs:DescribeLogStreams",
+                "logs:GetLogEvents",
+                "outposts:GetOutpostInstanceTypes",
+                "devops-guru:GetResourceCollection"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "pi:*",
+              "Resource": [
+                "arn:aws:pi:*:*:metrics/rds/*",
+                "arn:aws:pi:*:*:perf-reports/rds/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": [
+                    "rds.amazonaws.com",
+                    "rds.application-autoscaling.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Action": [
+                "devops-guru:SearchInsights",
+                "devops-guru:ListAnomaliesForInsight"
+              ],
+              "Effect": "Allow",
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "devops-guru:ServiceNames": [
+                    "RDS"
+                  ]
+                },
+                "Null": {
+                  "devops-guru:ServiceNames": "false"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:52.000Z",
-    "lastUpdatedDate": "2023-04-14T12:27:01.000Z"
+    "lastUpdatedDate": "2023-08-17T23:00:17.000Z"
   },
   "AmazonRDSReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonRDSReadOnlyAccess",
@@ -430891,5 +430978,134 @@
     },
     "createdDate": "2023-08-15T23:41:34.000Z",
     "lastUpdatedDate": "2023-08-15T23:41:34.000Z"
+  },
+  "AWSEntityResolutionConsoleFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/AWSEntityResolutionConsoleFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-08-17T17:54:14.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "EntityResolutionAccess",
+              "Effect": "Allow",
+              "Action": [
+                "entityresolution:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GlueSourcesConsoleDisplay",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetSchema",
+                "glue:SearchTables",
+                "glue:GetSchemaByDefinition",
+                "glue:GetSchemaVersion",
+                "glue:GetSchemaVersionsDiff",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetTableVersion",
+                "glue:GetTableVersions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "S3BucketsConsoleDisplay",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "S3SourcesConsoleDisplay",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation",
+                "s3:ListBucketVersions",
+                "s3:GetBucketVersioning"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TaggingConsoleDisplay",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetTagKeys",
+                "tag:GetTagValues"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "KMSConsoleDisplay",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey",
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ListRolesToPickRoleForPassing",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListRoles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PassRoleToEntityResolutionService",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*entityresolution*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "entityresolution.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-08-17T17:54:14.000Z",
+    "lastUpdatedDate": "2023-08-17T17:54:14.000Z"
+  },
+  "AWSEntityResolutionConsoleReadOnlyAccess": {
+    "arn": "arn:aws:iam::aws:policy/AWSEntityResolutionConsoleReadOnlyAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-08-17T18:18:36.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "EntityResolutionRead",
+              "Effect": "Allow",
+              "Action": [
+                "entityresolution:Get*",
+                "entityresolution:List*"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-08-17T18:18:36.000Z",
+    "lastUpdatedDate": "2023-08-17T18:18:36.000Z"
   }
 }
