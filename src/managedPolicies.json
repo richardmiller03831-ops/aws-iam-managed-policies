@@ -431107,5 +431107,32 @@
     },
     "createdDate": "2023-08-17T18:18:36.000Z",
     "lastUpdatedDate": "2023-08-17T18:18:36.000Z"
+  },
+  "AWSArtifactServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSArtifactServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-08-21T20:27:31.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListAccounts",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeAccount",
+                "organizations:ListAWSServiceAccessForOrganization"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-08-21T20:27:31.000Z",
+    "lastUpdatedDate": "2023-08-21T20:27:31.000Z"
   }
 }
