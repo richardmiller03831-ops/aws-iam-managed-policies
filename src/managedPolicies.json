@@ -229123,8 +229123,8 @@
   },
   "AWSGlobalAcceleratorSLRPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSGlobalAcceleratorSLRPolicy",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v2": {
         "createdDate": "2019-09-06T17:50:26.000Z",
@@ -229503,10 +229503,77 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2019-04-05T19:39:13.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "EC2Action1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeRegions",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeAddresses"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2Action2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteSecurityGroup",
+                "ec2:AssignIpv6Addresses",
+                "ec2:UnassignIpv6Addresses"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/AWSServiceName": "GlobalAccelerator"
+                }
+              }
+            },
+            {
+              "Sid": "EC2Action3",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup",
+                "ec2:DescribeSecurityGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ElbAction1",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeTargetGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2Action4",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:network-interface/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-04-05T19:39:13.000Z",
-    "lastUpdatedDate": "2023-05-19T20:41:25.000Z"
+    "lastUpdatedDate": "2023-09-12T16:45:28.000Z"
   },
   "AmazonWorkMailEventsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonWorkMailEventsServiceRolePolicy",
@@ -440269,5 +440336,51 @@
     },
     "createdDate": "2023-09-11T23:38:22.000Z",
     "lastUpdatedDate": "2023-09-11T23:38:22.000Z"
+  },
+  "AmazonKeyspacesReadOnlyAccess_v2": {
+    "arn": "arn:aws:iam::aws:policy/AmazonKeyspacesReadOnlyAccess_v2",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-09-12T17:01:45.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cassandra:Select"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalableTargets",
+                "application-autoscaling:DescribeScalingActivities",
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-autoscaling:DescribeScheduledActions",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData",
+                "kms:DescribeKey",
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeVpcEndpoints"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-09-12T17:01:45.000Z",
+    "lastUpdatedDate": "2023-09-12T17:01:45.000Z"
   }
 }
