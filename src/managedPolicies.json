@@ -394226,8 +394226,8 @@
   },
   "AmazonNimbleStudio-StudioAdmin": {
     "arn": "arn:aws:iam::aws:policy/AmazonNimbleStudio-StudioAdmin",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2021-04-28T04:47:36.000Z",
@@ -394453,15 +394453,94 @@
           ],
           "Version": "2012-10-17"
         }
+      },
+      "v4": {
+        "createdDate": "2021-04-28T04:47:36.000Z",
+        "document": {
+          "Statement": [
+            {
+              "Sid": "StudioAdminFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "nimble:CreateStreamingSession",
+                "nimble:GetStreamingSession",
+                "nimble:StartStreamingSession",
+                "nimble:StopStreamingSession",
+                "nimble:CreateStreamingSessionStream",
+                "nimble:GetStreamingSessionStream",
+                "nimble:DeleteStreamingSession",
+                "nimble:ListStreamingSessionBackups",
+                "nimble:GetStreamingSessionBackup",
+                "nimble:ListEulas",
+                "nimble:ListEulaAcceptances",
+                "nimble:GetEula",
+                "nimble:AcceptEulas",
+                "nimble:ListStudioMembers",
+                "nimble:GetStudioMember",
+                "nimble:ListStreamingSessions",
+                "nimble:GetStreamingImage",
+                "nimble:ListStreamingImages",
+                "nimble:GetLaunchProfileInitialization",
+                "nimble:GetLaunchProfileDetails",
+                "nimble:GetFeatureMap",
+                "nimble:PutStudioLogEvents",
+                "nimble:ListLaunchProfiles",
+                "nimble:GetLaunchProfile",
+                "nimble:GetLaunchProfileMember",
+                "nimble:ListLaunchProfileMembers",
+                "nimble:PutLaunchProfileMembers",
+                "nimble:UpdateLaunchProfileMember",
+                "nimble:DeleteLaunchProfileMember"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "sso-directory:DescribeUsers",
+                "sso-directory:SearchUsers",
+                "identitystore:DescribeUser",
+                "identitystore:ListUsers"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ds:CreateComputer",
+                "ds:DescribeDirectories",
+                "ec2:DescribeSubnets",
+                "ec2:CreateNetworkInterface",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DeleteNetworkInterface",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterfacePermission",
+                "ec2:DescribeSecurityGroups",
+                "fsx:DescribeFileSystems"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "nimble.amazonaws.com"
+                }
+              }
+            }
+          ],
+          "Version": "2012-10-17"
+        }
       }
     },
     "createdDate": "2021-04-28T04:47:36.000Z",
-    "lastUpdatedDate": "2022-12-20T19:25:22.000Z"
+    "lastUpdatedDate": "2023-09-22T17:40:41.000Z"
   },
   "AmazonNimbleStudio-StudioUser": {
     "arn": "arn:aws:iam::aws:policy/AmazonNimbleStudio-StudioUser",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2021-04-28T04:48:11.000Z",
@@ -394792,10 +394871,97 @@
           ],
           "Version": "2012-10-17"
         }
+      },
+      "v5": {
+        "createdDate": "2021-04-28T04:48:11.000Z",
+        "document": {
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ds:CreateComputer",
+                "ec2:DescribeSubnets",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DeleteNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterface",
+                "ec2:CreateNetworkInterface",
+                "ec2:DescribeSecurityGroups",
+                "fsx:DescribeFileSystems",
+                "ds:DescribeDirectories"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "nimble.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "sso-directory:DescribeUsers",
+                "sso-directory:SearchUsers",
+                "identitystore:DescribeUser",
+                "identitystore:ListUsers"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "nimble:ListLaunchProfiles"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "nimble:requesterPrincipalId": "${nimble:principalId}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "nimble:ListStudioMembers",
+                "nimble:GetStudioMember",
+                "nimble:ListEulas",
+                "nimble:ListEulaAcceptances",
+                "nimble:GetFeatureMap",
+                "nimble:PutStudioLogEvents"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "nimble:DeleteStreamingSession",
+                "nimble:GetStreamingSession",
+                "nimble:StartStreamingSession",
+                "nimble:StopStreamingSession",
+                "nimble:CreateStreamingSessionStream",
+                "nimble:GetStreamingSessionStream",
+                "nimble:ListStreamingSessions",
+                "nimble:ListStreamingSessionBackups",
+                "nimble:GetStreamingSessionBackup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "nimble:ownedBy": "${nimble:requesterPrincipalId}"
+                }
+              }
+            }
+          ],
+          "Version": "2012-10-17"
+        }
       }
     },
     "createdDate": "2021-04-28T04:48:11.000Z",
-    "lastUpdatedDate": "2022-12-20T19:31:23.000Z"
+    "lastUpdatedDate": "2023-09-22T17:45:14.000Z"
   },
   "AmazonLookoutEquipmentReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonLookoutEquipmentReadOnlyAccess",
@@ -421969,8 +422135,8 @@
   },
   "AmazonInspector2ReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonInspector2ReadOnlyAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2022-01-21T14:45:14.000Z",
@@ -422128,10 +422294,36 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2022-01-21T14:45:14.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListDelegatedAdministrators",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:DescribeOrganizationalUnit",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "inspector2:BatchGet*",
+                "inspector2:List*",
+                "inspector2:Describe*",
+                "inspector2:Get*",
+                "inspector2:Search*",
+                "codeguru-security:BatchGetFindings",
+                "codeguru-security:GetAccountConfiguration"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-01-21T14:45:14.000Z",
-    "lastUpdatedDate": "2023-06-23T20:12:39.000Z"
+    "lastUpdatedDate": "2023-09-22T20:56:53.000Z"
   },
   "AWSBackupServiceRolePolicyForS3Restore": {
     "arn": "arn:aws:iam::aws:policy/AWSBackupServiceRolePolicyForS3Restore",
@@ -446888,5 +447080,764 @@
     },
     "createdDate": "2023-09-13T07:38:26.000Z",
     "lastUpdatedDate": "2023-09-13T07:38:26.000Z"
+  },
+  "AmazonDataZoneFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonDataZoneFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-09-22T20:06:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "datazone:*"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey",
+                "kms:ListAliases",
+                "iam:ListRoles",
+                "sso:DescribeRegisteredRegions",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "arn:aws:s3:::*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "s3:CreateBucket",
+              "Resource": "arn:aws:s3:::amazon-datazone*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ram:CreateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "ram:RequestedResourceType": "datazone:Domain"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ram:DeleteResourceShare",
+                "ram:AssociateResourceShare",
+                "ram:DisassociateResourceShare",
+                "ram:RejectResourceShareInvitation"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:ResourceShareName": [
+                    "DataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ram:GetResourceShares",
+                "ram:GetResourceShareInvitations",
+                "ram:GetResourceShareAssociations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonDataZone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:passedToService": "datazone.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-09-22T20:06:52.000Z",
+    "lastUpdatedDate": "2023-09-22T20:06:52.000Z"
+  },
+  "AmazonDataZoneRedshiftManageAccessRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/service-role/AmazonDataZoneRedshiftManageAccessRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-09-22T20:15:14.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "redshift-data:BatchExecuteStatement",
+                "redshift-data:DescribeTable",
+                "redshift-data:ExecuteStatement",
+                "redshift-data:ListTables",
+                "redshift-data:ListSchemas",
+                "redshift-data:ListDatabases"
+              ],
+              "Resource": [
+                "arn:aws:redshift-serverless:*:*:workgroup/*",
+                "arn:aws:redshift:*:*:cluster:*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "secretsmanager:ListSecrets",
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "redshift-serverless:GetWorkgroup",
+              "Resource": [
+                "arn:aws:redshift-serverless:*:*:workgroup/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "redshift-serverless:GetNamespace",
+              "Resource": [
+                "arn:aws:redshift-serverless:*:*:namespace/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "redshift-data:DescribeStatement",
+                "redshift-data:GetStatementResult",
+                "redshift:DescribeClusters"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "redshift:AuthorizeDataShare",
+                "redshift:DescribeDataShares"
+              ],
+              "Resource": [
+                "arn:aws:redshift:*:*:datashare:*/datazone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "redshift:AssociateDataShareConsumer",
+              "Resource": "arn:aws:redshift:*:*:datashare:*/datazone*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceOrgID": "${aws:PrincipalOrgID}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-09-22T20:15:14.000Z",
+    "lastUpdatedDate": "2023-09-22T20:15:14.000Z"
+  },
+  "AmazonDataZoneRedshiftGlueProvisioningPolicy": {
+    "arn": "arn:aws:iam::aws:policy/AmazonDataZoneRedshiftGlueProvisioningPolicy",
+    "latestVersionId": "v2",
+    "versionsCount": 2,
+    "versions": {
+      "v2": {
+        "createdDate": "2023-09-22T20:19:54.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonDataZonePermissionsToCreateEnvironmentRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateRole",
+                "iam:DetachRolePolicy",
+                "iam:DeleteRolePolicy",
+                "iam:AttachRolePolicy",
+                "iam:PutRolePolicy"
+              ],
+              "Resource": "arn:aws:iam::*:role/datazone*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PermissionsBoundary": "arn:aws:iam::aws:policy/AmazonDataZoneEnvironmentRolePermissionsBoundary",
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "glue.amazonaws.com",
+                    "lakeformation.amazonaws.com"
+                  ],
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZonePermissionsToManageCreatedEnvironmentRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteRole",
+                "iam:GetRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/datazone*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneCFStackCreationForEnvironments",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/DataZone*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": "AmazonDataZoneEnvironment"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneEnvironment": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneCFStackManagementForEnvironments",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DeleteStack",
+                "cloudformation:DescribeStacks",
+                "cloudformation:DescribeStackEvents"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/DataZone*"
+              ]
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentParameterValidation",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:GetDataLakeSettings",
+                "lakeformation:PutDataLakeSettings",
+                "lakeformation:RevokePermissions",
+                "lakeformation:ListPermissions",
+                "glue:CreateDatabase",
+                "glue:GetDatabase",
+                "athena:GetWorkGroup",
+                "logs:DescribeLogGroups",
+                "redshift-serverless:GetNamespace",
+                "redshift-serverless:GetWorkgroup",
+                "redshift:DescribeClusters",
+                "secretsmanager:ListSecrets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentLakeFormationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:RegisterResource",
+                "lakeformation:DeregisterResource",
+                "lakeformation:GrantPermissions",
+                "lakeformation:ListResources"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentGlueDeletePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:DeleteDatabase"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentAthenaDeletePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "athena:DeleteWorkGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentAthenaResourceCreation",
+              "Effect": "Allow",
+              "Action": [
+                "athena:CreateWorkGroup",
+                "athena:TagResource",
+                "iam:TagRole",
+                "iam:TagPolicy",
+                "logs:TagLogGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": "AmazonDataZoneEnvironment"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneEnvironment": "false"
+                },
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentLogGroupCreation",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:DeleteLogGroup"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:datazone-*",
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": "AmazonDataZoneEnvironment"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneEnvironment": "false"
+                },
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentLogGroupManagement",
+              "Action": [
+                "logs:PutRetentionPolicy"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:datazone-*",
+              "Effect": "Allow",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentIAMPolicyManagement",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeletePolicy",
+                "iam:CreatePolicy",
+                "iam:GetPolicy",
+                "iam:ListPolicyVersions"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:policy/datazone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentS3ValidationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets",
+                "s3:ListBucket"
+              ],
+              "Resource": "arn:aws:s3:::*"
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentKMSDecryptPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKey",
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneEnvironment": "false"
+                }
+              }
+            },
+            {
+              "Sid": "PermissionsToTagAmazonDataZoneEnvironmentGlueResources",
+              "Effect": "Allow",
+              "Action": [
+                "glue:TagResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": "AmazonDataZoneEnvironment"
+                },
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneEnvironment": "false"
+                }
+              }
+            },
+            {
+              "Sid": "PermissionsToGetAmazonDataZoneEnvironmentBlueprintTemplates",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "*",
+              "Condition": {
+                "StringNotEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-09-22T20:19:54.000Z",
+    "lastUpdatedDate": "2023-09-23T00:50:47.000Z"
+  },
+  "AmazonDataZoneGlueManageAccessRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/service-role/AmazonDataZoneGlueManageAccessRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-09-22T20:21:53.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateTable",
+                "glue:DeleteTable",
+                "glue:GetDatabases",
+                "glue:GetTables"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/*",
+                "arn:aws:glue:*:*:table/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:BatchGrantPermissions",
+                "lakeformation:BatchRevokePermissions",
+                "lakeformation:GrantPermissions",
+                "lakeformation:RevokePermissions",
+                "lakeformation:ListPermissions",
+                "lakeformation:GetResourceLFTags",
+                "glue:GetDatabase",
+                "glue:GetTable",
+                "organizations:DescribeOrganization",
+                "ram:GetResourceShareInvitations",
+                "ram:ListResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "glue:DeleteResourcePolicy",
+                "glue:PutResourcePolicy"
+              ],
+              "Resource": "arn:aws:glue:*:*:catalog",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ram:CreateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "ram:RequestedResourceType": [
+                    "glue:Table",
+                    "glue:Database",
+                    "glue:Catalog"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ram:AcceptResourceShareInvitation"
+              ],
+              "Resource": "arn:aws:ram:*:*:resource-share-invitation/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ram:AssociateResourceShare",
+                "ram:DeleteResourceShare",
+                "ram:DisassociateResourceShare",
+                "ram:GetResourceShares",
+                "ram:UpdateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:ResourceShareName": [
+                    "LakeFormation*"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/datazone:projectId": "proj-all"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-09-22T20:21:53.000Z",
+    "lastUpdatedDate": "2023-09-22T20:21:53.000Z"
+  },
+  "AmazonDataZoneFullUserAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonDataZoneFullUserAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-09-22T21:06:41.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "datazone:GetDomain",
+                "datazone:CreateFormType",
+                "datazone:GetFormType",
+                "datazone:SearchUserProfiles",
+                "datazone:SearchGroupProfiles",
+                "datazone:GetUserProfile",
+                "datazone:GetGroupProfile",
+                "datazone:DeleteFormType",
+                "datazone:CreateAssetType",
+                "datazone:GetAssetType",
+                "datazone:DeleteAssetType",
+                "datazone:CreateGlossary",
+                "datazone:GetGlossary",
+                "datazone:DeleteGlossary",
+                "datazone:UpdateGlossary",
+                "datazone:CreateGlossaryTerm",
+                "datazone:GetGlossaryTerm",
+                "datazone:DeleteGlossaryTerm",
+                "datazone:UpdateGlossaryTerm",
+                "datazone:CreateAsset",
+                "datazone:GetAsset",
+                "datazone:DeleteAsset",
+                "datazone:CreateAssetRevision",
+                "datazone:ListAssetRevisions",
+                "datazone:AcceptPredictions",
+                "datazone:RejectPredictions",
+                "datazone:Search",
+                "datazone:SearchTypes",
+                "datazone:CreateListingChangeSet",
+                "datazone:DeleteListing",
+                "datazone:SearchListings",
+                "datazone:GetListing",
+                "datazone:CreateDataSource",
+                "datazone:GetDataSource",
+                "datazone:DeleteDataSource",
+                "datazone:UpdateDataSource",
+                "datazone:ListDataSources",
+                "datazone:StartDataSourceRun",
+                "datazone:GetDataSourceRun",
+                "datazone:ListDataSourceRuns",
+                "datazone:ListDataSourceRunActivities",
+                "datazone:CreateEnvironmentBlueprint",
+                "datazone:GetEnvironmentBlueprint",
+                "datazone:DeleteEnvironmentBlueprint",
+                "datazone:UpdateEnvironmentBlueprint",
+                "datazone:ListEnvironmentBlueprints",
+                "datazone:CreateProject",
+                "datazone:UpdateProject",
+                "datazone:GetProject",
+                "datazone:DeleteProject",
+                "datazone:ListProjects",
+                "datazone:CreateProjectMembership",
+                "datazone:DeleteProjectMembership",
+                "datazone:ListProjectMemberships",
+                "datazone:CreateEnvironmentProfile",
+                "datazone:GetEnvironmentProfile",
+                "datazone:UpdateEnvironmentProfile",
+                "datazone:DeleteEnvironmentProfile",
+                "datazone:ListEnvironmentProfiles",
+                "datazone:CreateEnvironment",
+                "datazone:GetEnvironment",
+                "datazone:DeleteEnvironment",
+                "datazone:UpdateEnvironment",
+                "datazone:UpdateEnvironmentDeploymentStatus",
+                "datazone:ListEnvironments",
+                "datazone:ListAccountEnvironments",
+                "datazone:GetEnvironmentActionLink",
+                "datazone:GetEnvironmentCredentials",
+                "datazone:GetSubscriptionTarget",
+                "datazone:DeleteSubscriptionTarget",
+                "datazone:ListSubscriptionTargets",
+                "datazone:CreateSubscriptionRequest",
+                "datazone:AcceptSubscriptionRequest",
+                "datazone:UpdateSubscriptionRequest",
+                "datazone:ListWarehouseMetadata",
+                "datazone:RejectSubscriptionRequest",
+                "datazone:GetSubscriptionRequestDetails",
+                "datazone:ListSubscriptionRequests",
+                "datazone:DeleteSubscriptionRequest",
+                "datazone:GetSubscription",
+                "datazone:CancelSubscription",
+                "datazone:GetSubscriptionEligibility",
+                "datazone:ListSubscriptions",
+                "datazone:RevokeSubscription",
+                "datazone:CreateSubscriptionGrant",
+                "datazone:DeleteSubscriptionGrant",
+                "datazone:GetSubscriptionGrant",
+                "datazone:ListSubscriptionGrants",
+                "datazone:UpdateSubscriptionGrantStatus"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "ram:GetResourceShareAssociations",
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-09-22T21:06:41.000Z",
+    "lastUpdatedDate": "2023-09-22T21:06:41.000Z"
   }
 }
