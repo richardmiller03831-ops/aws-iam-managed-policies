@@ -132583,8 +132583,8 @@
   },
   "AmazonVPCCrossAccountNetworkInterfaceOperations": {
     "arn": "arn:aws:iam::aws:policy/AmazonVPCCrossAccountNetworkInterfaceOperations",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2017-07-18T20:47:16.000Z",
@@ -132778,10 +132778,70 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2017-07-18T20:47:16.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeRouteTables",
+                "ec2:CreateRoute",
+                "ec2:DeleteRoute",
+                "ec2:ReplaceRoute"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:CreateNetworkInterface",
+                "ec2:DeleteNetworkInterface",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterfacePermission",
+                "ec2:DescribeNetworkInterfacePermissions",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeRegions",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssignPrivateIpAddresses",
+                "ec2:UnassignPrivateIpAddresses"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssignIpv6Addresses",
+                "ec2:UnassignIpv6Addresses"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-07-18T20:47:16.000Z",
-    "lastUpdatedDate": "2020-06-16T14:16:49.000Z"
+    "lastUpdatedDate": "2023-09-25T15:12:17.000Z"
   },
   "AmazonSSMAutomationApproverAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSSMAutomationApproverAccess",
