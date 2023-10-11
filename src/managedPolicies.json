@@ -139454,8 +139454,8 @@
   },
   "AmazonECSServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonECSServiceRolePolicy",
-    "latestVersionId": "v9",
-    "versionsCount": 9,
+    "latestVersionId": "v10",
+    "versionsCount": 10,
     "versions": {
       "v1": {
         "createdDate": "2017-10-14T01:18:58.000Z",
@@ -140113,10 +140113,188 @@
             }
           ]
         }
+      },
+      "v10": {
+        "createdDate": "2017-10-14T01:18:58.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ECSTaskManagement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachNetworkInterface",
+                "ec2:CreateNetworkInterface",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DeleteNetworkInterfacePermission",
+                "ec2:Describe*",
+                "ec2:DetachNetworkInterface",
+                "elasticloadbalancing:DeregisterInstancesFromLoadBalancer",
+                "elasticloadbalancing:DeregisterTargets",
+                "elasticloadbalancing:Describe*",
+                "elasticloadbalancing:RegisterInstancesWithLoadBalancer",
+                "elasticloadbalancing:RegisterTargets",
+                "route53:ChangeResourceRecordSets",
+                "route53:CreateHealthCheck",
+                "route53:DeleteHealthCheck",
+                "route53:Get*",
+                "route53:List*",
+                "route53:UpdateHealthCheck",
+                "servicediscovery:DeregisterInstance",
+                "servicediscovery:Get*",
+                "servicediscovery:List*",
+                "servicediscovery:RegisterInstance",
+                "servicediscovery:UpdateInstanceCustomHealthStatus"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AutoScaling",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:Describe*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AutoScalingManagement",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:DeletePolicy",
+                "autoscaling:PutScalingPolicy",
+                "autoscaling:SetInstanceProtection",
+                "autoscaling:UpdateAutoScalingGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "autoscaling:ResourceTag/AmazonECSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AutoScalingPlanManagement",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling-plans:CreateScalingPlan",
+                "autoscaling-plans:DeleteScalingPlan",
+                "autoscaling-plans:DescribeScalingPlans"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CWAlarmManagement",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DeleteAlarms",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:PutMetricAlarm"
+              ],
+              "Resource": "arn:aws:cloudwatch:*:*:alarm:*"
+            },
+            {
+              "Sid": "ECSTagging",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*"
+            },
+            {
+              "Sid": "CWLogGroupManagement",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:DescribeLogGroups",
+                "logs:PutRetentionPolicy"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/ecs/*"
+            },
+            {
+              "Sid": "CWLogStreamManagement",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:DescribeLogStreams",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/ecs/*:log-stream:*"
+            },
+            {
+              "Sid": "ExecuteCommandSessionManagement",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeSessions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ExecuteCommand",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ecs:*:*:task/*",
+                "arn:aws:ssm:*:*:document/AmazonECS-ExecuteInteractiveCommand"
+              ]
+            },
+            {
+              "Sid": "CloudMapResourceCreation",
+              "Effect": "Allow",
+              "Action": [
+                "servicediscovery:CreateHttpNamespace",
+                "servicediscovery:CreateService"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonECSManaged"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CloudMapResourceTagging",
+              "Effect": "Allow",
+              "Action": "servicediscovery:TagResource",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AmazonECSManaged": "*"
+                }
+              }
+            },
+            {
+              "Sid": "CloudMapResourceDeletion",
+              "Effect": "Allow",
+              "Action": [
+                "servicediscovery:DeleteService"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonECSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "CloudMapResourceDiscovery",
+              "Effect": "Allow",
+              "Action": [
+                "servicediscovery:DiscoverInstances",
+                "servicediscovery:DiscoverInstancesRevision"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-10-14T01:18:58.000Z",
-    "lastUpdatedDate": "2022-10-14T18:10:03.000Z"
+    "lastUpdatedDate": "2023-10-10T16:57:39.000Z"
   },
   "AWSApplicationAutoscalingRDSClusterPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSApplicationAutoscalingRDSClusterPolicy",
@@ -237894,8 +238072,8 @@
   },
   "AWSAppMeshServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSAppMeshServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2019-06-03T18:30:51.000Z",
@@ -237936,10 +238114,35 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2019-06-03T18:30:51.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudMapServiceDiscovery",
+              "Effect": "Allow",
+              "Action": [
+                "servicediscovery:DiscoverInstances",
+                "servicediscovery:DiscoverInstancesRevision"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ACMCertificateVerification",
+              "Effect": "Allow",
+              "Action": [
+                "acm:DescribeCertificate"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-06-03T18:30:51.000Z",
-    "lastUpdatedDate": "2019-09-10T22:44:43.000Z"
+    "lastUpdatedDate": "2023-10-10T16:46:37.000Z"
   },
   "AWSResourceAccessManagerFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSResourceAccessManagerFullAccess",
