@@ -134255,8 +134255,8 @@
   },
   "AmazonElasticsearchServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonElasticsearchServiceRolePolicy",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2017-07-07T00:15:31.000Z",
@@ -134502,10 +134502,129 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2017-07-07T00:15:31.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Stmt1480452973134",
+              "Action": [
+                "ec2:CreateNetworkInterface",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "elasticloadbalancing:AddListenerCertificates",
+                "elasticloadbalancing:RemoveListenerCertificates"
+              ],
+              "Effect": "Allow",
+              "Resource": "*"
+            },
+            {
+              "Sid": "Stmt1480452973135",
+              "Effect": "Allow",
+              "Action": [
+                "acm:DescribeCertificate"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Stmt1480452973136",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/ES"
+                }
+              }
+            },
+            {
+              "Sid": "Stmt1480452973198",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint",
+                "ec2:ModifyVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:route-table/*"
+              ]
+            },
+            {
+              "Sid": "Stmt1480452973199",
+              "Effect": "Allow",
+              "Action": "ec2:CreateVpcEndpoint",
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/OpenSearchManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "Stmt1480452973200",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyVpcEndpoint",
+                "ec2:DeleteVpcEndpoints"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/OpenSearchManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "Stmt1480452973201",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcEndpoints"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Stmt1480452973149",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssignIpv6Addresses"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*"
+            },
+            {
+              "Sid": "Stmt1480452973150",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:UnAssignIpv6Addresses"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*"
+            },
+            {
+              "Sid": "Stmt1480452973202",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateVpcEndpoint"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-07-07T00:15:31.000Z",
-    "lastUpdatedDate": "2022-10-13T13:45:16.000Z"
+    "lastUpdatedDate": "2023-10-23T06:58:31.000Z"
   },
   "AmazonVPCCrossAccountNetworkInterfaceOperations": {
     "arn": "arn:aws:iam::aws:policy/AmazonVPCCrossAccountNetworkInterfaceOperations",
@@ -208923,8 +209042,8 @@
   },
   "AmazonConnectServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonConnectServiceLinkedRolePolicy",
-    "latestVersionId": "v10",
-    "versionsCount": 10,
+    "latestVersionId": "v11",
+    "versionsCount": 11,
     "versions": {
       "v1": {
         "createdDate": "2018-09-07T00:21:43.000Z",
@@ -209816,10 +209935,189 @@
             }
           ]
         }
+      },
+      "v11": {
+        "createdDate": "2018-09-07T00:21:43.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowConnectActions",
+              "Effect": "Allow",
+              "Action": [
+                "connect:*"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AllowDeleteSLR",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/connect.amazonaws.com/AWSServiceRoleForAmazonConnect_*"
+            },
+            {
+              "Sid": "AllowS3ObjectForConnectBucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectAcl",
+                "s3:PutObject",
+                "s3:PutObjectAcl",
+                "s3:DeleteObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-connect-*/*"
+              ]
+            },
+            {
+              "Sid": "AllowGetBucketMetadataForConnectBucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation",
+                "s3:GetBucketAcl"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-connect-*"
+              ]
+            },
+            {
+              "Sid": "AllowConnectLogGroupAccess",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:DescribeLogStreams",
+                "logs:PutLogEvents"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/connect/*:*"
+              ]
+            },
+            {
+              "Sid": "AllowListLexBotAccess",
+              "Effect": "Allow",
+              "Action": [
+                "lex:ListBots",
+                "lex:ListBotAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowCustomerProfilesForConnectDomain",
+              "Effect": "Allow",
+              "Action": [
+                "profile:SearchProfiles",
+                "profile:CreateProfile",
+                "profile:UpdateProfile",
+                "profile:AddProfileKey",
+                "profile:ListProfileObjectTypes",
+                "profile:ListCalculatedAttributeDefinitions"
+              ],
+              "Resource": "arn:aws:profile:*:*:domains/amazon-connect-*"
+            },
+            {
+              "Sid": "AllowReadPermissionForCustomerProfileObjects",
+              "Effect": "Allow",
+              "Action": [
+                "profile:ListProfileObjects",
+                "profile:GetProfileObjectType"
+              ],
+              "Resource": [
+                "arn:aws:profile:*:*:domains/amazon-connect-*/object-types/*"
+              ]
+            },
+            {
+              "Sid": "AllowListIntegrationForCustomerProfile",
+              "Effect": "Allow",
+              "Action": [
+                "profile:ListAccountIntegrations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadForCustomerProfileObjectTemplates",
+              "Effect": "Allow",
+              "Action": [
+                "profile:ListProfileObjectTypeTemplates",
+                "profile:GetProfileObjectTypeTemplate"
+              ],
+              "Resource": "arn:aws:profile:*:*:/templates*"
+            },
+            {
+              "Sid": "AllowWisdomForConnectEnabledTaggedResources",
+              "Effect": "Allow",
+              "Action": [
+                "wisdom:CreateContent",
+                "wisdom:DeleteContent",
+                "wisdom:CreateKnowledgeBase",
+                "wisdom:GetAssistant",
+                "wisdom:GetKnowledgeBase",
+                "wisdom:GetContent",
+                "wisdom:GetRecommendations",
+                "wisdom:GetSession",
+                "wisdom:NotifyRecommendationsReceived",
+                "wisdom:QueryAssistant",
+                "wisdom:StartContentUpload",
+                "wisdom:UpdateContent",
+                "wisdom:UntagResource",
+                "wisdom:TagResource",
+                "wisdom:CreateSession",
+                "wisdom:CreateQuickResponse",
+                "wisdom:GetQuickResponse",
+                "wisdom:SearchQuickResponses",
+                "wisdom:StartImportJob",
+                "wisdom:GetImportJob",
+                "wisdom:ListImportJobs",
+                "wisdom:ListQuickResponses",
+                "wisdom:UpdateQuickResponse",
+                "wisdom:DeleteQuickResponse"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonConnectEnabled": "True"
+                }
+              }
+            },
+            {
+              "Sid": "AllowListOperationForWisdom",
+              "Effect": "Allow",
+              "Action": [
+                "wisdom:ListAssistants",
+                "wisdom:ListKnowledgeBases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadCalculatedAttributesForProfile",
+              "Effect": "Allow",
+              "Action": [
+                "profile:GetCalculatedAttributeForProfile"
+              ],
+              "Resource": [
+                "arn:aws:profile:*:*:domains/amazon-connect-*/calculated-attributes/*"
+              ]
+            },
+            {
+              "Sid": "AllowPutMetricsForConnectNamespace",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/Connect"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-09-07T00:21:43.000Z",
-    "lastUpdatedDate": "2023-10-06T17:23:46.000Z"
+    "lastUpdatedDate": "2023-10-23T23:22:56.000Z"
   },
   "ElasticLoadBalancingReadOnly": {
     "arn": "arn:aws:iam::aws:policy/ElasticLoadBalancingReadOnly",
@@ -404097,8 +404395,8 @@
   },
   "AmazonOpenSearchServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonOpenSearchServiceRolePolicy",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2021-08-26T09:27:09.000Z",
@@ -404796,10 +405094,207 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2021-08-26T09:27:09.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Stmt1480452973134",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "Stmt1480452973145",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Stmt1480452973144",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*"
+              ]
+            },
+            {
+              "Sid": "Stmt1480452973165",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyNetworkInterfaceAttribute"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "Stmt1480452973149",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssignIpv6Addresses"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*"
+            },
+            {
+              "Sid": "Stmt1480452973150",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:UnAssignIpv6Addresses"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*"
+            },
+            {
+              "Sid": "Stmt1480452973154",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSecurityGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Stmt1480452973164",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSubnets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Stmt1480452973174",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcs"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Stmt1480452973184",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:AddListenerCertificates",
+                "elasticloadbalancing:RemoveListenerCertificates"
+              ],
+              "Resource": [
+                "arn:aws:elasticloadbalancing:*:*:listener/*"
+              ]
+            },
+            {
+              "Sid": "Stmt1480452973194",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*"
+              ]
+            },
+            {
+              "Sid": "Stmt1480452973195",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeTags"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Stmt1480452973196",
+              "Effect": "Allow",
+              "Action": [
+                "acm:DescribeCertificate"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Stmt1480452973197",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/ES"
+                }
+              }
+            },
+            {
+              "Sid": "Stmt1480452973198",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint",
+                "ec2:ModifyVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:route-table/*"
+              ]
+            },
+            {
+              "Sid": "Stmt1480452973199",
+              "Effect": "Allow",
+              "Action": "ec2:CreateVpcEndpoint",
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/OpenSearchManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "Stmt1480452973200",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyVpcEndpoint",
+                "ec2:DeleteVpcEndpoints"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/OpenSearchManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "Stmt1480452973201",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcEndpoints"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Stmt1480452973202",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateVpcEndpoint"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-08-26T09:27:09.000Z",
-    "lastUpdatedDate": "2022-10-13T14:05:59.000Z"
+    "lastUpdatedDate": "2023-10-23T07:07:31.000Z"
   },
   "AmazonOpenSearchServiceCognitoAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonOpenSearchServiceCognitoAccess",
@@ -431364,8 +431859,8 @@
   },
   "AmazonRDSPerformanceInsightsReadOnly": {
     "arn": "arn:aws:iam::aws:policy/AmazonRDSPerformanceInsightsReadOnly",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2022-04-05T00:02:08.000Z",
@@ -431477,10 +431972,84 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2022-04-05T00:02:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonRDSDescribeDBInstances",
+              "Effect": "Allow",
+              "Action": "rds:DescribeDBInstances",
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonRDSDescribeDBClusters",
+              "Effect": "Allow",
+              "Action": "rds:DescribeDBClusters",
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsDescribeDimensionKeys",
+              "Effect": "Allow",
+              "Action": "pi:DescribeDimensionKeys",
+              "Resource": "arn:aws:pi:*:*:metrics/rds/*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsGetDimensionKeyDetails",
+              "Effect": "Allow",
+              "Action": "pi:GetDimensionKeyDetails",
+              "Resource": "arn:aws:pi:*:*:metrics/rds/*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsGetResourceMetadata",
+              "Effect": "Allow",
+              "Action": "pi:GetResourceMetadata",
+              "Resource": "arn:aws:pi:*:*:metrics/rds/*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsGetResourceMetrics",
+              "Effect": "Allow",
+              "Action": "pi:GetResourceMetrics",
+              "Resource": "arn:aws:pi:*:*:metrics/rds/*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsListAvailableResourceDimensions",
+              "Effect": "Allow",
+              "Action": "pi:ListAvailableResourceDimensions",
+              "Resource": "arn:aws:pi:*:*:metrics/rds/*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsListAvailableResourceMetrics",
+              "Effect": "Allow",
+              "Action": "pi:ListAvailableResourceMetrics",
+              "Resource": "arn:aws:pi:*:*:metrics/rds/*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsGetPerformanceAnalysisReport",
+              "Effect": "Allow",
+              "Action": "pi:GetPerformanceAnalysisReport",
+              "Resource": "arn:aws:pi:*:*:perf-reports/rds/*/*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsListPerformanceAnalysisReports",
+              "Effect": "Allow",
+              "Action": "pi:ListPerformanceAnalysisReports",
+              "Resource": "arn:aws:pi:*:*:perf-reports/rds/*/*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsListTagsForResource",
+              "Effect": "Allow",
+              "Action": "pi:ListTagsForResource",
+              "Resource": "arn:aws:pi:*:*:*/rds/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-04-05T00:02:08.000Z",
-    "lastUpdatedDate": "2023-08-16T18:42:54.000Z"
+    "lastUpdatedDate": "2023-10-23T21:17:06.000Z"
   },
   "ROSAManageSubscription": {
     "arn": "arn:aws:iam::aws:policy/ROSAManageSubscription",
@@ -452632,8 +453201,8 @@
   },
   "AmazonRDSPerformanceInsightsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonRDSPerformanceInsightsFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-08-15T23:41:34.000Z",
@@ -452690,10 +453259,71 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-08-15T23:41:34.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonRDSPerformanceInsightsReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "pi:DescribeDimensionKeys",
+                "pi:GetDimensionKeyDetails",
+                "pi:GetResourceMetadata",
+                "pi:GetResourceMetrics",
+                "pi:ListAvailableResourceDimensions",
+                "pi:ListAvailableResourceMetrics"
+              ],
+              "Resource": "arn:aws:pi:*:*:metrics/rds/*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsAnalisysReportFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "pi:CreatePerformanceAnalysisReport",
+                "pi:GetPerformanceAnalysisReport",
+                "pi:ListPerformanceAnalysisReports",
+                "pi:DeletePerformanceAnalysisReport"
+              ],
+              "Resource": "arn:aws:pi:*:*:perf-reports/rds/*/*"
+            },
+            {
+              "Sid": "AmazonRDSPerformanceInsightsTaggingFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "pi:TagResource",
+                "pi:UntagResource",
+                "pi:ListTagsForResource"
+              ],
+              "Resource": "arn:aws:pi:*:*:*/rds/*"
+            },
+            {
+              "Sid": "AmazonRDSDescribeInstanceAccess",
+              "Effect": "Allow",
+              "Action": [
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBClusters"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonCloudWatchReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:ListMetrics",
+                "cloudwatch:GetMetricData"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-08-15T23:41:34.000Z",
-    "lastUpdatedDate": "2023-08-15T23:41:34.000Z"
+    "lastUpdatedDate": "2023-10-23T21:14:27.000Z"
   },
   "AWSEntityResolutionConsoleFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSEntityResolutionConsoleFullAccess",
