@@ -421995,8 +421995,8 @@
   },
   "AWSElasticDisasterRecoveryAgentInstallationPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSElasticDisasterRecoveryAgentInstallationPolicy",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2021-11-17T10:37:54.000Z",
@@ -422174,10 +422174,66 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2021-11-17T10:37:54.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "drs:GetAgentInstallationAssetsForDrs",
+                "drs:SendClientLogsForDrs",
+                "drs:SendClientMetricsForDrs",
+                "drs:CreateSourceServerForDrs",
+                "drs:CreateRecoveryInstanceForDrs",
+                "drs:DescribeRecoveryInstances",
+                "drs:CreateSourceNetwork"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "drs:TagResource",
+              "Resource": "arn:aws:drs:*:*:source-server/*",
+              "Condition": {
+                "StringEquals": {
+                  "drs:CreateAction": "CreateSourceServerForDrs"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "drs:TagResource",
+              "Resource": "arn:aws:drs:*:*:source-server/*",
+              "Condition": {
+                "StringEquals": {
+                  "drs:CreateAction": "CreateRecoveryInstanceForDrs"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "drs:TagResource",
+              "Resource": "arn:aws:drs:*:*:source-network/*",
+              "Condition": {
+                "StringEquals": {
+                  "drs:CreateAction": "CreateSourceNetwork"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "drs:IssueAgentCertificateForDrs",
+              "Resource": "arn:aws:drs:*:*:source-server/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-11-17T10:37:54.000Z",
-    "lastUpdatedDate": "2023-06-13T09:43:59.000Z"
+    "lastUpdatedDate": "2023-10-25T08:11:51.000Z"
   },
   "AWSElasticDisasterRecoveryFailbackPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSElasticDisasterRecoveryFailbackPolicy",
@@ -433486,8 +433542,8 @@
   },
   "AWSElasticDisasterRecoveryEc2InstancePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSElasticDisasterRecoveryEc2InstancePolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2022-05-26T12:30:18.000Z",
@@ -433672,10 +433728,87 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2022-05-26T12:30:18.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "drs:GetAgentInstallationAssetsForDrs",
+                "drs:SendClientLogsForDrs",
+                "drs:SendClientMetricsForDrs",
+                "drs:CreateSourceServerForDrs",
+                "drs:CreateSourceNetwork"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "drs:TagResource"
+              ],
+              "Resource": "arn:aws:drs:*:*:source-server/*",
+              "Condition": {
+                "StringEquals": {
+                  "drs:CreateAction": "CreateSourceServerForDrs"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "drs:TagResource"
+              ],
+              "Resource": "arn:aws:drs:*:*:source-network/*",
+              "Condition": {
+                "StringEquals": {
+                  "drs:CreateAction": "CreateSourceNetwork"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "drs:SendAgentMetricsForDrs",
+                "drs:SendAgentLogsForDrs",
+                "drs:UpdateAgentSourcePropertiesForDrs",
+                "drs:UpdateAgentReplicationInfoForDrs",
+                "drs:UpdateAgentConversionInfoForDrs",
+                "drs:GetAgentCommandForDrs",
+                "drs:GetAgentConfirmedResumeInfoForDrs",
+                "drs:GetAgentRuntimeConfigurationForDrs",
+                "drs:UpdateAgentBacklogForDrs",
+                "drs:GetAgentReplicationInfoForDrs"
+              ],
+              "Resource": "arn:aws:drs:*:*:source-server/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "sts:AssumeRole",
+                "sts:TagSession"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/DRSCrossAccountAgentAuthorizedRole_*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/SourceInstanceARN": "${ec2:SourceInstanceARN}"
+                },
+                "ForAnyValue:StringEquals": {
+                  "sts:TransitiveTagKeys": "SourceInstanceARN"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-05-26T12:30:18.000Z",
-    "lastUpdatedDate": "2023-06-13T16:30:14.000Z"
+    "lastUpdatedDate": "2023-10-25T08:19:46.000Z"
   },
   "AWSApplicationMigrationAgentPolicy_v2": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSApplicationMigrationAgentPolicy_v2",
