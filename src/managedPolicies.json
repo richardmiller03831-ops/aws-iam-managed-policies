@@ -274035,8 +274035,8 @@
   },
   "AWSQuickSightSageMakerPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSQuickSightSageMakerPolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2020-01-17T17:18:13.000Z",
@@ -274112,10 +274112,63 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2020-01-17T17:18:13.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SageMakerTransformJobAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeTransformJob",
+                "sagemaker:StopTransformJob",
+                "sagemaker:CreateTransformJob"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:transform-job/quicksight-auto-generated-*"
+            },
+            {
+              "Sid": "SageMakerModelReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:ListModels",
+                "sagemaker:DescribeModel"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "S3ObjectReadAccess",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": [
+                "arn:aws:s3:::quicksight-ml.*",
+                "arn:aws:s3:::sagemaker*"
+              ]
+            },
+            {
+              "Sid": "S3ObjectUpdateAccess",
+              "Effect": "Allow",
+              "Action": "s3:PutObject",
+              "Resource": "arn:aws:s3:::sagemaker*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "S3BucketReadAccess",
+              "Effect": "Allow",
+              "Action": "s3:ListBucket",
+              "Resource": "arn:aws:s3:::sagemaker*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-01-17T17:18:13.000Z",
-    "lastUpdatedDate": "2023-10-03T23:22:22.000Z"
+    "lastUpdatedDate": "2023-10-30T17:57:43.000Z"
   },
   "AmazonManagedBlockchainServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonManagedBlockchainServiceRolePolicy",
