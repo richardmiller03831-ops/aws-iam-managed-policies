@@ -123177,8 +123177,8 @@
   },
   "AmazonRekognitionReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonRekognitionReadOnlyAccess",
-    "latestVersionId": "v9",
-    "versionsCount": 9,
+    "latestVersionId": "v10",
+    "versionsCount": 10,
     "versions": {
       "v1": {
         "createdDate": "2016-11-30T14:58:06.000Z",
@@ -123517,10 +123517,60 @@
             }
           ]
         }
+      },
+      "v10": {
+        "createdDate": "2016-11-30T14:58:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonRekognitionReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "rekognition:CompareFaces",
+                "rekognition:DetectFaces",
+                "rekognition:DetectLabels",
+                "rekognition:ListCollections",
+                "rekognition:ListFaces",
+                "rekognition:SearchFaces",
+                "rekognition:SearchFacesByImage",
+                "rekognition:DetectText",
+                "rekognition:GetCelebrityInfo",
+                "rekognition:RecognizeCelebrities",
+                "rekognition:DetectModerationLabels",
+                "rekognition:GetLabelDetection",
+                "rekognition:GetFaceDetection",
+                "rekognition:GetContentModeration",
+                "rekognition:GetPersonTracking",
+                "rekognition:GetCelebrityRecognition",
+                "rekognition:GetFaceSearch",
+                "rekognition:GetTextDetection",
+                "rekognition:GetSegmentDetection",
+                "rekognition:DescribeStreamProcessor",
+                "rekognition:ListStreamProcessors",
+                "rekognition:DescribeProjects",
+                "rekognition:DescribeProjectVersions",
+                "rekognition:DetectCustomLabels",
+                "rekognition:DetectProtectiveEquipment",
+                "rekognition:ListTagsForResource",
+                "rekognition:ListDatasetEntries",
+                "rekognition:ListDatasetLabels",
+                "rekognition:DescribeDataset",
+                "rekognition:ListProjectPolicies",
+                "rekognition:ListUsers",
+                "rekognition:SearchUsers",
+                "rekognition:SearchUsersByImage",
+                "rekognition:GetMediaAnalysisJob",
+                "rekognition:ListMediaAnalysisJobs"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2016-11-30T14:58:06.000Z",
-    "lastUpdatedDate": "2023-07-24T19:04:30.000Z"
+    "lastUpdatedDate": "2023-11-08T18:30:22.000Z"
   },
   "AmazonAthenaFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonAthenaFullAccess",
@@ -410491,8 +410541,8 @@
   },
   "AmazonConnectCampaignsServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonConnectCampaignsServiceLinkedRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2021-09-23T20:54:26.000Z",
@@ -410508,10 +410558,33 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2021-09-23T20:54:26.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "connect-campaigns:ListCampaigns"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "connect:BatchPutContact",
+                "connect:StopContact"
+              ],
+              "Resource": "arn:aws:connect:*:*:instance/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-09-23T20:54:26.000Z",
-    "lastUpdatedDate": "2021-09-23T20:54:26.000Z"
+    "lastUpdatedDate": "2023-11-08T16:16:16.000Z"
   },
   "AmazonRedshiftQueryEditorV2FullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonRedshiftQueryEditorV2FullAccess",
@@ -433446,8 +433519,8 @@
   },
   "AWSIPAMServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSIPAMServiceRolePolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2021-11-30T19:08:11.000Z",
@@ -433563,10 +433636,56 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2021-11-30T19:08:11.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "IPAMDiscoveryDescribeActions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeByoipCidrs",
+                "ec2:DescribeIpv6Pools",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePublicIpv4Pools",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSecurityGroupRules",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpnConnections",
+                "ec2:GetIpamDiscoveredAccounts",
+                "ec2:GetIpamDiscoveredPublicAddresses",
+                "ec2:GetIpamDiscoveredResourceCidrs",
+                "globalaccelerator:ListAccelerators",
+                "globalaccelerator:ListByoipCidrs",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListDelegatedAdministrators"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchMetricsPublishActions",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/IPAM"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-11-30T19:08:11.000Z",
-    "lastUpdatedDate": "2023-11-01T16:27:52.000Z"
+    "lastUpdatedDate": "2023-11-08T19:05:45.000Z"
   },
   "AWSPrivateNetworksServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSPrivateNetworksServiceRolePolicy",
@@ -464629,5 +464748,87 @@
     },
     "createdDate": "2023-10-31T20:29:44.000Z",
     "lastUpdatedDate": "2023-10-31T20:29:44.000Z"
+  },
+  "AWSIAMIdentityCenterAllowListForIdentityContext": {
+    "arn": "arn:aws:iam::aws:policy/AWSIAMIdentityCenterAllowListForIdentityContext",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-08T15:21:33.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TrustedIdentityPropagation",
+              "Effect": "Deny",
+              "NotAction": [
+                "athena:BatchGetNamedQuery",
+                "athena:BatchGetPreparedStatement",
+                "athena:BatchGetQueryExecution",
+                "athena:CreateNamedQuery",
+                "athena:CreatePreparedStatement",
+                "athena:DeleteNamedQuery",
+                "athena:DeletePreparedStatement",
+                "athena:GetNamedQuery",
+                "athena:GetPreparedStatement",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults",
+                "athena:GetQueryResultsStream",
+                "athena:GetQueryRuntimeStatistics",
+                "athena:GetWorkGroup",
+                "athena:ListNamedQueries",
+                "athena:ListPreparedStatements",
+                "athena:ListQueryExecutions",
+                "athena:StartQueryExecution",
+                "athena:StopQueryExecution",
+                "athena:UpdateNamedQuery",
+                "athena:UpdatePreparedStatement",
+                "athena:GetDatabase",
+                "athena:GetDataCatalog",
+                "athena:GetTableMetadata",
+                "athena:ListDatabases",
+                "athena:ListDataCatalogs",
+                "athena:ListTableMetadata",
+                "athena:ListWorkGroups",
+                "elasticmapreduce:GetClusterSessionCredentials",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetTableVersions",
+                "glue:GetPartition",
+                "glue:GetPartitions",
+                "glue:BatchGetPartition",
+                "glue:GetColumnStatisticsForPartition",
+                "glue:GetColumnStatisticsForTable",
+                "glue:SearchTables",
+                "glue:CreateDatabase",
+                "glue:UpdateDatabase",
+                "glue:DeleteDatabase",
+                "glue:CreateTable",
+                "glue:DeleteTable",
+                "glue:BatchDeleteTable",
+                "glue:UpdateTable",
+                "glue:BatchCreatePartition",
+                "glue:CreatePartition",
+                "glue:DeletePartition",
+                "glue:BatchDeletePartition",
+                "glue:UpdatePartition",
+                "glue:BatchUpdatePartition",
+                "glue:DeleteColumnStatisticsForPartition",
+                "glue:DeleteColumnStatisticsForTable",
+                "glue:UpdateColumnStatisticsForPartition",
+                "glue:UpdateColumnStatisticsForTable",
+                "lakeformation:GetDataAccess"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-08T15:21:33.000Z",
+    "lastUpdatedDate": "2023-11-08T15:21:33.000Z"
   }
 }
