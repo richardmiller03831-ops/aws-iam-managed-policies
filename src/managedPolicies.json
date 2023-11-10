@@ -169539,8 +169539,8 @@
   },
   "AWSTrustedAdvisorServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSTrustedAdvisorServiceRolePolicy",
-    "latestVersionId": "v10",
-    "versionsCount": 10,
+    "latestVersionId": "v11",
+    "versionsCount": 11,
     "versions": {
       "v1": {
         "createdDate": "2018-02-22T21:24:25.000Z",
@@ -170456,10 +170456,115 @@
             }
           ]
         }
+      },
+      "v11": {
+        "createdDate": "2018-02-22T21:24:25.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TrustedAdvisorServiceRolePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:DescribeAccountLimits",
+                "autoscaling:DescribeAutoScalingGroups",
+                "autoscaling:DescribeLaunchConfigurations",
+                "ce:GetReservationPurchaseRecommendation",
+                "ce:GetSavingsPlansPurchaseRecommendation",
+                "cloudformation:DescribeAccountLimits",
+                "cloudformation:DescribeStacks",
+                "cloudformation:ListStacks",
+                "cloudfront:ListDistributions",
+                "cloudtrail:DescribeTrails",
+                "cloudtrail:GetTrailStatus",
+                "cloudwatch:GetMetricStatistics",
+                "dynamodb:DescribeLimits",
+                "dynamodb:DescribeTable",
+                "dynamodb:ListTables",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeReservedInstances",
+                "ec2:DescribeInstances",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeImages",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeRegions",
+                "ec2:DescribeReservedInstancesOfferings",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeVpnConnections",
+                "ec2:DescribeVpnGateways",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ecs:DescribeTaskDefinition",
+                "ecs:ListTaskDefinitions",
+                "elasticloadbalancing:DescribeAccountLimits",
+                "elasticloadbalancing:DescribeInstanceHealth",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeLoadBalancerPolicies",
+                "elasticloadbalancing:DescribeLoadBalancerPolicyTypes",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "iam:GenerateCredentialReport",
+                "iam:GetAccountPasswordPolicy",
+                "iam:GetAccountSummary",
+                "iam:GetCredentialReport",
+                "iam:GetServerCertificate",
+                "iam:ListServerCertificates",
+                "kinesis:DescribeLimits",
+                "kafka:ListClustersV2",
+                "kafka:ListNodes",
+                "rds:DescribeAccountAttributes",
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBEngineVersions",
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBParameterGroups",
+                "rds:DescribeDBParameters",
+                "rds:DescribeDBSecurityGroups",
+                "rds:DescribeDBSnapshots",
+                "rds:DescribeDBSubnetGroups",
+                "rds:DescribeEngineDefaultParameters",
+                "rds:DescribeEvents",
+                "rds:DescribeOptionGroupOptions",
+                "rds:DescribeOptionGroups",
+                "rds:DescribeOrderableDBInstanceOptions",
+                "rds:DescribeReservedDBInstances",
+                "rds:DescribeReservedDBInstancesOfferings",
+                "rds:ListTagsForResource",
+                "redshift:DescribeClusters",
+                "redshift:DescribeReservedNodeOfferings",
+                "redshift:DescribeReservedNodes",
+                "route53:GetAccountLimit",
+                "route53:GetHealthCheck",
+                "route53:GetHostedZone",
+                "route53:ListHealthChecks",
+                "route53:ListHostedZones",
+                "route53:ListHostedZonesByName",
+                "route53:ListResourceRecordSets",
+                "route53resolver:ListResolverEndpoints",
+                "route53resolver:ListResolverEndpointIpAddresses",
+                "s3:GetAccountPublicAccessBlock",
+                "s3:GetBucketAcl",
+                "s3:GetBucketPolicy",
+                "s3:GetBucketPolicyStatus",
+                "s3:GetBucketLocation",
+                "s3:GetBucketLogging",
+                "s3:GetBucketVersioning",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetLifecycleConfiguration",
+                "s3:ListBucket",
+                "s3:ListAllMyBuckets",
+                "ses:GetSendQuota",
+                "sqs:ListQueues"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-02-22T21:24:25.000Z",
-    "lastUpdatedDate": "2023-09-14T18:02:41.000Z"
+    "lastUpdatedDate": "2023-11-10T00:18:42.000Z"
   },
   "AmazonESCognitoAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonESCognitoAccess",
@@ -464830,5 +464935,125 @@
     },
     "createdDate": "2023-11-08T15:21:33.000Z",
     "lastUpdatedDate": "2023-11-08T15:21:33.000Z"
+  },
+  "CloudWatchApplicationSignalsServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudWatchApplicationSignalsServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-09T18:09:57.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "XRayPermission",
+              "Effect": "Allow",
+              "Action": [
+                "xray:GetServiceGraph"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CWLogsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "logs:StartQuery",
+                "logs:GetQueryResults"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/appsignals/eks:*",
+                "arn:aws:logs:*:*:log-group:/aws/appsignals/generic:*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CWMetricsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData",
+                "cloudwatch:ListMetrics"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "TagsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetResources"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-09T18:09:57.000Z",
+    "lastUpdatedDate": "2023-11-09T18:09:57.000Z"
+  },
+  "PartnerCentralAccountManagementUserRoleAssociation": {
+    "arn": "arn:aws:iam::aws:policy/PartnerCentralAccountManagementUserRoleAssociation",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-10T02:03:40.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PassPartnerCentralRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/PartnerCentralRoleFor*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "partnercentral-account-management.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "PartnerUserRoleAssociation",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListRoles",
+                "partnercentral-account-management:AssociatePartnerUser",
+                "partnercentral-account-management:DisassociatePartnerUser"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-10T02:03:40.000Z",
+    "lastUpdatedDate": "2023-11-10T02:03:40.000Z"
   }
 }
