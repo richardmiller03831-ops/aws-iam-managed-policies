@@ -214171,8 +214171,8 @@
   },
   "AWSKeyManagementServiceCustomKeyStoresServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSKeyManagementServiceCustomKeyStoresServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2018-11-14T20:10:53.000Z",
@@ -214194,10 +214194,34 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2018-11-14T20:10:53.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudhsm:Describe*",
+                "ec2:CreateNetworkInterface",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:CreateSecurityGroup",
+                "ec2:DescribeSecurityGroups",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:DeleteSecurityGroup",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeNetworkInterfaces"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-14T20:10:53.000Z",
-    "lastUpdatedDate": "2018-11-14T20:10:53.000Z"
+    "lastUpdatedDate": "2023-11-10T19:03:34.000Z"
   },
   "KafkaServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/KafkaServiceRolePolicy",
@@ -379974,8 +379998,8 @@
   },
   "AWSServiceCatalogAppRegistryFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSServiceCatalogAppRegistryFullAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2020-11-12T22:25:58.000Z",
@@ -380221,10 +380245,102 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2020-11-12T22:25:58.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AppRegistryUpdateStack",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:UpdateStack"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "servicecatalog-appregistry.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AppRegistryResourceGroupsIntegration",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:CreateGroup",
+                "resource-groups:DeleteGroup",
+                "resource-groups:GetGroup",
+                "resource-groups:GetTags",
+                "resource-groups:Tag",
+                "resource-groups:Untag",
+                "resource-groups:GetGroupConfiguration",
+                "resource-groups:AssociateResource",
+                "resource-groups:DisassociateResource"
+              ],
+              "Resource": "arn:aws:resource-groups:*:*:group/AWS_*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "servicecatalog-appregistry.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AppRegistryServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/servicecatalog-appregistry.amazonaws.com/AWSServiceRoleForAWSServiceCatalogAppRegistry*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "servicecatalog-appregistry.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AppRegistryOperations",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStacks",
+                "servicecatalog:CreateApplication",
+                "servicecatalog:GetApplication",
+                "servicecatalog:UpdateApplication",
+                "servicecatalog:DeleteApplication",
+                "servicecatalog:ListApplications",
+                "servicecatalog:AssociateResource",
+                "servicecatalog:DisassociateResource",
+                "servicecatalog:GetAssociatedResource",
+                "servicecatalog:ListAssociatedResources",
+                "servicecatalog:AssociateAttributeGroup",
+                "servicecatalog:DisassociateAttributeGroup",
+                "servicecatalog:ListAssociatedAttributeGroups",
+                "servicecatalog:CreateAttributeGroup",
+                "servicecatalog:UpdateAttributeGroup",
+                "servicecatalog:DeleteAttributeGroup",
+                "servicecatalog:GetAttributeGroup",
+                "servicecatalog:ListAttributeGroups",
+                "servicecatalog:SyncResource",
+                "servicecatalog:ListAttributeGroupsForApplication",
+                "servicecatalog:GetConfiguration",
+                "servicecatalog:PutConfiguration"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AppRegistryResourceTagging",
+              "Effect": "Allow",
+              "Action": [
+                "servicecatalog:ListTagsForResource",
+                "servicecatalog:UntagResource",
+                "servicecatalog:TagResource"
+              ],
+              "Resource": "arn:aws:servicecatalog:*:*:*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-11-12T22:25:58.000Z",
-    "lastUpdatedDate": "2022-11-17T18:13:10.000Z"
+    "lastUpdatedDate": "2023-11-10T17:06:21.000Z"
   },
   "AWSServiceCatalogAppRegistryReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSServiceCatalogAppRegistryReadOnlyAccess",
@@ -465055,5 +465171,115 @@
     },
     "createdDate": "2023-11-10T02:03:40.000Z",
     "lastUpdatedDate": "2023-11-10T02:03:40.000Z"
+  },
+  "AWSServiceRolePolicyForBackupRestoreTesting": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRolePolicyForBackupRestoreTesting",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-10T23:37:45.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "BackupActions",
+              "Effect": "Allow",
+              "Action": [
+                "backup:DescribeRestoreJob",
+                "backup:GetRecoveryPointRestoreMetadata",
+                "backup:ListBackupVaults",
+                "backup:ListProtectedResourcesByBackupVault",
+                "backup:ListRecoveryPointsByBackupVault",
+                "backup:ListTags",
+                "backup:StartRestoreJob"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IamPassRole",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "backup.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "DescribeActions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeTags",
+                "ec2:DescribeVolumes",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:DescribeMountTargets",
+                "fsx:DescribeFileSystems",
+                "fsx:DescribeVolumes",
+                "fsx:ListTagsForResource",
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBInstanceAutomatedBackups",
+                "rds:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DeleteActions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteVolume",
+                "ec2:TerminateInstances",
+                "elasticfilesystem:DeleteFilesystem",
+                "elasticfilesystem:DeleteMountTarget",
+                "rds:DeleteDBCluster",
+                "rds:DeleteDBInstance",
+                "fsx:DeleteFileSystem",
+                "fsx:DeleteVolume"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/awsbackup-restore-test": "false"
+                }
+              }
+            },
+            {
+              "Sid": "DdbDeleteActions",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:DeleteTable",
+                "dynamodb:DescribeTable"
+              ],
+              "Resource": "arn:aws:dynamodb:*:*:table/awsbackup-restore-test-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "S3DeleteActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:DeleteBucket",
+                "s3:GetLifecycleConfiguration",
+                "s3:PutLifecycleConfiguration"
+              ],
+              "Resource": "arn:aws:s3:::awsbackup-restore-test-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-10T23:37:45.000Z",
+    "lastUpdatedDate": "2023-11-10T23:37:45.000Z"
   }
 }
