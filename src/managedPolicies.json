@@ -168242,8 +168242,8 @@
   },
   "AWSApplicationAutoscalingSageMakerEndpointPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSApplicationAutoscalingSageMakerEndpointPolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2018-02-06T19:58:21.000Z",
@@ -168266,10 +168266,45 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2018-02-06T19:58:21.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SageMaker",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeEndpoint",
+                "sagemaker:DescribeEndpointConfig",
+                "sagemaker:DescribeInferenceComponent",
+                "sagemaker:UpdateEndpointWeightsAndCapacities",
+                "sagemaker:UpdateInferenceComponentRuntimeConfig",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "SageMakerCloudWatchUpdate",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricAlarm",
+                "cloudwatch:DeleteAlarms"
+              ],
+              "Resource": [
+                "arn:aws:cloudwatch:*:*:alarm:TargetTracking*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-02-06T19:58:21.000Z",
-    "lastUpdatedDate": "2018-02-06T19:58:21.000Z"
+    "lastUpdatedDate": "2023-11-13T18:52:34.000Z"
   },
   "AWSServiceCatalogAdminFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSServiceCatalogAdminFullAccess",
@@ -213643,8 +213678,8 @@
   },
   "AWSServiceRoleForIoTSiteWise": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForIoTSiteWise",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2018-11-14T19:19:17.000Z",
@@ -214122,10 +214157,65 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2018-11-14T19:19:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowSiteWiseReadGreenGrass",
+              "Effect": "Allow",
+              "Action": [
+                "greengrass:GetAssociatedRole",
+                "greengrass:GetCoreDefinition",
+                "greengrass:GetCoreDefinitionVersion",
+                "greengrass:GetGroup",
+                "greengrass:GetGroupVersion"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSiteWiseAccessLogGroup",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:DescribeLogGroups"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/iotsitewise*"
+            },
+            {
+              "Sid": "AllowSiteWiseAccessLog",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:DescribeLogStreams",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/iotsitewise*:log-stream:*"
+            },
+            {
+              "Sid": "AllowSiteWiseAccessSiteWiseManagedWorkspaceInTwinMaker",
+              "Effect": "Allow",
+              "Action": [
+                "iottwinmaker:GetWorkspace",
+                "iottwinmaker:ExecuteQuery"
+              ],
+              "Resource": "arn:aws:iottwinmaker:*:*:workspace/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "iottwinmaker:linkedServices": [
+                    "IOTSITEWISE"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-14T19:19:17.000Z",
-    "lastUpdatedDate": "2020-04-25T02:15:01.000Z"
+    "lastUpdatedDate": "2023-11-13T18:27:50.000Z"
   },
   "AWSResourceAccessManagerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSResourceAccessManagerServiceRolePolicy",
@@ -430982,8 +431072,8 @@
   },
   "AWSECRPullThroughCache_ServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSECRPullThroughCache_ServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2021-11-26T21:51:09.000Z",
@@ -431004,10 +431094,44 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2021-11-26T21:51:09.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ECR",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:GetAuthorizationToken",
+                "ecr:BatchCheckLayerAvailability",
+                "ecr:InitiateLayerUpload",
+                "ecr:UploadLayerPart",
+                "ecr:CompleteLayerUpload",
+                "ecr:PutImage"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SecretsManager",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:GetSecretValue"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:ecr-pullthroughcache/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-11-26T21:51:09.000Z",
-    "lastUpdatedDate": "2021-11-26T21:51:09.000Z"
+    "lastUpdatedDate": "2023-11-13T15:23:16.000Z"
   },
   "AmazonGrafanaRedshiftAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonGrafanaRedshiftAccess",
@@ -446067,8 +446191,8 @@
   },
   "AWSFaultInjectionSimulatorRDSAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorRDSAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-10-26T20:30:57.000Z",
@@ -446095,10 +446219,55 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-10-26T20:30:57.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowFailover",
+              "Effect": "Allow",
+              "Action": [
+                "rds:FailoverDBCluster"
+              ],
+              "Resource": [
+                "arn:aws:rds:*:*:cluster:*"
+              ]
+            },
+            {
+              "Sid": "AllowReboot",
+              "Effect": "Allow",
+              "Action": [
+                "rds:RebootDBInstance"
+              ],
+              "Resource": [
+                "arn:aws:rds:*:*:db:*"
+              ]
+            },
+            {
+              "Sid": "DescribeResources",
+              "Effect": "Allow",
+              "Action": [
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBInstances"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TargetResolutionByTags",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-10-26T20:30:57.000Z",
-    "lastUpdatedDate": "2022-10-26T20:30:57.000Z"
+    "lastUpdatedDate": "2023-11-13T16:23:29.000Z"
   },
   "AWSFaultInjectionSimulatorNetworkAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorNetworkAccess",
@@ -446184,8 +446353,8 @@
   },
   "AWSFaultInjectionSimulatorEKSAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorEKSAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2022-10-26T20:34:43.000Z",
@@ -446232,10 +446401,56 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2022-10-26T20:34:43.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DescribeInstances",
+              "Effect": "Allow",
+              "Action": "ec2:DescribeInstances",
+              "Resource": "*"
+            },
+            {
+              "Sid": "TerminateInstances",
+              "Effect": "Allow",
+              "Action": "ec2:TerminateInstances",
+              "Resource": "arn:aws:ec2:*:*:instance/*"
+            },
+            {
+              "Sid": "DescribeSubnets",
+              "Effect": "Allow",
+              "Action": "ec2:DescribeSubnets",
+              "Resource": "*"
+            },
+            {
+              "Sid": "DescribeCluster",
+              "Effect": "Allow",
+              "Action": "eks:DescribeCluster",
+              "Resource": "arn:aws:eks:*:*:cluster/*"
+            },
+            {
+              "Sid": "DescribeNodeGroup",
+              "Effect": "Allow",
+              "Action": "eks:DescribeNodegroup",
+              "Resource": "arn:aws:eks:*:*:nodegroup/*"
+            },
+            {
+              "Sid": "TargetResolutionByTags",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-10-26T20:34:43.000Z",
-    "lastUpdatedDate": "2023-06-01T10:59:09.000Z"
+    "lastUpdatedDate": "2023-11-13T16:44:51.000Z"
   },
   "AWSFaultInjectionSimulatorECSAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorECSAccess",
@@ -446340,8 +446555,8 @@
   },
   "AWSFaultInjectionSimulatorEC2Access": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorEC2Access",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v2": {
         "createdDate": "2023-06-02T23:01:50.000Z",
@@ -446448,10 +446663,69 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2022-10-26T20:39:26.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowEc2Actions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RebootInstances",
+                "ec2:SendSpotInstanceInterruptions",
+                "ec2:StartInstances",
+                "ec2:StopInstances",
+                "ec2:TerminateInstances",
+                "ec2:DescribeInstances"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*"
+            },
+            {
+              "Sid": "AllowEc2InstancesWithEncryptedEbsVolumes",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": [
+                "arn:aws:kms:*:*:key/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "ec2.*.amazonaws.com"
+                },
+                "Bool": {
+                  "kms:GrantIsForAWSResource": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSSMSendOnEc2",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:document/*"
+              ]
+            },
+            {
+              "Sid": "AllowSSMStopOnEc2",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CancelCommand",
+                "ssm:ListCommands"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-10-26T20:39:26.000Z",
-    "lastUpdatedDate": "2023-06-02T23:01:50.000Z"
+    "lastUpdatedDate": "2023-11-13T16:39:49.000Z"
   },
   "AWSResourceExplorerReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSResourceExplorerReadOnlyAccess",
@@ -465310,5 +465584,79 @@
     },
     "createdDate": "2023-11-13T00:01:23.000Z",
     "lastUpdatedDate": "2023-11-13T00:01:23.000Z"
+  },
+  "AWSIoTTwinMakerServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSIoTTwinMakerServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-13T18:59:42.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SiteWiseAssetReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iotsitewise:DescribeAsset"
+              ],
+              "Resource": [
+                "arn:aws:iotsitewise:*:*:asset/*"
+              ]
+            },
+            {
+              "Sid": "SiteWiseAssetModelReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iotsitewise:DescribeAssetModel"
+              ],
+              "Resource": [
+                "arn:aws:iotsitewise:*:*:asset-model/*"
+              ]
+            },
+            {
+              "Sid": "SiteWiseAssetModelAndAssetListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iotsitewise:ListAssets",
+                "iotsitewise:ListAssetModels"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "TwinMakerAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iottwinmaker:GetEntity",
+                "iottwinmaker:CreateEntity",
+                "iottwinmaker:UpdateEntity",
+                "iottwinmaker:DeleteEntity",
+                "iottwinmaker:ListEntities",
+                "iottwinmaker:GetComponentType",
+                "iottwinmaker:CreateComponentType",
+                "iottwinmaker:UpdateComponentType",
+                "iottwinmaker:DeleteComponentType",
+                "iottwinmaker:ListComponentTypes"
+              ],
+              "Resource": [
+                "arn:aws:iottwinmaker:*:*:workspace/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "iottwinmaker:linkedServices": [
+                    "IOTSITEWISE"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-13T18:59:42.000Z",
+    "lastUpdatedDate": "2023-11-13T18:59:42.000Z"
   }
 }
