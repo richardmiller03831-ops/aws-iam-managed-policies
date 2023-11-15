@@ -446729,8 +446729,8 @@
   },
   "AWSResourceExplorerReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSResourceExplorerReadOnlyAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-11-07T19:56:00.000Z",
@@ -446751,15 +446751,38 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-11-07T19:56:00.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ResourceExplorerReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "resource-explorer-2:Get*",
+                "resource-explorer-2:List*",
+                "resource-explorer-2:Search",
+                "resource-explorer-2:BatchGetView",
+                "ec2:DescribeRegions",
+                "ram:ListResources",
+                "ram:GetResourceShares",
+                "organizations:DescribeOrganization"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-11-07T19:56:00.000Z",
-    "lastUpdatedDate": "2022-11-07T19:56:00.000Z"
+    "lastUpdatedDate": "2023-11-14T16:43:41.000Z"
   },
   "AWSResourceExplorerFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSResourceExplorerFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-11-07T20:01:20.000Z",
@@ -446791,10 +446814,45 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-11-07T20:01:20.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ResourceExplorerConsoleFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "resource-explorer-2:*",
+                "ec2:DescribeRegions",
+                "ram:ListResources",
+                "ram:GetResourceShares",
+                "organizations:DescribeOrganization"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ResourceExplorerSLRAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "resource-explorer-2.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-11-07T20:01:20.000Z",
-    "lastUpdatedDate": "2022-11-07T20:01:20.000Z"
+    "lastUpdatedDate": "2023-11-14T16:53:46.000Z"
   },
   "AmazonWorkspacesPCAAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonWorkspacesPCAAccess",
@@ -465658,5 +465716,81 @@
     },
     "createdDate": "2023-11-13T18:59:42.000Z",
     "lastUpdatedDate": "2023-11-13T18:59:42.000Z"
+  },
+  "AWSResourceExplorerOrganizationsAccess": {
+    "arn": "arn:aws:iam::aws:policy/AWSResourceExplorerOrganizationsAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-14T17:01:12.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "resource-explorer-2:*",
+                "ec2:DescribeRegions",
+                "ram:ListResources",
+                "ram:GetResourceShares",
+                "organizations:ListAccounts",
+                "organizations:ListRoots",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListAccountsForParent",
+                "organizations:ListDelegatedAdministrators",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:DescribeOrganization"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ResourceExplorerGetSLRAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer"
+            },
+            {
+              "Sid": "ResourceExplorerCreateSLRAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "resource-explorer-2.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "OrganizationsAdministratorAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:EnableAWSServiceAccess",
+                "organizations:DisableAWSServiceAccess",
+                "organizations:RegisterDelegatedAdministrator",
+                "organizations:DeregisterDelegatedAdministrator"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": [
+                    "resource-explorer-2.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-14T17:01:12.000Z",
+    "lastUpdatedDate": "2023-11-14T17:01:12.000Z"
   }
 }
