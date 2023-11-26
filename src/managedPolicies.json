@@ -470383,8 +470383,8 @@
   },
   "AWSIAMIdentityCenterAllowListForIdentityContext": {
     "arn": "arn:aws:iam::aws:policy/AWSIAMIdentityCenterAllowListForIdentityContext",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-11-08T15:21:33.000Z",
@@ -470458,10 +470458,85 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-11-08T15:21:33.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TrustedIdentityPropagation",
+              "Effect": "Deny",
+              "NotAction": [
+                "athena:BatchGetNamedQuery",
+                "athena:BatchGetPreparedStatement",
+                "athena:BatchGetQueryExecution",
+                "athena:CreateNamedQuery",
+                "athena:CreatePreparedStatement",
+                "athena:DeleteNamedQuery",
+                "athena:DeletePreparedStatement",
+                "athena:GetNamedQuery",
+                "athena:GetPreparedStatement",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults",
+                "athena:GetQueryResultsStream",
+                "athena:GetQueryRuntimeStatistics",
+                "athena:GetWorkGroup",
+                "athena:ListNamedQueries",
+                "athena:ListPreparedStatements",
+                "athena:ListQueryExecutions",
+                "athena:StartQueryExecution",
+                "athena:StopQueryExecution",
+                "athena:UpdateNamedQuery",
+                "athena:UpdatePreparedStatement",
+                "athena:GetDatabase",
+                "athena:GetDataCatalog",
+                "athena:GetTableMetadata",
+                "athena:ListDatabases",
+                "athena:ListDataCatalogs",
+                "athena:ListTableMetadata",
+                "athena:ListWorkGroups",
+                "elasticmapreduce:GetClusterSessionCredentials",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetTableVersions",
+                "glue:GetPartition",
+                "glue:GetPartitions",
+                "glue:BatchGetPartition",
+                "glue:GetColumnStatisticsForPartition",
+                "glue:GetColumnStatisticsForTable",
+                "glue:SearchTables",
+                "glue:CreateDatabase",
+                "glue:UpdateDatabase",
+                "glue:DeleteDatabase",
+                "glue:CreateTable",
+                "glue:DeleteTable",
+                "glue:BatchDeleteTable",
+                "glue:UpdateTable",
+                "glue:BatchCreatePartition",
+                "glue:CreatePartition",
+                "glue:DeletePartition",
+                "glue:BatchDeletePartition",
+                "glue:UpdatePartition",
+                "glue:BatchUpdatePartition",
+                "glue:DeleteColumnStatisticsForPartition",
+                "glue:DeleteColumnStatisticsForTable",
+                "glue:UpdateColumnStatisticsForPartition",
+                "glue:UpdateColumnStatisticsForTable",
+                "lakeformation:GetDataAccess",
+                "s3:GetAccessGrantsInstanceForPrefix",
+                "s3:GetDataAccess"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-08T15:21:33.000Z",
-    "lastUpdatedDate": "2023-11-08T15:21:33.000Z"
+    "lastUpdatedDate": "2023-11-25T19:27:00.000Z"
   },
   "CloudWatchApplicationSignalsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudWatchApplicationSignalsServiceRolePolicy",
