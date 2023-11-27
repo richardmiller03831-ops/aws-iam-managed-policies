@@ -71895,8 +71895,8 @@
   },
   "CloudWatchLogsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:02.000Z",
@@ -71912,15 +71912,32 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2015-02-06T18:40:02.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatchLogsFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "logs:*",
+                "cloudwatch:GenerateQuery"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:02.000Z",
-    "lastUpdatedDate": "2015-02-06T18:40:02.000Z"
+    "lastUpdatedDate": "2023-11-26T18:12:09.000Z"
   },
   "CloudWatchLogsReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchLogsReadOnlyAccess",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:03.000Z",
@@ -72019,10 +72036,35 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2015-02-06T18:40:03.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatchLogsReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "logs:Describe*",
+                "logs:Get*",
+                "logs:List*",
+                "logs:StartQuery",
+                "logs:StopQuery",
+                "logs:TestMetricFilter",
+                "logs:FilterLogEvents",
+                "logs:StartLiveTail",
+                "logs:StopLiveTail",
+                "cloudwatch:GenerateQuery"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:03.000Z",
-    "lastUpdatedDate": "2023-06-06T17:16:08.000Z"
+    "lastUpdatedDate": "2023-11-26T18:11:33.000Z"
   },
   "AWSDirectConnectFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSDirectConnectFullAccess",
@@ -151698,8 +151740,8 @@
   },
   "AmazonGuardDutyServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonGuardDutyServiceRolePolicy",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2017-11-28T20:12:59.000Z",
@@ -152003,10 +152045,211 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2017-11-28T20:12:59.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GuardDutyGetDescribeListPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeImages",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeTransitGatewayAttachments",
+                "organizations:ListAccounts",
+                "organizations:DescribeAccount",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetEncryptionConfiguration",
+                "s3:GetBucketTagging",
+                "s3:GetAccountPublicAccessBlock",
+                "s3:ListAllMyBuckets",
+                "s3:GetBucketAcl",
+                "s3:GetBucketPolicy",
+                "s3:GetBucketPolicyStatus",
+                "lambda:GetFunctionConfiguration",
+                "lambda:ListTags",
+                "eks:ListClusters",
+                "eks:DescribeCluster",
+                "ec2:DescribeVpcEndpointServices",
+                "ec2:DescribeSecurityGroups",
+                "ecs:ListClusters",
+                "ecs:DescribeClusters"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GuardDutyCreateSLRPolicy",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "malware-protection.guardduty.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyCreateVpcEndpointPolicy",
+              "Effect": "Allow",
+              "Action": "ec2:CreateVpcEndpoint",
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyManaged"
+                },
+                "StringLike": {
+                  "ec2:VpceServiceName": [
+                    "com.amazonaws.*.guardduty-data",
+                    "com.amazonaws.*.guardduty-data-fips"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyModifyDeleteVpcEndpointPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyVpcEndpoint",
+                "ec2:DeleteVpcEndpoints"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/GuardDutyManaged": false
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyCreateModifyVpcEndpointNetworkPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint",
+                "ec2:ModifyVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:subnet/*"
+              ]
+            },
+            {
+              "Sid": "GuardDutyCreateTagsDuringVpcEndpointCreationPolicy",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateVpcEndpoint"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyManaged"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutySecurityGroupManagementPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:DeleteSecurityGroup"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/GuardDutyManaged": false
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyCreateSecurityGroupPolicy",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSecurityGroup",
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/GuardDutyManaged": "*"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyCreateSecurityGroupForVpcPolicy",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSecurityGroup",
+              "Resource": "arn:aws:ec2:*:*:vpc/*"
+            },
+            {
+              "Sid": "GuardDutyCreateTagsDuringSecurityGroupCreationPolicy",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateSecurityGroup"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyManaged"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyCreateEksAddonPolicy",
+              "Effect": "Allow",
+              "Action": "eks:CreateAddon",
+              "Resource": "arn:aws:eks:*:*:cluster/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyManaged"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyEksAddonManagementPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "eks:DeleteAddon",
+                "eks:UpdateAddon",
+                "eks:DescribeAddon"
+              ],
+              "Resource": "arn:aws:eks:*:*:addon/*/aws-guardduty-agent/*"
+            },
+            {
+              "Sid": "GuardDutyEksClusterTagResourcePolicy",
+              "Effect": "Allow",
+              "Action": "eks:TagResource",
+              "Resource": "arn:aws:eks:*:*:cluster/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyManaged"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyEcsPutAccountSettingsDefaultPolicy",
+              "Effect": "Allow",
+              "Action": "ecs:PutAccountSettingDefault",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ecs:account-setting": [
+                    "guardDutyActivate"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-11-28T20:12:59.000Z",
-    "lastUpdatedDate": "2023-03-08T19:59:16.000Z"
+    "lastUpdatedDate": "2023-11-26T22:03:45.000Z"
   },
   "AmazonGuardDutyReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonGuardDutyReadOnlyAccess",
@@ -183700,8 +183943,8 @@
   },
   "AmazonEKSWorkerNodePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v2": {
         "createdDate": "2022-03-21T22:39:36.000Z",
@@ -183747,10 +183990,35 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2018-05-27T21:09:01.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "WorkerNodePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVolumesModifications",
+                "ec2:DescribeVpcs",
+                "eks:DescribeCluster",
+                "eks-auth:AssumeRoleForPodIdentity"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-05-27T21:09:01.000Z",
-    "lastUpdatedDate": "2022-03-21T22:39:36.000Z"
+    "lastUpdatedDate": "2023-11-27T00:06:13.000Z"
   },
   "NeptuneReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/NeptuneReadOnlyAccess",
@@ -212990,8 +213258,8 @@
   },
   "ElasticLoadBalancingReadOnly": {
     "arn": "arn:aws:iam::aws:policy/ElasticLoadBalancingReadOnly",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2018-09-20T20:17:09.000Z",
@@ -213049,10 +213317,52 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2018-09-20T20:17:09.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Statement1",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:Describe*",
+                "elasticloadbalancing:Get*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Statement2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeClassicLinkInstances",
+                "ec2:DescribeSecurityGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Statement3",
+              "Effect": "Allow",
+              "Action": "arc-zonal-shift:GetManagedResource",
+              "Resource": "arn:aws:elasticloadbalancing:*:*:loadbalancer/*"
+            },
+            {
+              "Sid": "Statement4",
+              "Effect": "Allow",
+              "Action": [
+                "arc-zonal-shift:ListManagedResources",
+                "arc-zonal-shift:ListZonalShifts"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-09-20T20:17:09.000Z",
-    "lastUpdatedDate": "2022-11-29T01:44:23.000Z"
+    "lastUpdatedDate": "2023-11-26T18:15:46.000Z"
   },
   "ElasticLoadBalancingFullAccess": {
     "arn": "arn:aws:iam::aws:policy/ElasticLoadBalancingFullAccess",
@@ -214752,8 +215062,8 @@
   },
   "CloudTrailServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudTrailServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2018-10-24T21:21:44.000Z",
@@ -214825,10 +215135,78 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2018-10-24T21:21:44.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudTrailFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AwsOrgsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListAWSServiceAccessForOrganization"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AwsOrgsDelegatedAdminAccess",
+              "Effect": "Allow",
+              "Action": "organizations:ListDelegatedAdministrators",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": [
+                    "cloudtrail.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DeleteTableAccess",
+              "Effect": "Allow",
+              "Action": "glue:DeleteTable",
+              "Resource": [
+                "arn:*:glue:*:*:catalog",
+                "arn:*:glue:*:*:database/aws:cloudtrail",
+                "arn:*:glue:*:*:table/aws:cloudtrail/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "DeregisterResourceAccess",
+              "Effect": "Allow",
+              "Action": "lakeformation:DeregisterResource",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-10-24T21:21:44.000Z",
-    "lastUpdatedDate": "2022-11-03T20:35:01.000Z"
+    "lastUpdatedDate": "2023-11-27T01:18:10.000Z"
   },
   "AWSGreengrassReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSGreengrassReadOnlyAccess",
@@ -219821,8 +220199,8 @@
   },
   "AWSSecurityHubServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSSecurityHubServiceRolePolicy",
-    "latestVersionId": "v13",
-    "versionsCount": 13,
+    "latestVersionId": "v14",
+    "versionsCount": 14,
     "versions": {
       "v1": {
         "createdDate": "2018-11-27T23:47:51.000Z",
@@ -220444,10 +220822,95 @@
             }
           ]
         }
+      },
+      "v14": {
+        "createdDate": "2018-11-27T23:47:51.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SecurityHubServiceRolePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:DescribeTrails",
+                "cloudtrail:GetTrailStatus",
+                "cloudtrail:GetEventSelectors",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:DescribeAlarmsForMetric",
+                "logs:DescribeMetricFilters",
+                "sns:ListSubscriptionsByTopic",
+                "config:DescribeConfigurationRecorders",
+                "config:DescribeConfigurationRecorderStatus",
+                "config:DescribeConfigRules",
+                "config:DescribeConfigRuleEvaluationStatus",
+                "config:BatchGetResourceConfig",
+                "config:SelectResourceConfig",
+                "iam:GenerateCredentialReport",
+                "organizations:ListAccounts",
+                "config:PutEvaluations",
+                "tag:GetResources",
+                "iam:GetCredentialReport",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListChildren",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:DescribeOrganizationalUnit",
+                "securityhub:BatchDisableStandards",
+                "securityhub:BatchEnableStandards",
+                "securityhub:BatchUpdateStandardsControlAssociations",
+                "securityhub:BatchGetSecurityControls",
+                "securityhub:BatchGetStandardsControlAssociations",
+                "securityhub:CreateMembers",
+                "securityhub:DeleteMembers",
+                "securityhub:DescribeHub",
+                "securityhub:DescribeOrganizationConfiguration",
+                "securityhub:DescribeStandards",
+                "securityhub:DescribeStandardsControls",
+                "securityhub:DisassociateFromAdministratorAccount",
+                "securityhub:DisassociateMembers",
+                "securityhub:DisableSecurityHub",
+                "securityhub:EnableSecurityHub",
+                "securityhub:GetEnabledStandards",
+                "securityhub:ListStandardsControlAssociations",
+                "securityhub:ListSecurityControlDefinitions",
+                "securityhub:UpdateOrganizationConfiguration",
+                "securityhub:UpdateSecurityControl",
+                "securityhub:UpdateSecurityHubConfiguration",
+                "securityhub:UpdateStandardsControl"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SecurityHubServiceRoleConfigPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "config:PutConfigRule",
+                "config:DeleteConfigRule",
+                "config:GetComplianceDetailsByConfigRule"
+              ],
+              "Resource": "arn:aws:config:*:*:config-rule/aws-service-rule/*securityhub*"
+            },
+            {
+              "Sid": "SecurityHubServiceRoleOrganizationsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListDelegatedAdministrators"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": [
+                    "securityhub.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-27T23:47:51.000Z",
-    "lastUpdatedDate": "2023-11-07T00:53:28.000Z"
+    "lastUpdatedDate": "2023-11-27T03:46:47.000Z"
   },
   "AWSSecurityHubFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSSecurityHubFullAccess",
@@ -273673,8 +274136,8 @@
   },
   "IAMAccessAnalyzerReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/IAMAccessAnalyzerReadOnlyAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2019-12-02T17:12:53.000Z",
@@ -273708,10 +274171,30 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2019-12-02T17:12:53.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "IAMAccessAnalyzerReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "access-analyzer:CheckAccessNotGranted",
+                "access-analyzer:CheckNoNewAccess",
+                "access-analyzer:Get*",
+                "access-analyzer:List*",
+                "access-analyzer:ValidatePolicy"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-12-02T17:12:53.000Z",
-    "lastUpdatedDate": "2021-03-16T20:37:30.000Z"
+    "lastUpdatedDate": "2023-11-27T02:24:16.000Z"
   },
   "AccessAnalyzerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AccessAnalyzerServiceRolePolicy",
@@ -397263,8 +397746,8 @@
   },
   "AmazonPrometheusFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonPrometheusFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2020-12-15T18:10:46.000Z",
@@ -397280,10 +397763,54 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2020-12-15T18:10:46.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllPrometheusActions",
+              "Effect": "Allow",
+              "Action": [
+                "aps:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DescribeCluster",
+              "Effect": "Allow",
+              "Action": [
+                "eks:DescribeCluster",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "aps.amazonaws.com"
+                  ]
+                }
+              },
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/scraper.aps.amazonaws.com/AWSServiceRoleForAmazonPrometheusScraper*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "scraper.aps.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-12-15T18:10:46.000Z",
-    "lastUpdatedDate": "2020-12-15T18:10:46.000Z"
+    "lastUpdatedDate": "2023-11-26T20:16:13.000Z"
   },
   "AmazonPrometheusConsoleFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonPrometheusConsoleFullAccess",
@@ -454966,8 +455493,8 @@
   },
   "AmazonDetectiveInvestigatorAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonDetectiveInvestigatorAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2023-01-17T15:24:26.000Z",
@@ -455069,10 +455596,74 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2023-01-17T15:24:26.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DetectivePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "detective:BatchGetGraphMemberDatasources",
+                "detective:BatchGetMembershipDatasources",
+                "detective:DescribeOrganizationConfiguration",
+                "detective:GetFreeTrialEligibility",
+                "detective:GetGraphIngestState",
+                "detective:GetMembers",
+                "detective:GetPricingInformation",
+                "detective:GetUsageInformation",
+                "detective:ListDatasourcePackages",
+                "detective:ListGraphs",
+                "detective:ListHighDegreeEntities",
+                "detective:ListInvitations",
+                "detective:ListMembers",
+                "detective:ListOrganizationAdminAccount",
+                "detective:ListTagsForResource",
+                "detective:SearchGraph",
+                "detective:StartInvestigation",
+                "detective:GetInvestigation",
+                "detective:ListInvestigations",
+                "detective:UpdateInvestigationState",
+                "detective:ListIndicators",
+                "detective:InvokeAssistant"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "OrganizationsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GuardDutyPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "guardduty:ArchiveFindings",
+                "guardduty:GetFindings",
+                "guardduty:ListDetectors"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SecurityHubPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "securityHub:GetFindings"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-01-17T15:24:26.000Z",
-    "lastUpdatedDate": "2023-05-17T19:41:09.000Z"
+    "lastUpdatedDate": "2023-11-27T03:13:25.000Z"
   },
   "Ec2InstanceConnectEndpoint": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/Ec2InstanceConnectEndpoint",
@@ -471331,5 +471922,169 @@
     },
     "createdDate": "2023-11-20T15:18:32.000Z",
     "lastUpdatedDate": "2023-11-20T15:18:32.000Z"
+  },
+  "CostOptimizationHubServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/CostOptimizationHubServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-26T08:03:59.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AwsOrgsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListParents",
+                "organizations:DescribeOrganizationalUnit"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "CostExplorerAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ce:ListCostAllocationTags"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-26T08:03:59.000Z",
+    "lastUpdatedDate": "2023-11-26T08:03:59.000Z"
+  },
+  "AmazonPrometheusScraperServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonPrometheusScraperServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-26T14:19:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DeleteSLR",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/scraper.aps.amazonaws.com/AWSServiceRoleForAmazonPrometheusScraper*"
+            },
+            {
+              "Sid": "NetworkDiscovery",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ENIManagement",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AMPAgentlessScraper"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "TagManagement",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:*:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateNetworkInterface"
+                },
+                "Null": {
+                  "aws:RequestTag/AMPAgentlessScraper": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ENIUpdating",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteNetworkInterface",
+                "ec2:ModifyNetworkInterfaceAttribute"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "ec2:ResourceTag/AMPAgentlessScraper": "false"
+                }
+              }
+            },
+            {
+              "Sid": "EKSAccess",
+              "Effect": "Allow",
+              "Action": "eks:DescribeCluster",
+              "Resource": "arn:*:eks:*:*:cluster/*"
+            },
+            {
+              "Sid": "APSWriting",
+              "Effect": "Allow",
+              "Action": "aps:RemoteWrite",
+              "Resource": "arn:*:aps:*:*:workspace/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalAccount": "${aws:ResourceAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-26T14:19:52.000Z",
+    "lastUpdatedDate": "2023-11-26T14:19:52.000Z"
+  },
+  "AWSRepostSpaceSupportOperationsPolicy": {
+    "arn": "arn:aws:iam::aws:policy/AWSRepostSpaceSupportOperationsPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-26T21:52:15.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "RepostSpaceSupportOperations",
+              "Effect": "Allow",
+              "Action": [
+                "support:AddAttachmentsToSet",
+                "support:AddCommunicationToCase",
+                "support:CreateCase",
+                "support:DescribeCases",
+                "support:DescribeCommunications",
+                "support:ResolveCase"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-26T21:52:15.000Z",
+    "lastUpdatedDate": "2023-11-26T21:52:15.000Z"
   }
 }
