@@ -461698,8 +461698,8 @@
   },
   "AmazonSageMakerCanvasAIServicesAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerCanvasAIServicesAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2023-03-23T22:36:43.000Z",
@@ -461792,10 +461792,140 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2023-03-23T22:36:43.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Textract",
+              "Effect": "Allow",
+              "Action": [
+                "textract:AnalyzeDocument",
+                "textract:AnalyzeExpense",
+                "textract:AnalyzeID",
+                "textract:StartDocumentAnalysis",
+                "textract:StartExpenseAnalysis",
+                "textract:GetDocumentAnalysis",
+                "textract:GetExpenseAnalysis"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Rekognition",
+              "Effect": "Allow",
+              "Action": [
+                "rekognition:DetectLabels",
+                "rekognition:DetectText"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Comprehend",
+              "Effect": "Allow",
+              "Action": [
+                "comprehend:BatchDetectDominantLanguage",
+                "comprehend:BatchDetectEntities",
+                "comprehend:BatchDetectSentiment",
+                "comprehend:DetectPiiEntities",
+                "comprehend:DetectEntities",
+                "comprehend:DetectSentiment",
+                "comprehend:DetectDominantLanguage"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Bedrock",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:InvokeModel",
+                "bedrock:ListFoundationModels",
+                "bedrock:InvokeModelWithResponseStream"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateBedrockResourcesPermission",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:CreateModelCustomizationJob",
+                "bedrock:CreateProvisionedModelThroughput",
+                "bedrock:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:model-customization-job/*",
+                "arn:aws:bedrock:*:*:custom-model/*",
+                "arn:aws:bedrock:*:*:provisioned-model/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": [
+                    "SageMaker",
+                    "Canvas"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:RequestTag/SageMaker": "true",
+                  "aws:RequestTag/Canvas": "true",
+                  "aws:ResourceTag/SageMaker": "true",
+                  "aws:ResourceTag/Canvas": "true"
+                }
+              }
+            },
+            {
+              "Sid": "GetStopAndDeleteBedrockResourcesPermission",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetModelCustomizationJob",
+                "bedrock:GetCustomModel",
+                "bedrock:GetProvisionedModelThroughput",
+                "bedrock:StopModelCustomizationJob",
+                "bedrock:DeleteProvisionedModelThroughput"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:model-customization-job/*",
+                "arn:aws:bedrock:*:*:custom-model/*",
+                "arn:aws:bedrock:*:*:provisioned-model/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SageMaker": "true",
+                  "aws:ResourceTag/Canvas": "true"
+                }
+              }
+            },
+            {
+              "Sid": "FoundationModelPermission",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:CreateModelCustomizationJob"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*::foundation-model/*"
+              ]
+            },
+            {
+              "Sid": "BedrockFineTuningPassRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "bedrock.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-03-23T22:36:43.000Z",
-    "lastUpdatedDate": "2023-09-30T00:15:02.000Z"
+    "lastUpdatedDate": "2023-11-29T14:47:09.000Z"
   },
   "AWSServiceRoleForCodeWhispererPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForCodeWhispererPolicy",
@@ -476613,5 +476743,398 @@
     },
     "createdDate": "2023-11-28T16:00:24.000Z",
     "lastUpdatedDate": "2023-11-28T16:00:24.000Z"
+  },
+  "AWSServiceRoleForNeptuneGraphPolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForNeptuneGraphPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-29T14:03:36.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GraphMetrics",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/Neptune",
+                    "AWS/Usage"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "GraphLogGroup",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/neptune/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GraphLogEvents",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogStreams"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/neptune/*:log-stream:*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-29T14:03:36.000Z",
+    "lastUpdatedDate": "2023-11-29T14:03:36.000Z"
+  },
+  "AmazonSageMakerClusterInstanceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/AmazonSageMakerClusterInstanceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-29T15:11:26.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudwatchLogStreamPublishPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:PutLogEvents",
+                "logs:CreateLogStream",
+                "logs:DescribeLogStreams"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/sagemaker/Clusters/*:log-stream:*"
+              ]
+            },
+            {
+              "Sid": "CloudwatchLogGroupCreationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/sagemaker/Clusters/*"
+              ]
+            },
+            {
+              "Sid": "CloudwatchPutMetricDataAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "/aws/sagemaker/Clusters"
+                }
+              }
+            },
+            {
+              "Sid": "DataRetrievalFromS3BucketPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::sagemaker-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SSMConnectivityPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ssmmessages:CreateControlChannel",
+                "ssmmessages:CreateDataChannel",
+                "ssmmessages:OpenControlChannel",
+                "ssmmessages:OpenDataChannel"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-29T15:11:26.000Z",
+    "lastUpdatedDate": "2023-11-29T15:11:26.000Z"
+  },
+  "AWSZonalAutoshiftPracticeRunSLRPolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSZonalAutoshiftPracticeRunSLRPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-29T17:34:54.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "MonitoringPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarms",
+                "health:DescribeEvents"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ZonalShiftManagementPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "arc-zonal-shift:CancelZonalShift",
+                "arc-zonal-shift:GetManagedResource",
+                "arc-zonal-shift:StartZonalShift",
+                "arc-zonal-shift:UpdateZonalShift"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-29T17:34:54.000Z",
+    "lastUpdatedDate": "2023-11-29T17:34:54.000Z"
+  },
+  "AWSCleanRoomsMLReadOnlyAccess": {
+    "arn": "arn:aws:iam::aws:policy/AWSCleanRoomsMLReadOnlyAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-29T20:55:31.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CleanRoomsConsoleNavigation",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:GetCollaboration",
+                "cleanrooms:GetConfiguredAudienceModelAssociation",
+                "cleanrooms:GetMembership",
+                "cleanrooms:ListAnalysisTemplates",
+                "cleanrooms:ListCollaborationAnalysisTemplates",
+                "cleanrooms:ListCollaborationConfiguredAudienceModelAssociations",
+                "cleanrooms:ListCollaborations",
+                "cleanrooms:ListConfiguredTableAssociations",
+                "cleanrooms:ListConfiguredTables",
+                "cleanrooms:ListMembers",
+                "cleanrooms:ListMemberships",
+                "cleanrooms:ListProtectedQueries",
+                "cleanrooms:ListSchemas",
+                "cleanrooms:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CleanRoomsMLRead",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms-ml:Get*",
+                "cleanrooms-ml:List*"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-29T20:55:31.000Z",
+    "lastUpdatedDate": "2023-11-29T20:55:31.000Z"
+  },
+  "AWSCleanRoomsMLFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/AWSCleanRoomsMLFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-11-29T21:02:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CleanRoomsMLFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms-ml:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PassServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/cleanrooms-ml*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "cleanrooms-ml.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CleanRoomsConsoleNavigation",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:GetCollaboration",
+                "cleanrooms:GetConfiguredAudienceModelAssociation",
+                "cleanrooms:GetMembership",
+                "cleanrooms:ListAnalysisTemplates",
+                "cleanrooms:ListCollaborationAnalysisTemplates",
+                "cleanrooms:ListCollaborationConfiguredAudienceModelAssociations",
+                "cleanrooms:ListCollaborations",
+                "cleanrooms:ListConfiguredTableAssociations",
+                "cleanrooms:ListConfiguredTables",
+                "cleanrooms:ListMembers",
+                "cleanrooms:ListMemberships",
+                "cleanrooms:ListProtectedQueries",
+                "cleanrooms:ListSchemas",
+                "cleanrooms:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CollaborationMembershipCheck",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:ListMembers"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "cleanrooms-ml.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AssociateModels",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:CreateConfiguredAudienceModelAssociation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TagAssociations",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:TagResource"
+              ],
+              "Resource": "arn:aws:cleanrooms:*:*:membership/*/configuredaudiencemodelassociation/*"
+            },
+            {
+              "Sid": "ListRolesToPickServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListRoles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GetRoleAndListRolePoliciesToInspectServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:ListRolePolicies",
+                "iam:ListAttachedRolePolicies"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/cleanrooms-ml*",
+                "arn:aws:iam::*:role/role/cleanrooms-ml*"
+              ]
+            },
+            {
+              "Sid": "ListPoliciesToInspectServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListPolicies"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GetPolicyToInspectServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion"
+              ],
+              "Resource": "arn:aws:iam::*:policy/*cleanroomsml*"
+            },
+            {
+              "Sid": "ConsoleDisplayTables",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetPartition",
+                "glue:GetPartitions",
+                "glue:GetSchema",
+                "glue:GetSchemaVersion",
+                "glue:BatchGetPartition"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsolePickOutputBucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsolePickS3Location",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "arn:aws:s3:::*cleanrooms-ml*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-11-29T21:02:06.000Z",
+    "lastUpdatedDate": "2023-11-29T21:02:06.000Z"
   }
 }
