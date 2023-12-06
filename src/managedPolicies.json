@@ -73661,8 +73661,8 @@
   },
   "CloudWatchReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchReadOnlyAccess",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:01.000Z",
@@ -73872,10 +73872,60 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2015-02-06T18:40:01.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatchReadOnlyAccessPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalingPolicies",
+                "autoscaling:Describe*",
+                "cloudwatch:BatchGet*",
+                "cloudwatch:Describe*",
+                "cloudwatch:GenerateQuery",
+                "cloudwatch:Get*",
+                "cloudwatch:List*",
+                "logs:Get*",
+                "logs:List*",
+                "logs:StartQuery",
+                "logs:StopQuery",
+                "logs:Describe*",
+                "logs:TestMetricFilter",
+                "logs:FilterLogEvents",
+                "logs:StartLiveTail",
+                "logs:StopLiveTail",
+                "oam:ListSinks",
+                "sns:Get*",
+                "sns:List*",
+                "rum:BatchGet*",
+                "rum:Get*",
+                "rum:List*",
+                "synthetics:Describe*",
+                "synthetics:Get*",
+                "synthetics:List*",
+                "xray:BatchGet*",
+                "xray:Get*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "OAMReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "oam:ListAttachedLinks"
+              ],
+              "Resource": "arn:aws:oam:*:*:sink/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:01.000Z",
-    "lastUpdatedDate": "2023-09-14T11:15:56.000Z"
+    "lastUpdatedDate": "2023-12-05T19:24:15.000Z"
   },
   "CloudWatchLogsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess",
@@ -130348,8 +130398,8 @@
   },
   "AWSBatchServiceRole": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSBatchServiceRole",
-    "latestVersionId": "v12",
-    "versionsCount": 12,
+    "latestVersionId": "v13",
+    "versionsCount": 13,
     "versions": {
       "v2": {
         "createdDate": "2016-12-13T00:38:36.000Z",
@@ -131497,10 +131547,144 @@
             }
           ]
         }
+      },
+      "v13": {
+        "createdDate": "2016-12-06T19:36:24.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSBatchPolicyStatement1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeImages",
+                "ec2:DescribeImageAttribute",
+                "ec2:DescribeSpotInstanceRequests",
+                "ec2:DescribeSpotFleetInstances",
+                "ec2:DescribeSpotFleetRequests",
+                "ec2:DescribeSpotPriceHistory",
+                "ec2:DescribeSpotFleetRequestHistory",
+                "ec2:DescribeVpcClassicLink",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:CreateLaunchTemplate",
+                "ec2:DeleteLaunchTemplate",
+                "ec2:RequestSpotFleet",
+                "ec2:CancelSpotFleetRequests",
+                "ec2:ModifySpotFleetRequest",
+                "ec2:TerminateInstances",
+                "ec2:RunInstances",
+                "autoscaling:DescribeAccountLimits",
+                "autoscaling:DescribeAutoScalingGroups",
+                "autoscaling:DescribeLaunchConfigurations",
+                "autoscaling:DescribeAutoScalingInstances",
+                "autoscaling:DescribeScalingActivities",
+                "autoscaling:CreateLaunchConfiguration",
+                "autoscaling:CreateAutoScalingGroup",
+                "autoscaling:UpdateAutoScalingGroup",
+                "autoscaling:SetDesiredCapacity",
+                "autoscaling:DeleteLaunchConfiguration",
+                "autoscaling:DeleteAutoScalingGroup",
+                "autoscaling:CreateOrUpdateTags",
+                "autoscaling:SuspendProcesses",
+                "autoscaling:PutNotificationConfiguration",
+                "autoscaling:TerminateInstanceInAutoScalingGroup",
+                "ecs:DescribeClusters",
+                "ecs:DescribeContainerInstances",
+                "ecs:DescribeTaskDefinition",
+                "ecs:DescribeTasks",
+                "ecs:ListAccountSettings",
+                "ecs:ListClusters",
+                "ecs:ListContainerInstances",
+                "ecs:ListTaskDefinitionFamilies",
+                "ecs:ListTaskDefinitions",
+                "ecs:ListTasks",
+                "ecs:CreateCluster",
+                "ecs:DeleteCluster",
+                "ecs:RegisterTaskDefinition",
+                "ecs:DeregisterTaskDefinition",
+                "ecs:RunTask",
+                "ecs:StartTask",
+                "ecs:StopTask",
+                "ecs:UpdateContainerAgent",
+                "ecs:DeregisterContainerInstance",
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogGroups",
+                "iam:GetInstanceProfile",
+                "iam:GetRole"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement2",
+              "Effect": "Allow",
+              "Action": "ecs:TagResource",
+              "Resource": [
+                "arn:aws:ecs:*:*:task/*_Batch_*"
+              ]
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement3",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com",
+                    "ec2.amazonaws.com.cn",
+                    "ecs-tasks.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement4",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "spot.amazonaws.com",
+                    "spotfleet.amazonaws.com",
+                    "autoscaling.amazonaws.com",
+                    "ecs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement5",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "RunInstances"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2016-12-06T19:36:24.000Z",
-    "lastUpdatedDate": "2021-12-07T02:22:29.000Z"
+    "lastUpdatedDate": "2023-12-05T18:49:44.000Z"
   },
   "AWSQuicksightAthenaAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSQuicksightAthenaAccess",
@@ -410732,8 +410916,8 @@
   },
   "BatchServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/BatchServiceRolePolicy",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2021-03-10T06:55:36.000Z",
@@ -412157,10 +412341,272 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2021-03-10T06:55:36.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSBatchPolicyStatement1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeImages",
+                "ec2:DescribeImageAttribute",
+                "ec2:DescribeSpotInstanceRequests",
+                "ec2:DescribeSpotFleetInstances",
+                "ec2:DescribeSpotFleetRequests",
+                "ec2:DescribeSpotPriceHistory",
+                "ec2:DescribeSpotFleetRequestHistory",
+                "ec2:DescribeVpcClassicLink",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:RequestSpotFleet",
+                "autoscaling:DescribeAccountLimits",
+                "autoscaling:DescribeAutoScalingGroups",
+                "autoscaling:DescribeLaunchConfigurations",
+                "autoscaling:DescribeAutoScalingInstances",
+                "autoscaling:DescribeScalingActivities",
+                "eks:DescribeCluster",
+                "ecs:DescribeClusters",
+                "ecs:DescribeContainerInstances",
+                "ecs:DescribeTaskDefinition",
+                "ecs:DescribeTasks",
+                "ecs:ListClusters",
+                "ecs:ListContainerInstances",
+                "ecs:ListTaskDefinitionFamilies",
+                "ecs:ListTaskDefinitions",
+                "ecs:ListTasks",
+                "ecs:DeregisterTaskDefinition",
+                "ecs:TagResource",
+                "ecs:ListAccountSettings",
+                "logs:DescribeLogGroups",
+                "iam:GetInstanceProfile",
+                "iam:GetRole"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement2",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/batch/job*"
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement3",
+              "Effect": "Allow",
+              "Action": [
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/batch/job*:log-stream:*"
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement4",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:CreateOrUpdateTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AWSBatchServiceTag": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement5",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com",
+                    "ec2.amazonaws.com.cn",
+                    "ecs-tasks.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement6",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "spot.amazonaws.com",
+                    "spotfleet.amazonaws.com",
+                    "autoscaling.amazonaws.com",
+                    "ecs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement7",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateLaunchTemplate"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AWSBatchServiceTag": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement8",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:TerminateInstances",
+                "ec2:CancelSpotFleetRequests",
+                "ec2:ModifySpotFleetRequest",
+                "ec2:DeleteLaunchTemplate"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AWSBatchServiceTag": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement9",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:CreateLaunchConfiguration",
+                "autoscaling:DeleteLaunchConfiguration"
+              ],
+              "Resource": "arn:aws:autoscaling:*:*:launchConfiguration:*:launchConfigurationName/AWSBatch*"
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement10",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:CreateAutoScalingGroup",
+                "autoscaling:UpdateAutoScalingGroup",
+                "autoscaling:SetDesiredCapacity",
+                "autoscaling:DeleteAutoScalingGroup",
+                "autoscaling:SuspendProcesses",
+                "autoscaling:PutNotificationConfiguration",
+                "autoscaling:TerminateInstanceInAutoScalingGroup"
+              ],
+              "Resource": "arn:aws:autoscaling:*:*:autoScalingGroup:*:autoScalingGroupName/AWSBatch*"
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement11",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:DeleteCluster",
+                "ecs:DeregisterContainerInstance",
+                "ecs:RunTask",
+                "ecs:StartTask",
+                "ecs:StopTask"
+              ],
+              "Resource": "arn:aws:ecs:*:*:cluster/AWSBatch*"
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement12",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:RunTask",
+                "ecs:StartTask",
+                "ecs:StopTask"
+              ],
+              "Resource": "arn:aws:ecs:*:*:task-definition/*"
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement13",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:StopTask"
+              ],
+              "Resource": "arn:aws:ecs:*:*:task/*/*"
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement14",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:CreateCluster",
+                "ecs:RegisterTaskDefinition"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AWSBatchServiceTag": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement15",
+              "Effect": "Allow",
+              "Action": "ec2:RunInstances",
+              "Resource": [
+                "arn:aws:ec2:*::image/*",
+                "arn:aws:ec2:*::snapshot/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:key-pair/*",
+                "arn:aws:ec2:*:*:launch-template/*",
+                "arn:aws:ec2:*:*:placement-group/*",
+                "arn:aws:ec2:*:*:capacity-reservation/*",
+                "arn:aws:ec2:*:*:elastic-gpu/*",
+                "arn:aws:elastic-inference:*:*:elastic-inference-accelerator/*",
+                "arn:aws:resource-groups:*:*:group/*"
+              ]
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement16",
+              "Effect": "Allow",
+              "Action": "ec2:RunInstances",
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AWSBatchServiceTag": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AWSBatchPolicyStatement17",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "RunInstances",
+                    "CreateLaunchTemplate",
+                    "RequestSpotFleet"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-03-10T06:55:36.000Z",
-    "lastUpdatedDate": "2022-10-17T17:20:22.000Z"
+    "lastUpdatedDate": "2023-12-05T22:52:40.000Z"
   },
   "AmazonEMRServicePolicy_v2": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonEMRServicePolicy_v2",
@@ -451124,8 +451570,8 @@
   },
   "AWSMigrationHubOrchestratorConsoleFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSMigrationHubOrchestratorConsoleFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-04-20T02:26:28.000Z",
@@ -451219,10 +451665,140 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-04-20T02:26:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "MHO",
+              "Effect": "Allow",
+              "Action": [
+                "migrationhub-orchestrator:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ListAllMyBuckets",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "arn:aws:s3:::*"
+            },
+            {
+              "Sid": "S3MHO",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetBucketAcl",
+                "s3:GetBucketLocation",
+                "s3:ListBucket",
+                "s3:ListBucketVersions",
+                "s3:PutObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::migrationhub-orchestrator-*",
+                "arn:aws:s3:::migrationhub-orchestrator-*/*"
+              ]
+            },
+            {
+              "Sid": "ListSecrets",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:ListSecrets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Configuration",
+              "Effect": "Allow",
+              "Action": [
+                "discovery:DescribeConfigurations",
+                "discovery:ListConfigurations",
+                "discovery:GetDiscoverySummary"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GetHomeRegion",
+              "Effect": "Allow",
+              "Action": [
+                "mgh:GetHomeRegion"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2Describe",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeVpcs"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "KMS",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListKeys",
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMListProfileRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListInstanceProfiles",
+                "iam:ListRoles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ECS",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:ListClusters"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Account",
+              "Effect": "Allow",
+              "Action": [
+                "account:ListRegions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "migrationhub-orchestrator.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "GetRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/migrationhub-orchestrator.amazonaws.com/AWSServiceRoleForMigrationHubOrchestrator*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-04-20T02:26:28.000Z",
-    "lastUpdatedDate": "2022-04-20T02:26:28.000Z"
+    "lastUpdatedDate": "2023-12-05T17:34:16.000Z"
   },
   "AWSMigrationHubOrchestratorInstanceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSMigrationHubOrchestratorInstanceRolePolicy",
@@ -473978,8 +474554,8 @@
   },
   "CloudWatchFullAccessV2": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchFullAccessV2",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-08-01T11:32:57.000Z",
@@ -474028,10 +474604,72 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-08-01T11:32:57.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatchFullAccessPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalingPolicies",
+                "autoscaling:DescribeAutoScalingGroups",
+                "autoscaling:DescribePolicies",
+                "cloudwatch:*",
+                "logs:*",
+                "sns:CreateTopic",
+                "sns:ListSubscriptions",
+                "sns:ListSubscriptionsByTopic",
+                "sns:ListTopics",
+                "sns:Subscribe",
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion",
+                "iam:GetRole",
+                "oam:ListSinks",
+                "rum:*",
+                "synthetics:*",
+                "xray:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsServiceLinkedRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "application-signals.cloudwatch.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "EventsServicePermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/events.amazonaws.com/AWSServiceRoleForCloudWatchEvents*",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "events.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "OAMReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "oam:ListAttachedLinks"
+              ],
+              "Resource": "arn:aws:oam:*:*:sink/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-08-01T11:32:57.000Z",
-    "lastUpdatedDate": "2023-08-01T11:32:57.000Z"
+    "lastUpdatedDate": "2023-12-05T19:36:00.000Z"
   },
   "AmazonSageMakerPartnerServiceCatalogProductsLambdaServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonSageMakerPartnerServiceCatalogProductsLambdaServiceRolePolicy",
@@ -483012,5 +483650,115 @@
     },
     "createdDate": "2023-11-30T07:32:17.000Z",
     "lastUpdatedDate": "2023-11-30T07:32:17.000Z"
+  },
+  "IVSReadOnlyAccess": {
+    "arn": "arn:aws:iam::aws:policy/IVSReadOnlyAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-12-05T18:00:37.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "IVSReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ivs:BatchGetChannel",
+                "ivs:GetChannel",
+                "ivs:GetParticipant",
+                "ivs:GetPlaybackKeyPair",
+                "ivs:GetRecordingConfiguration",
+                "ivs:GetStage",
+                "ivs:GetStageSession",
+                "ivs:GetStream",
+                "ivs:GetStreamSession",
+                "ivs:ListChannels",
+                "ivs:ListParticipants",
+                "ivs:ListParticipantEvents",
+                "ivs:ListPlaybackKeyPairs",
+                "ivs:ListRecordingConfigurations",
+                "ivs:ListStages",
+                "ivs:ListStageSessions",
+                "ivs:ListStreamKeys",
+                "ivs:ListStreams",
+                "ivs:ListStreamSessions",
+                "ivs:ListTagsForResource"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-12-05T18:00:37.000Z",
+    "lastUpdatedDate": "2023-12-05T18:00:37.000Z"
+  },
+  "AWSMSKReplicatorExecutionRole": {
+    "arn": "arn:aws:iam::aws:policy/service-role/AWSMSKReplicatorExecutionRole",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-12-06T00:07:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ClusterPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kafka-cluster:Connect",
+                "kafka-cluster:DescribeCluster",
+                "kafka-cluster:AlterCluster",
+                "kafka-cluster:DescribeTopic",
+                "kafka-cluster:CreateTopic",
+                "kafka-cluster:AlterTopic",
+                "kafka-cluster:WriteData",
+                "kafka-cluster:ReadData",
+                "kafka-cluster:AlterGroup",
+                "kafka-cluster:DescribeGroup",
+                "kafka-cluster:DescribeTopicDynamicConfiguration",
+                "kafka-cluster:AlterTopicDynamicConfiguration"
+              ],
+              "Resource": [
+                "arn:aws:kafka:*:*:cluster/*"
+              ]
+            },
+            {
+              "Sid": "TopicPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kafka-cluster:DescribeTopic",
+                "kafka-cluster:CreateTopic",
+                "kafka-cluster:AlterTopic",
+                "kafka-cluster:WriteData",
+                "kafka-cluster:ReadData",
+                "kafka-cluster:DescribeTopicDynamicConfiguration",
+                "kafka-cluster:AlterTopicDynamicConfiguration",
+                "kafka-cluster:AlterCluster"
+              ],
+              "Resource": [
+                "arn:aws:kafka:*:*:topic/*/*"
+              ]
+            },
+            {
+              "Sid": "GroupPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kafka-cluster:AlterGroup",
+                "kafka-cluster:DescribeGroup"
+              ],
+              "Resource": [
+                "arn:aws:kafka:*:*:group/*/*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-12-06T00:07:52.000Z",
+    "lastUpdatedDate": "2023-12-06T00:07:52.000Z"
   }
 }
