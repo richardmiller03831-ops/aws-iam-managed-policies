@@ -252391,8 +252391,8 @@
   },
   "AWSDenyAll": {
     "arn": "arn:aws:iam::aws:policy/AWSDenyAll",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2019-05-01T22:36:14.000Z",
@@ -252408,10 +252408,26 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2019-05-01T22:36:14.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DenyAll",
+              "Effect": "Deny",
+              "Action": [
+                "*"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-05-01T22:36:14.000Z",
-    "lastUpdatedDate": "2019-05-01T22:36:14.000Z"
+    "lastUpdatedDate": "2023-12-18T16:42:05.000Z"
   },
   "AWSControlTowerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSControlTowerServiceRolePolicy",
@@ -492693,5 +492709,66 @@
     },
     "createdDate": "2023-12-13T21:20:21.000Z",
     "lastUpdatedDate": "2023-12-13T21:20:21.000Z"
+  },
+  "CostOptimizationHubAdminAccess": {
+    "arn": "arn:aws:iam::aws:policy/CostOptimizationHubAdminAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-12-19T00:03:51.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CostOptimizationHubAdminAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cost-optimization-hub:ListEnrollmentStatuses",
+                "cost-optimization-hub:UpdateEnrollmentStatus",
+                "cost-optimization-hub:GetPreferences",
+                "cost-optimization-hub:UpdatePreferences",
+                "cost-optimization-hub:GetRecommendation",
+                "cost-optimization-hub:ListRecommendations",
+                "cost-optimization-hub:ListRecommendationSummaries"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowCreationOfServiceLinkedRoleForCostOptimizationHub",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/cost-optimization-hub.bcm.amazonaws.com/AWSServiceRoleForCostOptimizationHub"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "cost-optimization-hub.bcm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowAWSServiceAccessForCostOptimizationHub",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:EnableAWSServiceAccess"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "organizations:ServicePrincipal": [
+                    "cost-optimization-hub.bcm.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-12-19T00:03:51.000Z",
+    "lastUpdatedDate": "2023-12-19T00:03:51.000Z"
   }
 }
