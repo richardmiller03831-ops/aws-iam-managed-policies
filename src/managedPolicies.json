@@ -493549,5 +493549,33 @@
     },
     "createdDate": "2023-12-21T18:53:19.000Z",
     "lastUpdatedDate": "2023-12-21T18:53:19.000Z"
+  },
+  "AmazonOpenSearchDashboardsServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonOpenSearchDashboardsServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2023-12-22T19:38:16.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonOpenSearchDashboardsServiceRoleAllowedActions",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/AOSD"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2023-12-22T19:38:16.000Z",
+    "lastUpdatedDate": "2023-12-22T19:38:16.000Z"
   }
 }
