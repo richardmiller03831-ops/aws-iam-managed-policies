@@ -76928,8 +76928,8 @@
   },
   "CloudFrontFullAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudFrontFullAccess",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:39:50.000Z",
@@ -77115,10 +77115,58 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2015-02-06T18:39:50.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "cfflistbuckets",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Effect": "Allow",
+              "Resource": "arn:aws:s3:::*"
+            },
+            {
+              "Sid": "cffullaccess",
+              "Action": [
+                "acm:ListCertificates",
+                "cloudfront:*",
+                "cloudfront-keyvaluestore:*",
+                "iam:ListServerCertificates",
+                "waf:ListWebACLs",
+                "waf:GetWebACL",
+                "wafv2:ListWebACLs",
+                "wafv2:GetWebACL",
+                "kinesis:ListStreams"
+              ],
+              "Effect": "Allow",
+              "Resource": "*"
+            },
+            {
+              "Sid": "cffdescribestream",
+              "Action": [
+                "kinesis:DescribeStream"
+              ],
+              "Effect": "Allow",
+              "Resource": "arn:aws:kinesis:*:*:*"
+            },
+            {
+              "Sid": "cfflistroles",
+              "Action": [
+                "iam:ListRoles"
+              ],
+              "Effect": "Allow",
+              "Resource": "arn:aws:iam::*:*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:39:50.000Z",
-    "lastUpdatedDate": "2020-09-03T20:18:42.000Z"
+    "lastUpdatedDate": "2024-01-04T16:56:08.000Z"
   },
   "AWSCloudHSMFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSCloudHSMFullAccess",
@@ -77378,8 +77426,8 @@
   },
   "CloudFrontReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudFrontReadOnlyAccess",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:39:55.000Z",
@@ -77483,10 +77531,38 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2015-02-06T18:39:55.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "cfReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "acm:ListCertificates",
+                "cloudfront:Describe*",
+                "cloudfront:Get*",
+                "cloudfront:List*",
+                "cloudfront-keyvaluestore:Describe*",
+                "cloudfront-keyvaluestore:Get*",
+                "cloudfront-keyvaluestore:List*",
+                "iam:ListServerCertificates",
+                "route53:List*",
+                "waf:ListWebACLs",
+                "waf:GetWebACL",
+                "wafv2:ListWebACLs",
+                "wafv2:GetWebACL"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:39:55.000Z",
-    "lastUpdatedDate": "2021-09-08T22:10:54.000Z"
+    "lastUpdatedDate": "2024-01-04T16:55:27.000Z"
   },
   "CloudSearchFullAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudSearchFullAccess",
@@ -265834,8 +265910,8 @@
   },
   "AWSServiceRoleForAmazonEKSNodegroup": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForAmazonEKSNodegroup",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2019-11-07T01:34:26.000Z",
@@ -266921,10 +266997,185 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2019-11-07T01:34:26.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SharedSecurityGroupRelatedPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:DescribeInstances",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:DeleteSecurityGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/eks": "*"
+                }
+              }
+            },
+            {
+              "Sid": "EKSCreatedSecurityGroupRelatedPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:DescribeInstances",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:DeleteSecurityGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/eks:nodegroup-name": "*"
+                }
+              }
+            },
+            {
+              "Sid": "LaunchTemplateRelatedPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteLaunchTemplate",
+                "ec2:CreateLaunchTemplateVersion"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/eks:nodegroup-name": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AutoscalingRelatedPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:UpdateAutoScalingGroup",
+                "autoscaling:DeleteAutoScalingGroup",
+                "autoscaling:TerminateInstanceInAutoScalingGroup",
+                "autoscaling:CompleteLifecycleAction",
+                "autoscaling:PutLifecycleHook",
+                "autoscaling:PutNotificationConfiguration",
+                "autoscaling:EnableMetricsCollection"
+              ],
+              "Resource": "arn:aws:autoscaling:*:*:*:autoScalingGroupName/eks-*"
+            },
+            {
+              "Sid": "AllowAutoscalingToCreateSLR",
+              "Effect": "Allow",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "autoscaling.amazonaws.com"
+                }
+              },
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowASGCreationByEKS",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:CreateOrUpdateTags",
+                "autoscaling:CreateAutoScalingGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": [
+                    "eks",
+                    "eks:cluster-name",
+                    "eks:nodegroup-name"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleToAutoscaling",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "autoscaling.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleToEC2",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "PermissionsToManageResourcesForNodegroups",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "ec2:CreateLaunchTemplate",
+                "ec2:DescribeInstances",
+                "iam:GetInstanceProfile",
+                "ec2:DescribeLaunchTemplates",
+                "autoscaling:DescribeAutoScalingGroups",
+                "ec2:CreateSecurityGroup",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:RunInstances",
+                "ec2:DescribeSecurityGroups",
+                "ec2:GetConsoleOutput",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSubnets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PermissionsToCreateAndManageInstanceProfiles",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateInstanceProfile",
+                "iam:DeleteInstanceProfile",
+                "iam:RemoveRoleFromInstanceProfile",
+                "iam:AddRoleToInstanceProfile"
+              ],
+              "Resource": "arn:aws:iam::*:instance-profile/eks-*"
+            },
+            {
+              "Sid": "PermissionsToManageEKSAndKubernetesTags",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": [
+                    "eks",
+                    "eks:cluster-name",
+                    "eks:nodegroup-name",
+                    "kubernetes.io/cluster/*"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-11-07T01:34:26.000Z",
-    "lastUpdatedDate": "2022-01-14T00:33:26.000Z"
+    "lastUpdatedDate": "2024-01-04T20:37:13.000Z"
   },
   "AmazonEC2RolePolicyForLaunchWizard": {
     "arn": "arn:aws:iam::aws:policy/AmazonEC2RolePolicyForLaunchWizard",
