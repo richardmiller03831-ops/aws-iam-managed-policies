@@ -113548,8 +113548,8 @@
   },
   "AWSLambdaVPCAccessExecutionRole": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v2": {
         "createdDate": "2020-10-15T22:53:03.000Z",
@@ -113592,10 +113592,34 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2016-02-11T23:15:26.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSLambdaVPCAccessExecutionPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "ec2:CreateNetworkInterface",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSubnets",
+                "ec2:DeleteNetworkInterface",
+                "ec2:AssignPrivateIpAddresses",
+                "ec2:UnassignPrivateIpAddresses"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2016-02-11T23:15:26.000Z",
-    "lastUpdatedDate": "2020-10-15T22:53:03.000Z"
+    "lastUpdatedDate": "2024-01-05T22:38:26.000Z"
   },
   "AmazonRDSDirectoryServiceAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonRDSDirectoryServiceAccess",
@@ -496595,5 +496619,50 @@
     },
     "createdDate": "2024-01-02T22:42:58.000Z",
     "lastUpdatedDate": "2024-01-02T22:42:58.000Z"
+  },
+  "AWSGrafanaWorkspacePermissionManagementV2": {
+    "arn": "arn:aws:iam::aws:policy/AWSGrafanaWorkspacePermissionManagementV2",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-01-05T18:39:46.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSGrafanaPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "grafana:DescribeWorkspace",
+                "grafana:DescribeWorkspaceAuthentication",
+                "grafana:UpdatePermissions",
+                "grafana:ListPermissions",
+                "grafana:ListWorkspaces"
+              ],
+              "Resource": "arn:aws:grafana:*:*:/workspaces*"
+            },
+            {
+              "Sid": "IAMIdentityCenterPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sso:DescribeRegisteredRegions",
+                "sso:GetSharedSsoConfiguration",
+                "sso:ListDirectoryAssociations",
+                "sso:GetManagedApplicationInstance",
+                "sso:ListProfiles",
+                "sso:GetProfile",
+                "sso:ListProfileAssociations",
+                "sso-directory:DescribeUser",
+                "sso-directory:DescribeGroup"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-01-05T18:39:46.000Z",
+    "lastUpdatedDate": "2024-01-05T18:39:46.000Z"
   }
 }
