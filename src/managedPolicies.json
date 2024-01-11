@@ -231298,8 +231298,8 @@
   },
   "AmazonFSxServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonFSxServiceRolePolicy",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2018-11-28T10:38:37.000Z",
@@ -231632,10 +231632,128 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2018-11-28T10:38:37.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CreateFileSystem",
+              "Effect": "Allow",
+              "Action": [
+                "ds:AuthorizeApplication",
+                "ds:GetAuthorizedApplicationDetails",
+                "ds:UnauthorizeApplication",
+                "ec2:CreateNetworkInterface",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DisassociateAddress",
+                "ec2:GetSecurityGroupsForVpc",
+                "route53:AssociateVPCWithHostedZone"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PutMetrics",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/FSx"
+                }
+              }
+            },
+            {
+              "Sid": "TagResourceNetworkInterface",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateNetworkInterface"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": "AmazonFSx.FileSystemId"
+                }
+              }
+            },
+            {
+              "Sid": "ManageNetworkInterface",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssignPrivateIpAddresses",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:UnassignPrivateIpAddresses"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonFSx.FileSystemId": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ManageRouteTable",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateRoute",
+                "ec2:ReplaceRoute",
+                "ec2:DeleteRoute"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:route-table/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonFSx": "ManagedByAmazonFSx"
+                }
+              }
+            },
+            {
+              "Sid": "PutCloudWatchLogs",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogGroups",
+                "logs:DescribeLogStreams",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/fsx/*"
+            },
+            {
+              "Sid": "ManageAuditLogs",
+              "Effect": "Allow",
+              "Action": [
+                "firehose:DescribeDeliveryStream",
+                "firehose:PutRecord",
+                "firehose:PutRecordBatch"
+              ],
+              "Resource": "arn:aws:firehose:*:*:deliverystream/aws-fsx-*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-28T10:38:37.000Z",
-    "lastUpdatedDate": "2023-07-26T17:57:34.000Z"
+    "lastUpdatedDate": "2024-01-10T20:53:47.000Z"
   },
   "FSxDeleteServiceLinkedRoleAccess": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/FSxDeleteServiceLinkedRoleAccess",
@@ -231690,8 +231808,8 @@
   },
   "AmazonFSxFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonFSxFullAccess",
-    "latestVersionId": "v9",
-    "versionsCount": 9,
+    "latestVersionId": "v10",
+    "versionsCount": 10,
     "versions": {
       "v1": {
         "createdDate": "2018-11-28T16:34:43.000Z",
@@ -232539,15 +232657,190 @@
             }
           ]
         }
+      },
+      "v10": {
+        "createdDate": "2018-11-28T16:34:43.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ViewAWSDSDirectories",
+              "Effect": "Allow",
+              "Action": [
+                "ds:DescribeDirectories"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "FullAccessToFSx",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:AssociateFileGateway",
+                "fsx:AssociateFileSystemAliases",
+                "fsx:CancelDataRepositoryTask",
+                "fsx:CopyBackup",
+                "fsx:CopySnapshotAndUpdateVolume",
+                "fsx:CreateBackup",
+                "fsx:CreateDataRepositoryAssociation",
+                "fsx:CreateDataRepositoryTask",
+                "fsx:CreateFileCache",
+                "fsx:CreateFileSystem",
+                "fsx:CreateFileSystemFromBackup",
+                "fsx:CreateSnapshot",
+                "fsx:CreateStorageVirtualMachine",
+                "fsx:CreateVolume",
+                "fsx:CreateVolumeFromBackup",
+                "fsx:DeleteBackup",
+                "fsx:DeleteDataRepositoryAssociation",
+                "fsx:DeleteFileCache",
+                "fsx:DeleteFileSystem",
+                "fsx:DeleteSnapshot",
+                "fsx:DeleteStorageVirtualMachine",
+                "fsx:DeleteVolume",
+                "fsx:DescribeAssociatedFileGateways",
+                "fsx:DescribeBackups",
+                "fsx:DescribeDataRepositoryAssociations",
+                "fsx:DescribeDataRepositoryTasks",
+                "fsx:DescribeFileCaches",
+                "fsx:DescribeFileSystemAliases",
+                "fsx:DescribeFileSystems",
+                "fsx:DescribeSharedVpcConfiguration",
+                "fsx:DescribeSnapshots",
+                "fsx:DescribeStorageVirtualMachines",
+                "fsx:DescribeVolumes",
+                "fsx:DisassociateFileGateway",
+                "fsx:DisassociateFileSystemAliases",
+                "fsx:ListTagsForResource",
+                "fsx:ManageBackupPrincipalAssociations",
+                "fsx:ReleaseFileSystemNfsV3Locks",
+                "fsx:RestoreVolumeFromSnapshot",
+                "fsx:TagResource",
+                "fsx:UntagResource",
+                "fsx:UpdateDataRepositoryAssociation",
+                "fsx:UpdateFileCache",
+                "fsx:UpdateFileSystem",
+                "fsx:UpdateSharedVpcConfiguration",
+                "fsx:UpdateSnapshot",
+                "fsx:UpdateStorageVirtualMachine",
+                "fsx:UpdateVolume"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateSLRForFSx",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "fsx.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CreateSLRForLustreS3Integration",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "s3.data-source.lustre.fsx.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CreateLogsForFSxWindowsAuditLogs",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/fsx/*"
+              ]
+            },
+            {
+              "Sid": "WriteToAmazonKinesisDataFirehose",
+              "Effect": "Allow",
+              "Action": [
+                "firehose:PutRecord"
+              ],
+              "Resource": [
+                "arn:aws:firehose:*:*:deliverystream/aws-fsx-*"
+              ]
+            },
+            {
+              "Sid": "CreateTags",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:route-table/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/AmazonFSx": "ManagedByAmazonFSx"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "fsx.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DescribeEC2VpcResources",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSecurityGroups",
+                "ec2:GetSecurityGroupsForVpc",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "fsx.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManageCrossAccountDataReplication",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:PutResourcePolicy",
+                "fsx:GetResourcePolicy",
+                "fsx:DeleteResourcePolicy"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "ram.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-28T16:34:43.000Z",
-    "lastUpdatedDate": "2023-12-19T22:51:41.000Z"
+    "lastUpdatedDate": "2024-01-10T20:16:00.000Z"
   },
   "AmazonFSxConsoleReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonFSxConsoleReadOnlyAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2018-11-28T16:35:24.000Z",
@@ -232644,15 +232937,43 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2018-11-28T16:35:24.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "FSxReadOnlyPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData",
+                "ds:DescribeDirectories",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeSecurityGroups",
+                "ec2:GetSecurityGroupsForVpc",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "firehose:ListDeliveryStreams",
+                "fsx:Describe*",
+                "fsx:ListTagsForResource",
+                "kms:DescribeKey",
+                "logs:DescribeLogGroups"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-28T16:35:24.000Z",
-    "lastUpdatedDate": "2022-09-22T14:07:26.000Z"
+    "lastUpdatedDate": "2024-01-10T20:19:18.000Z"
   },
   "AmazonFSxConsoleFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonFSxConsoleFullAccess",
-    "latestVersionId": "v10",
-    "versionsCount": 10,
+    "latestVersionId": "v11",
+    "versionsCount": 11,
     "versions": {
       "v1": {
         "createdDate": "2018-11-28T16:36:05.000Z",
@@ -233374,10 +233695,156 @@
             }
           ]
         }
+      },
+      "v11": {
+        "createdDate": "2018-11-28T16:36:05.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ListResourcesAssociatedWithFSxFileSystem",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData",
+                "ds:DescribeDirectories",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:GetSecurityGroupsForVpc",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "firehose:ListDeliveryStreams",
+                "kms:ListAliases",
+                "logs:DescribeLogGroups",
+                "s3:ListBucket"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "FullAccessToFSx",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:AssociateFileGateway",
+                "fsx:AssociateFileSystemAliases",
+                "fsx:CancelDataRepositoryTask",
+                "fsx:CopyBackup",
+                "fsx:CopySnapshotAndUpdateVolume",
+                "fsx:CreateBackup",
+                "fsx:CreateDataRepositoryAssociation",
+                "fsx:CreateDataRepositoryTask",
+                "fsx:CreateFileCache",
+                "fsx:CreateFileSystem",
+                "fsx:CreateFileSystemFromBackup",
+                "fsx:CreateSnapshot",
+                "fsx:CreateStorageVirtualMachine",
+                "fsx:CreateVolume",
+                "fsx:CreateVolumeFromBackup",
+                "fsx:DeleteBackup",
+                "fsx:DeleteDataRepositoryAssociation",
+                "fsx:DeleteFileCache",
+                "fsx:DeleteFileSystem",
+                "fsx:DeleteSnapshot",
+                "fsx:DeleteStorageVirtualMachine",
+                "fsx:DeleteVolume",
+                "fsx:DescribeAssociatedFileGateways",
+                "fsx:DescribeBackups",
+                "fsx:DescribeDataRepositoryAssociations",
+                "fsx:DescribeDataRepositoryTasks",
+                "fsx:DescribeFileCaches",
+                "fsx:DescribeFileSystemAliases",
+                "fsx:DescribeFileSystems",
+                "fsx:DescribeSharedVpcConfiguration",
+                "fsx:DescribeSnapshots",
+                "fsx:DescribeStorageVirtualMachines",
+                "fsx:DescribeVolumes",
+                "fsx:DisassociateFileGateway",
+                "fsx:DisassociateFileSystemAliases",
+                "fsx:ListTagsForResource",
+                "fsx:ManageBackupPrincipalAssociations",
+                "fsx:ReleaseFileSystemNfsV3Locks",
+                "fsx:RestoreVolumeFromSnapshot",
+                "fsx:TagResource",
+                "fsx:UntagResource",
+                "fsx:UpdateDataRepositoryAssociation",
+                "fsx:UpdateFileCache",
+                "fsx:UpdateFileSystem",
+                "fsx:UpdateSharedVpcConfiguration",
+                "fsx:UpdateSnapshot",
+                "fsx:UpdateStorageVirtualMachine",
+                "fsx:UpdateVolume"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateFSxSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "fsx.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CreateSLRForLustreS3Integration",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "s3.data-source.lustre.fsx.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CreateTags",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:route-table/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/AmazonFSx": "ManagedByAmazonFSx"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "fsx.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManageCrossAccountDataReplication",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:PutResourcePolicy",
+                "fsx:GetResourcePolicy",
+                "fsx:DeleteResourcePolicy"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "ram.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-28T16:36:05.000Z",
-    "lastUpdatedDate": "2023-12-19T22:50:06.000Z"
+    "lastUpdatedDate": "2024-01-10T20:07:09.000Z"
   },
   "AmazonTextractFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonTextractFullAccess",
@@ -496713,5 +497180,97 @@
     },
     "createdDate": "2024-01-05T18:39:46.000Z",
     "lastUpdatedDate": "2024-01-05T18:39:46.000Z"
+  },
+  "AmazonECSInfrastructureRolePolicyForVolumes": {
+    "arn": "arn:aws:iam::aws:policy/service-role/AmazonECSInfrastructureRolePolicyForVolumes",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-01-10T22:56:41.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CreateEBSManagedVolume",
+              "Effect": "Allow",
+              "Action": "ec2:CreateVolume",
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "ArnLike": {
+                  "aws:RequestTag/AmazonECSCreated": "arn:aws:ecs:*:*:task/*"
+                },
+                "StringEquals": {
+                  "aws:RequestTag/AmazonECSManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "TagOnCreateVolume",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "ArnLike": {
+                  "aws:RequestTag/AmazonECSCreated": "arn:aws:ecs:*:*:task/*"
+                },
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateVolume",
+                  "aws:RequestTag/AmazonECSManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "DescribeVolumesForLifecycle",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVolumes",
+                "ec2:DescribeAvailabilityZones"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ManageEBSVolumeLifecycle",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachVolume",
+                "ec2:DetachVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonECSManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ManageVolumeAttachmentsForEC2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachVolume",
+                "ec2:DetachVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*"
+            },
+            {
+              "Sid": "DeleteEBSManagedVolume",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteVolume",
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "ArnLike": {
+                  "aws:ResourceTag/AmazonECSCreated": "arn:aws:ecs:*:*:task/*"
+                },
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonECSManaged": "true"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-01-10T22:56:41.000Z",
+    "lastUpdatedDate": "2024-01-10T22:56:41.000Z"
   }
 }
