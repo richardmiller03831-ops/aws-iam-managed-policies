@@ -192883,8 +192883,8 @@
   },
   "NeptuneReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/NeptuneReadOnlyAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2018-05-30T19:16:37.000Z",
@@ -193049,15 +193049,109 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2018-05-30T19:16:37.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowReadOnlyPermissionsForRDS",
+              "Effect": "Allow",
+              "Action": [
+                "rds:DescribeAccountAttributes",
+                "rds:DescribeCertificates",
+                "rds:DescribeDBClusterParameterGroups",
+                "rds:DescribeDBClusterParameters",
+                "rds:DescribeDBClusterSnapshotAttributes",
+                "rds:DescribeDBClusterSnapshots",
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBEngineVersions",
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBLogFiles",
+                "rds:DescribeDBParameterGroups",
+                "rds:DescribeDBParameters",
+                "rds:DescribeDBSubnetGroups",
+                "rds:DescribeEventCategories",
+                "rds:DescribeEventSubscriptions",
+                "rds:DescribeEvents",
+                "rds:DescribeGlobalClusters",
+                "rds:DescribeOrderableDBInstanceOptions",
+                "rds:DescribePendingMaintenanceActions",
+                "rds:DownloadDBLogFilePortion",
+                "rds:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadOnlyPermissionsForCloudwatch",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:ListMetrics"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadOnlyPermissionsForEC2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcs"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadOnlyPermissionsForKMS",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListKeys",
+                "kms:ListRetirableGrants",
+                "kms:ListAliases",
+                "kms:ListKeyPolicies"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadOnlyPermissionsForLogs",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogStreams",
+                "logs:GetLogEvents"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/rds/*:log-stream:*",
+                "arn:aws:logs:*:*:log-group:/aws/neptune/*:log-stream:*"
+              ]
+            },
+            {
+              "Sid": "AllowReadOnlyPermissionsForNeptuneDB",
+              "Effect": "Allow",
+              "Action": [
+                "neptune-db:Read*",
+                "neptune-db:Get*",
+                "neptune-db:List*"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-05-30T19:16:37.000Z",
-    "lastUpdatedDate": "2022-08-03T18:53:32.000Z"
+    "lastUpdatedDate": "2024-01-22T16:33:46.000Z"
   },
   "NeptuneFullAccess": {
     "arn": "arn:aws:iam::aws:policy/NeptuneFullAccess",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2018-05-30T19:17:31.000Z",
@@ -193868,10 +193962,177 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2018-05-30T19:17:31.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowNeptuneCreate",
+              "Effect": "Allow",
+              "Action": [
+                "rds:CreateDBCluster",
+                "rds:CreateDBInstance"
+              ],
+              "Resource": [
+                "arn:aws:rds:*:*:*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "rds:DatabaseEngine": [
+                    "graphdb",
+                    "neptune"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowManagementPermissionsForRDS",
+              "Effect": "Allow",
+              "Action": [
+                "rds:AddRoleToDBCluster",
+                "rds:AddSourceIdentifierToSubscription",
+                "rds:AddTagsToResource",
+                "rds:ApplyPendingMaintenanceAction",
+                "rds:CopyDBClusterParameterGroup",
+                "rds:CopyDBClusterSnapshot",
+                "rds:CopyDBParameterGroup",
+                "rds:CreateDBClusterEndpoint",
+                "rds:CreateDBClusterParameterGroup",
+                "rds:CreateDBClusterSnapshot",
+                "rds:CreateDBParameterGroup",
+                "rds:CreateDBSubnetGroup",
+                "rds:CreateEventSubscription",
+                "rds:CreateGlobalCluster",
+                "rds:DeleteDBCluster",
+                "rds:DeleteDBClusterEndpoint",
+                "rds:DeleteDBClusterParameterGroup",
+                "rds:DeleteDBClusterSnapshot",
+                "rds:DeleteDBInstance",
+                "rds:DeleteDBParameterGroup",
+                "rds:DeleteDBSubnetGroup",
+                "rds:DeleteEventSubscription",
+                "rds:DeleteGlobalCluster",
+                "rds:DescribeDBClusterEndpoints",
+                "rds:DescribeAccountAttributes",
+                "rds:DescribeCertificates",
+                "rds:DescribeDBClusterParameterGroups",
+                "rds:DescribeDBClusterParameters",
+                "rds:DescribeDBClusterSnapshotAttributes",
+                "rds:DescribeDBClusterSnapshots",
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBEngineVersions",
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBLogFiles",
+                "rds:DescribeDBParameterGroups",
+                "rds:DescribeDBParameters",
+                "rds:DescribeDBSecurityGroups",
+                "rds:DescribeDBSubnetGroups",
+                "rds:DescribeEngineDefaultClusterParameters",
+                "rds:DescribeEngineDefaultParameters",
+                "rds:DescribeEventCategories",
+                "rds:DescribeEventSubscriptions",
+                "rds:DescribeEvents",
+                "rds:DescribeGlobalClusters",
+                "rds:DescribeOptionGroups",
+                "rds:DescribeOrderableDBInstanceOptions",
+                "rds:DescribePendingMaintenanceActions",
+                "rds:DescribeValidDBInstanceModifications",
+                "rds:DownloadDBLogFilePortion",
+                "rds:FailoverDBCluster",
+                "rds:FailoverGlobalCluster",
+                "rds:ListTagsForResource",
+                "rds:ModifyDBCluster",
+                "rds:ModifyDBClusterEndpoint",
+                "rds:ModifyDBClusterParameterGroup",
+                "rds:ModifyDBClusterSnapshotAttribute",
+                "rds:ModifyDBInstance",
+                "rds:ModifyDBParameterGroup",
+                "rds:ModifyDBSubnetGroup",
+                "rds:ModifyEventSubscription",
+                "rds:ModifyGlobalCluster",
+                "rds:PromoteReadReplicaDBCluster",
+                "rds:RebootDBInstance",
+                "rds:RemoveFromGlobalCluster",
+                "rds:RemoveRoleFromDBCluster",
+                "rds:RemoveSourceIdentifierFromSubscription",
+                "rds:RemoveTagsFromResource",
+                "rds:ResetDBClusterParameterGroup",
+                "rds:ResetDBParameterGroup",
+                "rds:RestoreDBClusterFromSnapshot",
+                "rds:RestoreDBClusterToPointInTime",
+                "rds:StartDBCluster",
+                "rds:StopDBCluster"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AllowOtherDepedentPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:ListMetrics",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcs",
+                "kms:ListAliases",
+                "kms:ListKeyPolicies",
+                "kms:ListKeys",
+                "kms:ListRetirableGrants",
+                "logs:DescribeLogStreams",
+                "logs:GetLogEvents",
+                "sns:ListSubscriptions",
+                "sns:ListTopics",
+                "sns:Publish"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AllowPassRoleForNeptune",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:passedToService": "rds.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowCreateSLRForNeptune",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/rds.amazonaws.com/AWSServiceRoleForRDS",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "rds.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowDataAccessForNeptune",
+              "Effect": "Allow",
+              "Action": [
+                "neptune-db:*"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-05-30T19:17:31.000Z",
-    "lastUpdatedDate": "2022-07-28T19:58:27.000Z"
+    "lastUpdatedDate": "2024-01-22T16:32:31.000Z"
   },
   "AWSConfigServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSConfigServiceRolePolicy",
@@ -288326,8 +288587,8 @@
   },
   "AccessAnalyzerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AccessAnalyzerServiceRolePolicy",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2019-12-02T17:13:10.000Z",
@@ -289085,10 +289346,103 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2019-12-02T17:13:10.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AccessAnalyzerServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:GetResourcePolicy",
+                "dynamodb:ListStreams",
+                "dynamodb:ListTables",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeByoipCidrs",
+                "ec2:DescribeSnapshotAttribute",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcs",
+                "ec2:GetSnapshotBlockPublicAccessState",
+                "ecr:DescribeRepositories",
+                "ecr:GetRepositoryPolicy",
+                "elasticfilesystem:DescribeFileSystemPolicy",
+                "elasticfilesystem:DescribeFileSystems",
+                "iam:GetRole",
+                "iam:ListEntitiesForPolicy",
+                "iam:ListRoles",
+                "iam:ListUsers",
+                "iam:GetUser",
+                "iam:GetGroup",
+                "iam:GenerateServiceLastAccessedDetails",
+                "iam:GetServiceLastAccessedDetails",
+                "iam:ListAccessKeys",
+                "iam:GetLoginProfile",
+                "iam:GetAccessKeyLastUsed",
+                "kms:DescribeKey",
+                "kms:GetKeyPolicy",
+                "kms:ListGrants",
+                "kms:ListKeyPolicies",
+                "kms:ListKeys",
+                "lambda:GetFunctionUrlConfig",
+                "lambda:GetLayerVersionPolicy",
+                "lambda:GetPolicy",
+                "lambda:ListAliases",
+                "lambda:ListFunctions",
+                "lambda:ListLayers",
+                "lambda:ListLayerVersions",
+                "lambda:ListVersionsByFunction",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeOrganizationalUnit",
+                "organizations:ListAccounts",
+                "organizations:ListAccountsForParent",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListChildren",
+                "organizations:ListDelegatedAdministrators",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListParents",
+                "organizations:ListRoots",
+                "rds:DescribeDBClusterSnapshotAttributes",
+                "rds:DescribeDBClusterSnapshots",
+                "rds:DescribeDBSnapshotAttributes",
+                "rds:DescribeDBSnapshots",
+                "s3:DescribeMultiRegionAccessPointOperation",
+                "s3:GetAccessPoint",
+                "s3:GetAccessPointPolicy",
+                "s3:GetAccessPointPolicyStatus",
+                "s3:GetAccountPublicAccessBlock",
+                "s3:GetBucketAcl",
+                "s3:GetBucketLocation",
+                "s3:GetBucketPolicyStatus",
+                "s3:GetBucketPolicy",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetMultiRegionAccessPoint",
+                "s3:GetMultiRegionAccessPointPolicy",
+                "s3:GetMultiRegionAccessPointPolicyStatus",
+                "s3:ListAccessPoints",
+                "s3:ListAllMyBuckets",
+                "s3:ListMultiRegionAccessPoints",
+                "s3express:GetBucketPolicy",
+                "s3express:ListAllMyDirectoryBuckets",
+                "sns:GetTopicAttributes",
+                "sns:ListTopics",
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:GetResourcePolicy",
+                "secretsmanager:ListSecrets",
+                "sqs:GetQueueAttributes",
+                "sqs:ListQueues"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-12-02T17:13:10.000Z",
-    "lastUpdatedDate": "2024-01-11T20:13:34.000Z"
+    "lastUpdatedDate": "2024-01-22T22:34:53.000Z"
   },
   "AmazonCodeGuruReviewerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonCodeGuruReviewerServiceRolePolicy",
@@ -451612,8 +451966,8 @@
   },
   "AmazonInspector2ServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonInspector2ServiceRolePolicy",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2021-11-16T20:27:48.000Z",
@@ -453526,10 +453880,287 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2021-11-16T20:27:48.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TirosPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "directconnect:DescribeConnections",
+                "directconnect:DescribeDirectConnectGatewayAssociations",
+                "directconnect:DescribeDirectConnectGatewayAttachments",
+                "directconnect:DescribeDirectConnectGateways",
+                "directconnect:DescribeVirtualGateways",
+                "directconnect:DescribeVirtualInterfaces",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeCustomerGateways",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeManagedPrefixLists",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePrefixLists",
+                "ec2:DescribeRegions",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTransitGatewayAttachments",
+                "ec2:DescribeTransitGatewayConnects",
+                "ec2:DescribeTransitGatewayPeeringAttachments",
+                "ec2:DescribeTransitGatewayRouteTables",
+                "ec2:DescribeTransitGatewayVpcAttachments",
+                "ec2:DescribeTransitGateways",
+                "ec2:DescribeVpcEndpointServiceConfigurations",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpnConnections",
+                "ec2:DescribeVpnGateways",
+                "ec2:GetManagedPrefixListEntries",
+                "ec2:GetTransitGatewayRouteTablePropagations",
+                "ec2:SearchTransitGatewayRoutes",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeTags",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "network-firewall:DescribeFirewall",
+                "network-firewall:DescribeFirewallPolicy",
+                "network-firewall:DescribeResourcePolicy",
+                "network-firewall:DescribeRuleGroup",
+                "network-firewall:ListFirewallPolicies",
+                "network-firewall:ListFirewalls",
+                "network-firewall:ListRuleGroups",
+                "tiros:CreateQuery",
+                "tiros:GetQueryAnswer"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "PackageVulnerabilityScanning",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:BatchGetImage",
+                "ecr:BatchGetRepositoryScanningConfiguration",
+                "ecr:DescribeImages",
+                "ecr:DescribeRegistry",
+                "ecr:DescribeRepositories",
+                "ecr:GetAuthorizationToken",
+                "ecr:GetDownloadUrlForLayer",
+                "ecr:GetRegistryScanningConfiguration",
+                "ecr:ListImages",
+                "ecr:PutRegistryScanningConfiguration",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts",
+                "ssm:DescribeAssociation",
+                "ssm:DescribeAssociationExecutions",
+                "ssm:DescribeInstanceInformation",
+                "ssm:ListAssociations",
+                "ssm:ListResourceDataSync"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "LambdaPackageVulnerabilityScanning",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:ListFunctions",
+                "lambda:GetFunction",
+                "lambda:GetLayerVersion",
+                "cloudwatch:GetMetricData"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GatherInventory",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CreateAssociation",
+                "ssm:StartAssociationsOnce",
+                "ssm:DeleteAssociation",
+                "ssm:UpdateAssociation"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:document/AmazonInspector2-*",
+                "arn:aws:ssm:*:*:document/AWS-GatherSoftwareInventory",
+                "arn:aws:ssm:*:*:managed-instance/*",
+                "arn:aws:ssm:*:*:association/*"
+              ]
+            },
+            {
+              "Sid": "DataSyncCleanup",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CreateResourceDataSync",
+                "ssm:DeleteResourceDataSync"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:resource-data-sync/InspectorResourceDataSync-do-not-delete"
+              ]
+            },
+            {
+              "Sid": "ManagedRules",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule",
+                "events:DeleteRule",
+                "events:DescribeRule",
+                "events:ListTargetsByRule",
+                "events:PutTargets",
+                "events:RemoveTargets"
+              ],
+              "Resource": [
+                "arn:aws:events:*:*:rule/DO-NOT-DELETE-AmazonInspector*ManagedRule"
+              ]
+            },
+            {
+              "Sid": "LambdaCodeVulnerabilityScanning",
+              "Effect": "Allow",
+              "Action": [
+                "codeguru-security:CreateScan",
+                "codeguru-security:GetAccountConfiguration",
+                "codeguru-security:GetFindings",
+                "codeguru-security:GetScan",
+                "codeguru-security:ListFindings",
+                "codeguru-security:BatchGetFindings",
+                "codeguru-security:DeleteScansByCategory"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "CodeGuruCodeVulnerabilityScanning",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:GetRolePolicy",
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListPolicies",
+                "iam:ListPolicyVersions",
+                "iam:ListRolePolicies",
+                "lambda:ListVersionsByFunction"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "codeguru-security.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "Ec2DeepInspection",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:PutParameter",
+                "ssm:GetParameters",
+                "ssm:DeleteParameter"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:parameter/inspector-aws/service/inspector-linux-application-paths"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowManagementOfServiceLinkedChannel",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:CreateServiceLinkedChannel",
+                "cloudtrail:DeleteServiceLinkedChannel"
+              ],
+              "Resource": [
+                "arn:aws:cloudtrail:*:*:channel/aws-service-channel/inspector2/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowListServiceLinkedChannels",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:ListServiceLinkedChannels"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowToRunInvokeCisSpecificDocuments",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand",
+                "ssm:GetCommandInvocation"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AmazonInspector2-InvokeInspectorSsmPluginCIS"
+              ]
+            },
+            {
+              "Sid": "AllowToRunCisCommandsToSpecificResources",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowToPutCloudwatchMetricData",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/Inspector2"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-11-16T20:27:48.000Z",
-    "lastUpdatedDate": "2023-09-07T13:20:55.000Z"
+    "lastUpdatedDate": "2024-01-22T14:06:01.000Z"
   },
   "AWSElasticDisasterRecoveryRecoveryInstancePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSElasticDisasterRecoveryRecoveryInstancePolicy",
@@ -488370,8 +489001,8 @@
   },
   "ROSASRESupportPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/ROSASRESupportPolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-06-01T14:36:06.000Z",
@@ -488579,10 +489210,217 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-06-01T14:36:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeRegions",
+                "sts:DecodeAuthorizationMessage"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Route53",
+              "Effect": "Allow",
+              "Action": [
+                "route53:GetHostedZone",
+                "route53:GetHostedZoneCount",
+                "route53:ListHostedZones",
+                "route53:ListHostedZonesByName",
+                "route53:ListResourceRecordSets"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "DecribeIAMRoles",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:ListRoles"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "EC2DescribeInstance",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeIamInstanceProfileAssociations",
+                "ec2:DescribeReservedInstances",
+                "ec2:DescribeScheduledInstances"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "VPCNetwork",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "Cloudtrail",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:DescribeTrails",
+                "cloudtrail:LookupEvents"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "Cloudwatch",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData",
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:ListMetrics"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "DescribeVolumes",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVolumesModifications",
+                "ec2:DescribeVolumeStatus"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "DescribeLoadBalancers",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DescribeAccountLimits",
+                "elasticloadbalancing:DescribeInstanceHealth",
+                "elasticloadbalancing:DescribeListenerCertificates",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeLoadBalancerPolicies",
+                "elasticloadbalancing:DescribeLoadBalancerPolicyTypes",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeSSLPolicies",
+                "elasticloadbalancing:DescribeTags",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "DescribeVPC",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcEndpointConnections",
+                "ec2:DescribeVpcEndpoints"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "DescribeSecurityGroups",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSecurityGroupReferences",
+                "ec2:DescribeSecurityGroupRules",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeStaleSecurityGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DescribeAddressesAttribute",
+              "Effect": "Allow",
+              "Action": "ec2:DescribeAddressesAttribute",
+              "Resource": "arn:aws:ec2:*:*:elastic-ip/*"
+            },
+            {
+              "Sid": "DescribeInstance",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetInstanceProfile"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "DescribeSpotFleetInstances",
+              "Effect": "Allow",
+              "Action": "ec2:DescribeSpotFleetInstances",
+              "Resource": "arn:aws:ec2:*:*:spot-fleet-request/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "DescribeVolumeAttribute",
+              "Effect": "Allow",
+              "Action": "ec2:DescribeVolumeAttribute",
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ManageInstanceLifecycle",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RebootInstances",
+                "ec2:StartInstances",
+                "ec2:StopInstances",
+                "ec2:TerminateInstances"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-06-01T14:36:06.000Z",
-    "lastUpdatedDate": "2023-06-01T14:36:06.000Z"
+    "lastUpdatedDate": "2024-01-22T22:46:40.000Z"
   },
   "AmazonDocDBElasticFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonDocDBElasticFullAccess",
