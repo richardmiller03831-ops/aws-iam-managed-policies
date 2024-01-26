@@ -468204,8 +468204,8 @@
   },
   "AmazonEMRServerlessServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonEMRServerlessServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v2": {
         "createdDate": "2023-04-20T15:47:33.000Z",
@@ -468281,10 +468281,51 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2022-05-20T23:15:42.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "EC2PolicyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchPolicyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/EMRServerless",
+                    "AWS/Usage"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-05-20T23:15:42.000Z",
-    "lastUpdatedDate": "2023-04-20T15:47:33.000Z"
+    "lastUpdatedDate": "2024-01-25T18:21:43.000Z"
   },
   "AWSBudgetsActions_RolePolicyForResourceAdministrationWithSSM": {
     "arn": "arn:aws:iam::aws:policy/AWSBudgetsActions_RolePolicyForResourceAdministrationWithSSM",
@@ -469280,8 +469321,8 @@
   },
   "AmazonGuardDutyMalwareProtectionServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonGuardDutyMalwareProtectionServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-07-19T19:06:53.000Z",
@@ -469444,10 +469485,201 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-07-19T19:06:53.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DescribeAndListPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeSnapshots",
+                "ecs:ListClusters",
+                "ecs:ListContainerInstances",
+                "ecs:ListTasks",
+                "ecs:DescribeTasks",
+                "eks:DescribeCluster"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateSnapshotVolumeConditionalStatement",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSnapshot",
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/GuardDutyExcluded": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateSnapshotConditionalStatement",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSnapshot",
+              "Resource": "arn:aws:ec2:*:*:snapshot/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyScanId"
+                }
+              }
+            },
+            {
+              "Sid": "CreateTagsPermission",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:*/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateSnapshot"
+                }
+              }
+            },
+            {
+              "Sid": "AddTagsToSnapshotPermission",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:snapshot/*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/GuardDutyScanId": "*"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "GuardDutyExcluded",
+                    "GuardDutyFindingDetected"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DeleteAndShareSnapshotPermission",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteSnapshot",
+                "ec2:ModifySnapshotAttribute"
+              ],
+              "Resource": "arn:aws:ec2:*:*:snapshot/*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/GuardDutyScanId": "*"
+                },
+                "Null": {
+                  "aws:ResourceTag/GuardDutyExcluded": "true"
+                }
+              }
+            },
+            {
+              "Sid": "PreventPublicAccessToSnapshotPermission",
+              "Effect": "Deny",
+              "Action": [
+                "ec2:ModifySnapshotAttribute"
+              ],
+              "Resource": "arn:aws:ec2:*:*:snapshot/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:Add/group": "all"
+                }
+              }
+            },
+            {
+              "Sid": "CreateGrantPermission",
+              "Effect": "Allow",
+              "Action": "kms:CreateGrant",
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/GuardDutyExcluded": "true"
+                },
+                "StringLike": {
+                  "kms:EncryptionContext:aws:ebs:id": "snap-*"
+                },
+                "ForAllValues:StringEquals": {
+                  "kms:GrantOperations": [
+                    "Decrypt",
+                    "CreateGrant",
+                    "GenerateDataKeyWithoutPlaintext",
+                    "ReEncryptFrom",
+                    "ReEncryptTo",
+                    "RetireGrant",
+                    "DescribeKey"
+                  ]
+                },
+                "Bool": {
+                  "kms:GrantIsForAWSResource": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ShareSnapshotKMSPermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ReEncryptTo",
+                "kms:ReEncryptFrom"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "ec2.*.amazonaws.com"
+                },
+                "Null": {
+                  "aws:ResourceTag/GuardDutyExcluded": "true"
+                }
+              }
+            },
+            {
+              "Sid": "DescribeKeyPermission",
+              "Effect": "Allow",
+              "Action": "kms:DescribeKey",
+              "Resource": "arn:aws:kms:*:*:key/*"
+            },
+            {
+              "Sid": "GuardDutyLogGroupPermission",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogGroups",
+                "logs:CreateLogGroup",
+                "logs:PutRetentionPolicy"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/guardduty/*"
+            },
+            {
+              "Sid": "GuardDutyLogStreamPermission",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogStreams"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/guardduty/*:log-stream:*"
+            },
+            {
+              "Sid": "EBSDirectAPIPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ebs:GetSnapshotBlock",
+                "ebs:ListSnapshotBlocks"
+              ],
+              "Resource": "arn:aws:ec2:*:*:snapshot/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/GuardDutyScanId": "*"
+                },
+                "Null": {
+                  "aws:ResourceTag/GuardDutyExcluded": "true"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-07-19T19:06:53.000Z",
-    "lastUpdatedDate": "2022-07-19T19:06:53.000Z"
+    "lastUpdatedDate": "2024-01-25T22:24:00.000Z"
   },
   "AWSVendorInsightsVendorFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSVendorInsightsVendorFullAccess",
@@ -477766,8 +477998,8 @@
   },
   "AWSFaultInjectionSimulatorNetworkAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorNetworkAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-10-26T20:32:50.000Z",
@@ -477841,10 +478073,311 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-10-26T20:32:50.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CreateTagsOnNetworkAcl",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:network-acl/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateNetworkAcl",
+                  "aws:RequestTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateNetworkAcl",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkAcl",
+              "Resource": "arn:aws:ec2:*:*:network-acl/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "DeleteNetworkAcl",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkAclEntry",
+                "ec2:DeleteNetworkAcl"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-acl/*",
+                "arn:aws:ec2:*:*:vpc/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateNetworkAclOnVpc",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkAcl",
+              "Resource": "arn:aws:ec2:*:*:vpc/*"
+            },
+            {
+              "Sid": "VpcActions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcs",
+                "ec2:DescribeManagedPrefixLists",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeTransitGatewayPeeringAttachments",
+                "ec2:DescribeTransitGatewayAttachments",
+                "ec2:DescribeTransitGateways"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ReplaceNetworkAclAssociation",
+              "Effect": "Allow",
+              "Action": "ec2:ReplaceNetworkAclAssociation",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:network-acl/*"
+              ]
+            },
+            {
+              "Sid": "GetManagedPrefixListEntries",
+              "Effect": "Allow",
+              "Action": "ec2:GetManagedPrefixListEntries",
+              "Resource": "arn:aws:ec2:*:*:prefix-list/*"
+            },
+            {
+              "Sid": "CreateRouteTable",
+              "Effect": "Allow",
+              "Action": "ec2:CreateRouteTable",
+              "Resource": "arn:aws:ec2:*:*:route-table/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateRouteTableOnVpc",
+              "Effect": "Allow",
+              "Action": "ec2:CreateRouteTable",
+              "Resource": "arn:aws:ec2:*:*:vpc/*"
+            },
+            {
+              "Sid": "CreateTagsOnRouteTable",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:route-table/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateRouteTable",
+                  "aws:RequestTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateTagsOnNetworkInterface",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateNetworkInterface",
+                  "aws:RequestTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateTagsOnPrefixList",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:prefix-list/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateManagedPrefixList",
+                  "aws:RequestTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "DeleteRouteTable",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteRouteTable",
+              "Resource": [
+                "arn:aws:ec2:*:*:route-table/*",
+                "arn:aws:ec2:*:*:vpc/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateRoute",
+              "Effect": "Allow",
+              "Action": "ec2:CreateRoute",
+              "Resource": "arn:aws:ec2:*:*:route-table/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateNetworkInterface",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateNetworkInterfaceOnSubnet",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "DeleteNetworkInterface",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateManagedPrefixList",
+              "Effect": "Allow",
+              "Action": "ec2:CreateManagedPrefixList",
+              "Resource": "arn:aws:ec2:*:*:prefix-list/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "DeleteManagedPrefixList",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteManagedPrefixList",
+              "Resource": "arn:aws:ec2:*:*:prefix-list/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ModifyManagedPrefixList",
+              "Effect": "Allow",
+              "Action": "ec2:ModifyManagedPrefixList",
+              "Resource": "arn:aws:ec2:*:*:prefix-list/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ReplaceRouteTableAssociation",
+              "Effect": "Allow",
+              "Action": "ec2:ReplaceRouteTableAssociation",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:route-table/*"
+              ]
+            },
+            {
+              "Sid": "AssociateRouteTable",
+              "Effect": "Allow",
+              "Action": "ec2:AssociateRouteTable",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:route-table/*"
+              ]
+            },
+            {
+              "Sid": "DisassociateRouteTable",
+              "Effect": "Allow",
+              "Action": "ec2:DisassociateRouteTable",
+              "Resource": [
+                "arn:aws:ec2:*:*:route-table/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "DisassociateRouteTableOnSubnet",
+              "Effect": "Allow",
+              "Action": "ec2:DisassociateRouteTable",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*"
+              ]
+            },
+            {
+              "Sid": "ModifyVpcEndpointOnRouteTable",
+              "Effect": "Allow",
+              "Action": "ec2:ModifyVpcEndpoint",
+              "Resource": [
+                "arn:aws:ec2:*:*:route-table/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/managedByFIS": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ModifyVpcEndpoint",
+              "Effect": "Allow",
+              "Action": "ec2:ModifyVpcEndpoint",
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc-endpoint/*"
+              ]
+            },
+            {
+              "Sid": "TransitGatewayRouteTableAssociation",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DisassociateTransitGatewayRouteTable",
+                "ec2:AssociateTransitGatewayRouteTable"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:transit-gateway-route-table/*",
+                "arn:aws:ec2:*:*:transit-gateway-attachment/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-10-26T20:32:50.000Z",
-    "lastUpdatedDate": "2022-10-26T20:32:50.000Z"
+    "lastUpdatedDate": "2024-01-25T16:07:44.000Z"
   },
   "AWSFaultInjectionSimulatorEKSAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorEKSAccess",
@@ -477949,8 +478482,8 @@
   },
   "AWSFaultInjectionSimulatorECSAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorECSAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2022-10-26T20:37:56.000Z",
@@ -478043,10 +478576,84 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2022-10-26T20:37:56.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Clusters",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:DescribeClusters",
+                "ecs:ListContainerInstances"
+              ],
+              "Resource": [
+                "arn:aws:ecs:*:*:cluster/*"
+              ]
+            },
+            {
+              "Sid": "Tasks",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:DescribeTasks",
+                "ecs:StopTask"
+              ],
+              "Resource": [
+                "arn:aws:ecs:*:*:task/*/*"
+              ]
+            },
+            {
+              "Sid": "ContainerInstances",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:UpdateContainerInstancesState"
+              ],
+              "Resource": [
+                "arn:aws:ecs:*:*:container-instance/*/*"
+              ]
+            },
+            {
+              "Sid": "ListTasks",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:ListTasks"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SSMSend",
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": [
+                "arn:aws:ssm:*:*:managed-instance/*",
+                "arn:aws:ssm:*:*:document/*"
+              ]
+            },
+            {
+              "Sid": "SSMList",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:ListCommands",
+                "ssm:CancelCommand"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TargetResolutionByTags",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-10-26T20:37:56.000Z",
-    "lastUpdatedDate": "2023-06-01T10:48:27.000Z"
+    "lastUpdatedDate": "2024-01-25T16:16:02.000Z"
   },
   "AWSFaultInjectionSimulatorEC2Access": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorEC2Access",
