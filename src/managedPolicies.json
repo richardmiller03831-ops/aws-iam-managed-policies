@@ -503993,5 +503993,44 @@
     },
     "createdDate": "2024-01-31T23:29:42.000Z",
     "lastUpdatedDate": "2024-01-31T23:29:42.000Z"
+  },
+  "AmazonSageMakerCanvasBedrockAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonSageMakerCanvasBedrockAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-02-02T18:37:25.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "S3CanvasAccess",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::sagemaker-*/Canvas",
+                "arn:aws:s3:::sagemaker-*/Canvas/*"
+              ]
+            },
+            {
+              "Sid": "S3BucketAccess",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket"
+              ],
+              "Resource": [
+                "arn:aws:s3:::sagemaker-*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-02-02T18:37:25.000Z",
+    "lastUpdatedDate": "2024-02-02T18:37:25.000Z"
   }
 }
