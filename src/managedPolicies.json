@@ -141141,8 +141141,8 @@
   },
   "AmazonLexFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonLexFullAccess",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2017-04-11T23:20:36.000Z",
@@ -142032,10 +142032,228 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2017-04-11T23:20:36.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonLexFullAccessStatement1",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:DescribeAlarmsForMetric",
+                "kms:DescribeKey",
+                "kms:ListAliases",
+                "lambda:GetPolicy",
+                "lambda:ListFunctions",
+                "lex:*",
+                "polly:DescribeVoices",
+                "polly:SynthesizeSpeech",
+                "kendra:ListIndices",
+                "iam:ListRoles",
+                "s3:ListAllMyBuckets",
+                "logs:DescribeLogGroups",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement2",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:AddPermission",
+                "lambda:RemovePermission"
+              ],
+              "Resource": "arn:aws:lambda:*:*:function:AmazonLex*",
+              "Condition": {
+                "StringEquals": {
+                  "lambda:Principal": "lex.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement3",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/lex.amazonaws.com/AWSServiceRoleForLexBots",
+                "arn:aws:iam::*:role/aws-service-role/channels.lex.amazonaws.com/AWSServiceRoleForLexChannels",
+                "arn:aws:iam::*:role/aws-service-role/lexv2.amazonaws.com/AWSServiceRoleForLexV2Bots*",
+                "arn:aws:iam::*:role/aws-service-role/channels.lexv2.amazonaws.com/AWSServiceRoleForLexV2Channels*",
+                "arn:aws:iam::*:role/aws-service-role/replication.lexv2.amazonaws.com/AWSServiceRoleForLexV2Replication*"
+              ]
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement4",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/lex.amazonaws.com/AWSServiceRoleForLexBots"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "lex.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement5",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/channels.lex.amazonaws.com/AWSServiceRoleForLexChannels"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "channels.lex.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement6",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/lexv2.amazonaws.com/AWSServiceRoleForLexV2Bots*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "lexv2.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement7",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/channels.lexv2.amazonaws.com/AWSServiceRoleForLexV2Channels*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "channels.lexv2.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement8",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/replication.lexv2.amazonaws.com/AWSServiceRoleForLexV2Replication*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "lexv2.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement9",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteServiceLinkedRole",
+                "iam:GetServiceLinkedRoleDeletionStatus"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/lex.amazonaws.com/AWSServiceRoleForLexBots",
+                "arn:aws:iam::*:role/aws-service-role/channels.lex.amazonaws.com/AWSServiceRoleForLexChannels",
+                "arn:aws:iam::*:role/aws-service-role/lexv2.amazonaws.com/AWSServiceRoleForLexV2Bots*",
+                "arn:aws:iam::*:role/aws-service-role/channels.lexv2.amazonaws.com/AWSServiceRoleForLexV2Channels*",
+                "arn:aws:iam::*:role/aws-service-role/replication.lexv2.amazonaws.com/AWSServiceRoleForLexV2Replication*"
+              ]
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement10",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/lex.amazonaws.com/AWSServiceRoleForLexBots"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "lex.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement11",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/lexv2.amazonaws.com/AWSServiceRoleForLexV2Bots*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "lexv2.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement12",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/channels.lexv2.amazonaws.com/AWSServiceRoleForLexV2Channels*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "channels.lexv2.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonLexFullAccessStatement13",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/replication.lexv2.amazonaws.com/AWSServiceRoleForLexV2Replication*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "lexv2.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-04-11T23:20:36.000Z",
-    "lastUpdatedDate": "2021-07-26T21:48:05.000Z"
+    "lastUpdatedDate": "2024-02-07T00:55:22.000Z"
   },
   "AWSCodeStarServiceRole": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSCodeStarServiceRole",
@@ -182064,8 +182282,8 @@
   },
   "CloudWatchAgentServerPolicy": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2018-03-07T01:06:44.000Z",
@@ -182123,10 +182341,47 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2018-03-07T01:06:44.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CWACloudWatchServerPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeTags",
+                "logs:PutLogEvents",
+                "logs:PutRetentionPolicy",
+                "logs:DescribeLogStreams",
+                "logs:DescribeLogGroups",
+                "logs:CreateLogStream",
+                "logs:CreateLogGroup",
+                "xray:PutTraceSegments",
+                "xray:PutTelemetryRecords",
+                "xray:GetSamplingRules",
+                "xray:GetSamplingTargets",
+                "xray:GetSamplingStatisticSummaries"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CWASSMServerPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/AmazonCloudWatch-*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-03-07T01:06:44.000Z",
-    "lastUpdatedDate": "2019-10-17T23:08:51.000Z"
+    "lastUpdatedDate": "2024-02-06T16:37:37.000Z"
   },
   "AWSResourceGroupsReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSResourceGroupsReadOnlyAccess",
@@ -228387,8 +228642,8 @@
   },
   "AWSOrganizationsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSOrganizationsFullAccess",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2018-11-06T20:31:57.000Z",
@@ -228533,15 +228788,55 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2018-11-06T20:31:57.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSOrganizationsFullAccess",
+              "Effect": "Allow",
+              "Action": "organizations:*",
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSOrganizationsFullAccessAccount",
+              "Effect": "Allow",
+              "Action": [
+                "account:PutAlternateContact",
+                "account:DeleteAlternateContact",
+                "account:GetAlternateContact",
+                "account:GetContactInformation",
+                "account:PutContactInformation",
+                "account:ListRegions",
+                "account:EnableRegion",
+                "account:DisableRegion"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSOrganizationsFullAccessCreateSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "organizations.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-06T20:31:57.000Z",
-    "lastUpdatedDate": "2022-12-22T18:22:12.000Z"
+    "lastUpdatedDate": "2024-02-06T17:49:01.000Z"
   },
   "AWSOrganizationsReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSOrganizationsReadOnlyAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2018-11-06T20:32:38.000Z",
@@ -228636,10 +228931,37 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2018-11-06T20:32:38.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSOrganizationsReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:Describe*",
+                "organizations:List*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSOrganizationsReadOnlyAccount",
+              "Effect": "Allow",
+              "Action": [
+                "account:GetAlternateContact",
+                "account:GetContactInformation",
+                "account:ListRegions"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-06T20:32:38.000Z",
-    "lastUpdatedDate": "2022-12-22T18:08:03.000Z"
+    "lastUpdatedDate": "2024-02-06T17:36:59.000Z"
   },
   "AWSServiceRoleForIoTSiteWise": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForIoTSiteWise",
@@ -261003,8 +261325,8 @@
   },
   "LakeFormationDataAccessServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/LakeFormationDataAccessServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2019-06-20T20:46:19.000Z",
@@ -261022,10 +261344,28 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2019-06-20T20:46:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "LakeFormationDataAccessServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-06-20T20:46:19.000Z",
-    "lastUpdatedDate": "2019-06-20T20:46:19.000Z"
+    "lastUpdatedDate": "2024-02-06T18:37:31.000Z"
   },
   "IAMAccessAdvisorReadOnly": {
     "arn": "arn:aws:iam::aws:policy/IAMAccessAdvisorReadOnly",
@@ -293326,8 +293666,8 @@
   },
   "Health_OrganizationsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/Health_OrganizationsServiceRolePolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2019-12-16T13:28:21.000Z",
@@ -293379,10 +293719,30 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2019-12-16T13:28:21.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "HealthAPIOrganizationView0",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListAccounts",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListDelegatedAdministrators",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeAccount"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-12-16T13:28:21.000Z",
-    "lastUpdatedDate": "2023-07-19T14:34:18.000Z"
+    "lastUpdatedDate": "2024-02-06T16:07:08.000Z"
   },
   "AWSImageBuilderReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSImageBuilderReadOnlyAccess",
