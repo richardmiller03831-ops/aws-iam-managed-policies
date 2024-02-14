@@ -134384,8 +134384,8 @@
   },
   "AWSXrayReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSXrayReadOnlyAccess",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2016-12-01T18:27:02.000Z",
@@ -134578,10 +134578,45 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2016-12-01T18:27:02.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSXrayReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "xray:GetSamplingRules",
+                "xray:GetSamplingTargets",
+                "xray:GetSamplingStatisticSummaries",
+                "xray:BatchGetTraces",
+                "xray:BatchGetTraceSummaryById",
+                "xray:GetDistinctTraceGraphs",
+                "xray:GetServiceGraph",
+                "xray:GetTraceGraph",
+                "xray:GetTraceSummaries",
+                "xray:GetGroups",
+                "xray:GetGroup",
+                "xray:ListTagsForResource",
+                "xray:ListResourcePolicies",
+                "xray:GetTimeSeriesServiceStatistics",
+                "xray:GetInsightSummaries",
+                "xray:GetInsight",
+                "xray:GetInsightEvents",
+                "xray:GetInsightImpactGraph"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2016-12-01T18:27:02.000Z",
-    "lastUpdatedDate": "2022-11-15T23:13:57.000Z"
+    "lastUpdatedDate": "2024-02-14T00:35:02.000Z"
   },
   "AWSXrayFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSXrayFullAccess",
@@ -225265,8 +225300,8 @@
   },
   "AWSXRayDaemonWriteAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2018-08-28T23:00:33.000Z",
@@ -225288,10 +225323,32 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2018-08-28T23:00:33.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSXRayDaemonWriteAccess",
+              "Effect": "Allow",
+              "Action": [
+                "xray:PutTraceSegments",
+                "xray:PutTelemetryRecords",
+                "xray:GetSamplingRules",
+                "xray:GetSamplingTargets",
+                "xray:GetSamplingStatisticSummaries"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-08-28T23:00:33.000Z",
-    "lastUpdatedDate": "2018-08-28T23:00:33.000Z"
+    "lastUpdatedDate": "2024-02-13T21:58:30.000Z"
   },
   "AmazonConnectServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonConnectServiceLinkedRolePolicy",
