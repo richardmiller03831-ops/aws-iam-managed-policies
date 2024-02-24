@@ -303586,8 +303586,8 @@
   },
   "AWSThinkboxAWSPortalAdminPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSThinkboxAWSPortalAdminPolicy",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2020-05-27T19:41:02.000Z",
@@ -305873,10 +305873,436 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2020-05-27T19:41:02.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSThinkboxAWSPortal1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachInternetGateway",
+                "ec2:AssociateAddress",
+                "ec2:AssociateRouteTable",
+                "ec2:AllocateAddress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:CreateFleet",
+                "ec2:CreateLaunchTemplate",
+                "ec2:CreateInternetGateway",
+                "ec2:CreateNatGateway",
+                "ec2:CreatePlacementGroup",
+                "ec2:CreateRoute",
+                "ec2:CreateRouteTable",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateSubnet",
+                "ec2:CreateVpc",
+                "ec2:CreateVpcEndpoint",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeFleets",
+                "ec2:DescribeFleetHistory",
+                "ec2:DescribeFleetInstances",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeTags",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeRegions",
+                "ec2:DescribeSpotFleetRequestHistory",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSpotFleetInstances",
+                "ec2:DescribeSpotFleetRequests",
+                "ec2:DescribeSpotPriceHistory",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:GetConsoleOutput",
+                "ec2:ImportKeyPair",
+                "ec2:ReleaseAddress",
+                "ec2:RequestSpotFleet",
+                "ec2:CancelSpotFleetRequests",
+                "ec2:DisassociateAddress",
+                "ec2:DeleteFleets",
+                "ec2:DeleteLaunchTemplate",
+                "ec2:DeleteVpc",
+                "ec2:DeletePlacementGroup",
+                "ec2:DeleteVpcEndpoints",
+                "ec2:DeleteInternetGateway",
+                "ec2:DeleteSecurityGroup",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:DeleteRoute",
+                "ec2:DeleteRouteTable",
+                "ec2:DisassociateRouteTable",
+                "ec2:DeleteSubnet",
+                "ec2:DeleteNatGateway",
+                "ec2:DetachInternetGateway",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:ModifyFleet",
+                "ec2:ModifySpotFleetRequest",
+                "ec2:ModifyVpcAttribute"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal2",
+              "Effect": "Allow",
+              "Action": "ec2:RunInstances",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:key-pair/*",
+                "arn:aws:ec2:*::snapshot/*",
+                "arn:aws:ec2:*:*:launch-template/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:placement-group/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*::image/*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal3",
+              "Effect": "Allow",
+              "Action": "ec2:RunInstances",
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:InstanceProfile": "arn:aws:iam::*:instance-profile/AWSPortal*"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal4",
+              "Effect": "Allow",
+              "Action": "ec2:TerminateInstances",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/aws:cloudformation:logical-id": "ReverseForwarder"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal5",
+              "Effect": "Allow",
+              "Action": "ec2:TerminateInstances",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/aws:ec2spot:fleet-request-id": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal6",
+              "Effect": "Allow",
+              "Action": "ec2:TerminateInstances",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:PlacementGroup": "*DeadlinePlacementGroup*"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal7",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:PlacementGroup": "*DeadlinePlacementGroup*"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal8",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:CreateAction": "RunInstances"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal9",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:internet-gateway/*",
+                "arn:aws:ec2:*:*:route-table/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:natgateway/*",
+                "arn:aws:ec2:*:*:elastic-ip/*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal10",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetUser"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal11",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetInstanceProfile"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:instance-profile/AWSPortal*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal12",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetPolicy",
+                "iam:ListEntitiesForPolicy",
+                "iam:ListPolicyVersions"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:policy/AWSPortal*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal13",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:GetRolePolicy"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/AWSPortal*",
+                "arn:aws:iam::*:role/DeadlineSpot*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal14",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/AWSPortal*",
+                "arn:aws:iam::*:role/DeadlineSpot*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com",
+                    "ec2fleet.amazonaws.com",
+                    "spot.amazonaws.com",
+                    "spotfleet.amazonaws.com",
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal15",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "ec2fleet.amazonaws.com",
+                    "spot.amazonaws.com",
+                    "spotfleet.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal16",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:GetBucketLocation",
+                "s3:GetBucketLogging",
+                "s3:GetBucketVersioning",
+                "s3:PutBucketAcl",
+                "s3:PutBucketCORS",
+                "s3:PutBucketVersioning",
+                "s3:GetBucketAcl",
+                "s3:GetObject",
+                "s3:PutBucketLogging",
+                "s3:PutBucketTagging",
+                "s3:PutObject",
+                "s3:ListBucket",
+                "s3:ListBucketVersions",
+                "s3:PutEncryptionConfiguration",
+                "s3:PutLifecycleConfiguration",
+                "s3:DeleteBucket",
+                "s3:DeleteObject",
+                "s3:DeleteBucketPolicy",
+                "s3:DeleteObjectVersion"
+              ],
+              "Resource": [
+                "arn:aws:s3::*:awsportal*",
+                "arn:aws:s3::*:stack*",
+                "arn:aws:s3::*:aws-portal-cache*",
+                "arn:aws:s3::*:logs-for-aws-portal-cache*",
+                "arn:aws:s3::*:logs-for-stack*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal17",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutBucketPolicy"
+              ],
+              "Resource": [
+                "arn:aws:s3::*:logs-for-aws-portal-cache*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal18",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutBucketOwnershipControls"
+              ],
+              "Resource": [
+                "arn:aws:s3::*:logs-for-stack*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal19",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal20",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:Scan"
+              ],
+              "Resource": "arn:aws:dynamodb:*:*:table/DeadlineFleetHealth*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal21",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:DescribeStackEvents",
+                "cloudformation:DescribeStackResources",
+                "cloudformation:DeleteStack",
+                "cloudformation:DeleteChangeSet",
+                "cloudformation:ListStackResources",
+                "cloudformation:CreateChangeSet",
+                "cloudformation:DescribeChangeSet",
+                "cloudformation:ExecuteChangeSet",
+                "cloudformation:UpdateTerminationProtection"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/stack*/*",
+                "arn:aws:cloudformation:*:*:stack/Deadline*/*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal22",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:EstimateTemplateCost",
+                "cloudformation:DescribeStacks",
+                "cloudformation:ListStacks"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal23",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogStreams",
+                "logs:GetLogEvents",
+                "logs:PutRetentionPolicy",
+                "logs:DeleteRetentionPolicy"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/thinkbox*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal24",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogGroups",
+                "logs:CreateLogGroup"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal25",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Encrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "s3.*.amazonaws.com",
+                    "secretsmanager.*.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal26",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "secretsmanager:Name": [
+                    "rcs-tls-pw*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal27",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:UpdateSecret",
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:rcs-tls-pw*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-05-27T19:41:02.000Z",
-    "lastUpdatedDate": "2023-04-18T18:24:02.000Z"
+    "lastUpdatedDate": "2024-02-23T22:25:47.000Z"
   },
   "AWSBackupServiceLinkedRolePolicyForBackup": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSBackupServiceLinkedRolePolicyForBackup",
@@ -496250,8 +496676,8 @@
   },
   "AmazonSecurityLakeAdministrator": {
     "arn": "arn:aws:iam::aws:policy/AmazonSecurityLakeAdministrator",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-05-30T22:04:10.000Z",
@@ -496682,10 +497108,484 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-05-30T22:04:10.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowActionsWithAnyResource",
+              "Effect": "Allow",
+              "Action": [
+                "securitylake:*",
+                "organizations:DescribeOrganization",
+                "organizations:ListDelegatedServicesForAccount",
+                "organizations:ListAccounts",
+                "iam:ListRoles",
+                "ram:GetResourceShareAssociations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowActionsWithAnyResourceViaSecurityLake",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateCrawler",
+                "glue:StopCrawlerSchedule",
+                "lambda:CreateEventSourceMapping",
+                "lakeformation:GrantPermissions",
+                "lakeformation:ListPermissions",
+                "lakeformation:RegisterResource",
+                "lakeformation:RevokePermissions",
+                "lakeformation:GetDatalakeSettings",
+                "events:ListConnections",
+                "events:ListApiDestinations",
+                "iam:GetRole",
+                "iam:ListAttachedRolePolicies",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowManagingSecurityLakeS3Buckets",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:PutBucketPolicy",
+                "s3:PutBucketPublicAccessBlock",
+                "s3:PutBucketNotification",
+                "s3:PutBucketTagging",
+                "s3:PutEncryptionConfiguration",
+                "s3:PutBucketVersioning",
+                "s3:PutReplicationConfiguration",
+                "s3:PutLifecycleConfiguration",
+                "s3:ListBucket",
+                "s3:PutObject",
+                "s3:GetBucketNotification"
+              ],
+              "Resource": "arn:aws:s3:::aws-security-data-lake*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowLambdaCreateFunction",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:CreateFunction"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:SecurityLake_Glue_Partition_Updater_Lambda*",
+                "arn:aws:lambda:*:*:function:AmazonSecurityLake*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowLambdaAddPermission",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:AddPermission"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:SecurityLake_Glue_Partition_Updater_Lambda*",
+                "arn:aws:lambda:*:*:function:AmazonSecurityLake*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                },
+                "StringEquals": {
+                  "lambda:Principal": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowGlueActions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateDatabase",
+                "glue:GetDatabase",
+                "glue:CreateTable",
+                "glue:GetTable"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/amazon_security_lake_glue_db*",
+                "arn:aws:glue:*:*:table/amazon_security_lake_glue_db*/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEventBridgeActions",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutTargets",
+                "events:PutRule",
+                "events:DescribeRule",
+                "events:CreateApiDestination",
+                "events:CreateConnection",
+                "events:UpdateConnection",
+                "events:UpdateApiDestination",
+                "events:DeleteConnection",
+                "events:DeleteApiDestination",
+                "events:ListTargetsByRule",
+                "events:RemoveTargets",
+                "events:DeleteRule"
+              ],
+              "Resource": [
+                "arn:aws:events:*:*:rule/AmazonSecurityLake*",
+                "arn:aws:events:*:*:rule/SecurityLake*",
+                "arn:aws:events:*:*:api-destination/AmazonSecurityLake*",
+                "arn:aws:events:*:*:connection/AmazonSecurityLake*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSQSActions",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:CreateQueue",
+                "sqs:SetQueueAttributes",
+                "sqs:GetQueueURL",
+                "sqs:AddPermission",
+                "sqs:GetQueueAttributes",
+                "sqs:DeleteQueue"
+              ],
+              "Resource": [
+                "arn:aws:sqs:*:*:SecurityLake*",
+                "arn:aws:sqs:*:*:AmazonSecurityLake*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowKmsCmkGrantForSecurityLake",
+              "Effect": "Allow",
+              "Action": "kms:CreateGrant",
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                },
+                "StringLike": {
+                  "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::aws-security-data-lake*"
+                },
+                "ForAllValues:StringEquals": {
+                  "kms:GrantOperations": [
+                    "GenerateDataKey",
+                    "RetireGrant",
+                    "Decrypt"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowEnablingQueryBasedSubscribers",
+              "Effect": "Allow",
+              "Action": [
+                "ram:CreateResourceShare",
+                "ram:AssociateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLikeIfExists": {
+                  "ram:ResourceArn": [
+                    "arn:aws:glue:*:*:catalog",
+                    "arn:aws:glue:*:*:database/amazon_security_lake_glue_db*",
+                    "arn:aws:glue:*:*:table/amazon_security_lake_glue_db*/*"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowConfiguringQueryBasedSubscribers",
+              "Effect": "Allow",
+              "Action": [
+                "ram:UpdateResourceShare",
+                "ram:GetResourceShares",
+                "ram:DisassociateResourceShare",
+                "ram:DeleteResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:ResourceShareName": "LakeFormation*"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowConfiguringCredentialsForSubscriberNotification",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret",
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:PutSecretValue"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:events!connection/AmazonSecurityLake-*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleForUpdatingGluePartitionsSecLakeArn",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AmazonSecurityLakeMetaStoreManager",
+                "arn:aws:iam::*:role/service-role/AmazonSecurityLakeMetaStoreManagerV2"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "lambda.amazonaws.com"
+                },
+                "StringLike": {
+                  "iam:AssociatedResourceARN": "arn:aws:securitylake:*:*:data-lake/default"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleForUpdatingGluePartitionsLambdaArn",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AmazonSecurityLakeMetaStoreManager",
+                "arn:aws:iam::*:role/service-role/AmazonSecurityLakeMetaStoreManagerV2"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "lambda.amazonaws.com"
+                },
+                "StringLike": {
+                  "iam:AssociatedResourceARN": [
+                    "arn:aws:lambda:*:*:function:SecurityLake_Glue_Partition_Updater_Lambda*",
+                    "arn:aws:lambda:*:*:function:AmazonSecurityLake*"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleForCrossRegionReplicationSecLakeArn",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/service-role/AmazonSecurityLakeS3ReplicationRole",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "s3.amazonaws.com"
+                },
+                "StringLike": {
+                  "iam:AssociatedResourceARN": "arn:aws:securitylake:*:*:data-lake/default"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleForCrossRegionReplicationS3Arn",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/service-role/AmazonSecurityLakeS3ReplicationRole",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "s3.amazonaws.com"
+                },
+                "StringLike": {
+                  "iam:AssociatedResourceARN": "arn:aws:s3:::aws-security-data-lake*"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleForCustomSourceCrawlerSecLakeArn",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/service-role/AmazonSecurityLakeCustomDataGlueCrawler*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "glue.amazonaws.com"
+                },
+                "StringLike": {
+                  "iam:AssociatedResourceARN": "arn:aws:securitylake:*:*:data-lake/default"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleForCustomSourceCrawlerGlueArn",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/service-role/AmazonSecurityLakeCustomDataGlueCrawler*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "glue.amazonaws.com"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleForSubscriberNotificationSecLakeArn",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/service-role/AmazonSecurityLakeSubscriberEventBridge",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "events.amazonaws.com"
+                },
+                "StringLike": {
+                  "iam:AssociatedResourceARN": "arn:aws:securitylake:*:*:subscriber/*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleForSubscriberNotificationEventsArn",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/service-role/AmazonSecurityLakeSubscriberEventBridge",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "events.amazonaws.com"
+                },
+                "StringLike": {
+                  "iam:AssociatedResourceARN": "arn:aws:events:*:*:rule/AmazonSecurityLake*"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowOnboardingToSecurityLakeDependencies",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/securitylake.amazonaws.com/AWSServiceRoleForSecurityLake",
+                "arn:aws:iam::*:role/aws-service-role/lakeformation.amazonaws.com/AWSServiceRoleForLakeFormationDataAccess",
+                "arn:aws:iam::*:role/aws-service-role/apidestinations.events.amazonaws.com/AWSServiceRoleForAmazonEventBridgeApiDestinations"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": [
+                    "securitylake.amazonaws.com",
+                    "lakeformation.amazonaws.com",
+                    "apidestinations.events.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowRolePolicyActionsforSubscibersandSources",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateRole",
+                "iam:PutRolePolicy",
+                "iam:DeleteRolePolicy"
+              ],
+              "Resource": "arn:aws:iam::*:role/AmazonSecurityLake*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PermissionsBoundary": "arn:aws:iam::aws:policy/AmazonSecurityLakePermissionsBoundary"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowRegisterS3LocationInLakeFormation",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PutRolePolicy",
+                "iam:GetRolePolicy"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/lakeformation.amazonaws.com/AWSServiceRoleForLakeFormationDataAccess",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowIAMActionsByResource",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListRolePolicies",
+                "iam:DeleteRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/AmazonSecurityLake*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "S3ReadAccessToSecurityLakes",
+              "Effect": "Allow",
+              "Action": [
+                "s3:Get*",
+                "s3:List*"
+              ],
+              "Resource": "arn:aws:s3:::aws-security-data-lake-*"
+            },
+            {
+              "Sid": "S3ReadAccessToSecurityLakeMetastoreObject",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion"
+              ],
+              "Resource": "arn:aws:s3:::security-lake-meta-store-manager-*"
+            },
+            {
+              "Sid": "S3ResourcelessReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetAccountPublicAccessBlock",
+                "s3:ListAccessPoints",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-05-30T22:04:10.000Z",
-    "lastUpdatedDate": "2023-05-30T22:04:10.000Z"
+    "lastUpdatedDate": "2024-02-23T16:01:57.000Z"
   },
   "ROSASRESupportPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/ROSASRESupportPolicy",
