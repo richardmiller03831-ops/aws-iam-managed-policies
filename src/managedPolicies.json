@@ -179295,8 +179295,8 @@
   },
   "AutoScalingServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AutoScalingServiceRolePolicy",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2018-01-08T23:10:55.000Z",
@@ -179980,10 +179980,132 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2018-01-08T23:10:55.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "EC2InstanceManagement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachClassicLinkVpc",
+                "ec2:CancelSpotInstanceRequests",
+                "ec2:CreateFleet",
+                "ec2:CreateTags",
+                "ec2:DeleteTags",
+                "ec2:Describe*",
+                "ec2:DetachClassicLinkVpc",
+                "ec2:GetInstanceTypesFromInstanceRequirements",
+                "ec2:GetSecurityGroupsForVpc",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:RequestSpotInstances",
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "ec2:StopInstances",
+                "ec2:TerminateInstances"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2InstanceProfileManagement",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "ec2.amazonaws.com*"
+                }
+              }
+            },
+            {
+              "Sid": "EC2SpotManagement",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "spot.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ELBManagement",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:Register*",
+                "elasticloadbalancing:Deregister*",
+                "elasticloadbalancing:Describe*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CWManagement",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DeleteAlarms",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData",
+                "cloudwatch:PutMetricAlarm"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SNSManagement",
+              "Effect": "Allow",
+              "Action": [
+                "sns:Publish"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EventBridgeRuleManagement",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule",
+                "events:PutTargets",
+                "events:RemoveTargets",
+                "events:DeleteRule",
+                "events:DescribeRule"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "events:ManagedBy": "autoscaling.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SystemsManagerParameterManagement",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameters"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "VpcLatticeManagement",
+              "Effect": "Allow",
+              "Action": [
+                "vpc-lattice:DeregisterTargets",
+                "vpc-lattice:GetTargetGroup",
+                "vpc-lattice:ListTargets",
+                "vpc-lattice:ListTargetGroups",
+                "vpc-lattice:RegisterTargets"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-01-08T23:10:55.000Z",
-    "lastUpdatedDate": "2022-12-06T20:15:29.000Z"
+    "lastUpdatedDate": "2024-02-29T17:48:58.000Z"
   },
   "AmazonRoute53AutoNamingReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonRoute53AutoNamingReadOnlyAccess",
@@ -488775,8 +488897,8 @@
   },
   "SecurityLakeServiceLinkedRole": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/SecurityLakeServiceLinkedRole",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-11-29T14:03:33.000Z",
@@ -488846,10 +488968,116 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-11-29T14:03:33.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "OrganizationsPolicies",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListAccounts",
+                "organizations:DescribeOrganization"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "DescribeOrgAccounts",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeAccount"
+              ],
+              "Resource": [
+                "arn:aws:organizations::*:account/o-*/*"
+              ]
+            },
+            {
+              "Sid": "AllowManagementOfServiceLinkedChannel",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:CreateServiceLinkedChannel",
+                "cloudtrail:DeleteServiceLinkedChannel",
+                "cloudtrail:GetServiceLinkedChannel",
+                "cloudtrail:UpdateServiceLinkedChannel"
+              ],
+              "Resource": "arn:aws:cloudtrail:*:*:channel/aws-service-channel/security-lake/*"
+            },
+            {
+              "Sid": "AllowListServiceLinkedChannel",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:ListServiceLinkedChannels"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DescribeAnyVpc",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcs"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ListDelegatedAdmins",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListDelegatedAdministrators"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": "securitylake.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowWafLoggingConfiguration",
+              "Effect": "Allow",
+              "Action": [
+                "wafv2:PutLoggingConfiguration",
+                "wafv2:GetLoggingConfiguration",
+                "wafv2:ListLoggingConfigurations",
+                "wafv2:DeleteLoggingConfiguration"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "wafv2:LogScope": "SecurityLake"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPutLoggingConfiguration",
+              "Effect": "Allow",
+              "Action": [
+                "wafv2:PutLoggingConfiguration"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ArnLike": {
+                  "wafv2:LogDestinationResource": "arn:aws:s3:::aws-waf-logs-security-lake-*"
+                }
+              }
+            },
+            {
+              "Sid": "ListWebACLs",
+              "Effect": "Allow",
+              "Action": [
+                "wafv2:ListWebACLs"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-11-29T14:03:33.000Z",
-    "lastUpdatedDate": "2022-11-29T14:03:33.000Z"
+    "lastUpdatedDate": "2024-02-29T19:14:11.000Z"
   },
   "AmazonSecurityLakePermissionsBoundary": {
     "arn": "arn:aws:iam::aws:policy/AmazonSecurityLakePermissionsBoundary",
