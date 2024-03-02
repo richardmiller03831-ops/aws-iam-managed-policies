@@ -493710,8 +493710,8 @@
   },
   "AWSServiceRoleForCodeWhispererPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForCodeWhispererPolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v2": {
         "createdDate": "2023-05-26T18:27:32.000Z",
@@ -493903,10 +493903,83 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2023-03-24T19:39:12.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "sid1",
+              "Effect": "Allow",
+              "Action": [
+                "sso-directory:ListMembersInGroup"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "sid2",
+              "Effect": "Allow",
+              "Action": [
+                "sso:ListProfileAssociations",
+                "sso:ListProfiles",
+                "sso:ListDirectoryAssociations",
+                "sso:DescribeRegisteredRegions",
+                "sso:GetProfile",
+                "sso:GetManagedApplicationInstance",
+                "sso:ListApplicationAssignments",
+                "sso:DescribeInstance"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "sid3",
+              "Effect": "Allow",
+              "Action": [
+                "codeguru-security:CreateUploadUrl"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "sid4",
+              "Effect": "Allow",
+              "Action": [
+                "codeguru-security:CreateScan",
+                "codeguru-security:GetScan",
+                "codeguru-security:ListFindings",
+                "codeguru-security:GetFindings"
+              ],
+              "Resource": [
+                "arn:aws:codeguru-security:*:*:scans/CodeWhisperer-*"
+              ]
+            },
+            {
+              "Sid": "sid5",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/CodeWhisperer"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-03-24T19:39:12.000Z",
-    "lastUpdatedDate": "2023-06-28T16:57:20.000Z"
+    "lastUpdatedDate": "2024-03-01T23:35:24.000Z"
   },
   "AmazonGrafanaCloudWatchAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonGrafanaCloudWatchAccess",
