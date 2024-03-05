@@ -195333,8 +195333,8 @@
   },
   "AmazonEKS_CNI_Policy": {
     "arn": "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v3": {
         "createdDate": "2019-06-27T18:10:37.000Z",
@@ -195464,10 +195464,47 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2018-05-27T21:07:42.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonEKSCNIPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssignPrivateIpAddresses",
+                "ec2:AttachNetworkInterface",
+                "ec2:CreateNetworkInterface",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeInstances",
+                "ec2:DescribeTags",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeSubnets",
+                "ec2:DetachNetworkInterface",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:UnassignPrivateIpAddresses"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonEKSCNIPolicyENITag",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-05-27T21:07:42.000Z",
-    "lastUpdatedDate": "2020-04-20T20:52:01.000Z"
+    "lastUpdatedDate": "2024-03-04T20:20:55.000Z"
   },
   "AmazonEKSServicePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonEKSServicePolicy",
@@ -474753,8 +474790,8 @@
   },
   "AWSMigrationHubOrchestratorServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSMigrationHubOrchestratorServiceRolePolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2022-04-20T02:24:04.000Z",
@@ -475128,10 +475165,160 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2022-04-20T02:24:04.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ApplicationDiscoveryService",
+              "Effect": "Allow",
+              "Action": [
+                "discovery:DescribeConfigurations",
+                "discovery:ListConfigurations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "LaunchWizard",
+              "Effect": "Allow",
+              "Action": [
+                "launchwizard:ListProvisionedApps",
+                "launchwizard:DescribeProvisionedApp",
+                "launchwizard:ListDeployments",
+                "launchwizard:GetDeployment"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2instances",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ec2MGNLaunchTemplate",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateLaunchTemplateVersion",
+                "ec2:ModifyLaunchTemplate"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AWSApplicationMigrationServiceManaged": "mgn.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ec2LaunchTemplates",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeLaunchTemplates"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "getHomeRegion",
+              "Action": [
+                "mgh:GetHomeRegion"
+              ],
+              "Effect": "Allow",
+              "Resource": "*"
+            },
+            {
+              "Sid": "SSMcommand",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand",
+                "ssm:GetCommandInvocation",
+                "ssm:CancelCommand"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*::document/AWS-RunRemoteScript",
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:s3:::aws-migrationhub-orchestrator-*",
+                "arn:aws:s3:::migrationhub-orchestrator-*"
+              ]
+            },
+            {
+              "Sid": "SSM",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeInstanceInformation",
+                "ssm:GetCommandInvocation"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "s3GetObject",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::migrationhub-orchestrator-*",
+                "arn:aws:s3:::migrationhub-orchestrator-*/*"
+              ]
+            },
+            {
+              "Sid": "EventBridge",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutTargets",
+                "events:DescribeRule",
+                "events:DeleteRule",
+                "events:PutRule",
+                "events:RemoveTargets"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/MigrationHubOrchestratorManagedRule*"
+            },
+            {
+              "Sid": "MGN",
+              "Effect": "Allow",
+              "Action": [
+                "mgn:GetReplicationConfiguration",
+                "mgn:GetLaunchConfiguration",
+                "mgn:StartCutover",
+                "mgn:FinalizeCutover",
+                "mgn:StartTest",
+                "mgn:UpdateReplicationConfiguration",
+                "mgn:DescribeSourceServers",
+                "mgn:MarkAsArchived",
+                "mgn:ChangeServerLifeCycleState"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ec2DescribeImportImage",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeImportImageTasks"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "s3ListBucket",
+              "Effect": "Allow",
+              "Action": "s3:ListBucket",
+              "Resource": "arn:aws:s3:::*",
+              "Condition": {
+                "StringLike": {
+                  "s3:prefix": "migrationhub-orchestrator-vmie-*"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-04-20T02:24:04.000Z",
-    "lastUpdatedDate": "2023-02-24T20:28:36.000Z"
+    "lastUpdatedDate": "2024-03-04T18:25:12.000Z"
   },
   "AWSMigrationHubOrchestratorPlugin": {
     "arn": "arn:aws:iam::aws:policy/AWSMigrationHubOrchestratorPlugin",
