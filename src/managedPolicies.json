@@ -82068,8 +82068,8 @@
   },
   "AmazonDynamoDBReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonDynamoDBReadOnlyAccess",
-    "latestVersionId": "v13",
-    "versionsCount": 13,
+    "latestVersionId": "v14",
+    "versionsCount": 14,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:12.000Z",
@@ -82739,10 +82739,79 @@
             }
           ]
         }
+      },
+      "v14": {
+        "createdDate": "2015-02-06T18:40:12.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GeneralReadOnlyAccess",
+              "Action": [
+                "application-autoscaling:DescribeScalableTargets",
+                "application-autoscaling:DescribeScalingActivities",
+                "application-autoscaling:DescribeScalingPolicies",
+                "cloudwatch:DescribeAlarmHistory",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:DescribeAlarmsForMetric",
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:ListMetrics",
+                "cloudwatch:GetMetricData",
+                "datapipeline:DescribeObjects",
+                "datapipeline:DescribePipelines",
+                "datapipeline:GetPipelineDefinition",
+                "datapipeline:ListPipelines",
+                "datapipeline:QueryObjects",
+                "dynamodb:BatchGetItem",
+                "dynamodb:Describe*",
+                "dynamodb:List*",
+                "dynamodb:GetItem",
+                "dynamodb:GetResourcePolicy",
+                "dynamodb:Query",
+                "dynamodb:Scan",
+                "dynamodb:PartiQLSelect",
+                "dax:Describe*",
+                "dax:List*",
+                "dax:GetItem",
+                "dax:BatchGetItem",
+                "dax:Query",
+                "dax:Scan",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups",
+                "iam:GetRole",
+                "iam:ListRoles",
+                "kms:DescribeKey",
+                "kms:ListAliases",
+                "sns:ListSubscriptionsByTopic",
+                "sns:ListTopics",
+                "lambda:ListFunctions",
+                "lambda:ListEventSourceMappings",
+                "lambda:GetFunctionConfiguration",
+                "resource-groups:ListGroups",
+                "resource-groups:ListGroupResources",
+                "resource-groups:GetGroup",
+                "resource-groups:GetGroupQuery",
+                "tag:GetResources",
+                "kinesis:ListStreams",
+                "kinesis:DescribeStream",
+                "kinesis:DescribeStreamSummary"
+              ],
+              "Effect": "Allow",
+              "Resource": "*"
+            },
+            {
+              "Sid": "CCIAccess",
+              "Action": "cloudwatch:GetInsightRuleReport",
+              "Effect": "Allow",
+              "Resource": "arn:aws:cloudwatch:*:*:insight-rule/DynamoDBContributorInsights*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:12.000Z",
-    "lastUpdatedDate": "2021-01-27T01:01:47.000Z"
+    "lastUpdatedDate": "2024-03-20T15:45:01.000Z"
   },
   "AmazonDynamoDBFullAccesswithDataPipeline": {
     "arn": "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccesswithDataPipeline",
@@ -425483,8 +425552,8 @@
   },
   "AWSGlueDataBrewServiceRole": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSGlueDataBrewServiceRole",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2020-12-04T21:26:50.000Z",
@@ -425790,10 +425859,130 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2020-12-04T21:26:50.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GlueDataPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetDatabases",
+                "glue:GetPartitions",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetConnection"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "GluePIIPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:BatchGetCustomEntityTypes",
+                "glue:GetCustomEntityType"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "S3PublicDatasetAccess",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::databrew-public-datasets-*"
+              ]
+            },
+            {
+              "Sid": "EC2NetworkingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcAttribute",
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "EC2DeleteGlueNetworkInterfacePermissions",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteNetworkInterface",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/aws-glue-service-resource": "*"
+                }
+              },
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "EC2GlueTaggingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "aws-glue-service-resource"
+                  ]
+                }
+              },
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "GlueDatabrewLogGroupPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws-glue-databrew/*"
+              ]
+            },
+            {
+              "Sid": "LakeFormationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:GetDataAccess"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SecretsManagerPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:GetSecretValue"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:databrew!default-*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-12-04T21:26:50.000Z",
-    "lastUpdatedDate": "2022-05-09T23:06:36.000Z"
+    "lastUpdatedDate": "2024-03-20T23:28:52.000Z"
   },
   "ECRReplicationServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/ECRReplicationServiceRolePolicy",
