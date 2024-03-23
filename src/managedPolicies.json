@@ -269382,8 +269382,8 @@
   },
   "AWSLakeFormationDataAdmin": {
     "arn": "arn:aws:iam::aws:policy/AWSLakeFormationDataAdmin",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2019-08-08T17:33:44.000Z",
@@ -269491,10 +269491,64 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2019-08-08T17:33:44.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSLakeFormationDataAdminAllow",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:*",
+                "cloudtrail:DescribeTrails",
+                "cloudtrail:LookupEvents",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:CreateDatabase",
+                "glue:UpdateDatabase",
+                "glue:DeleteDatabase",
+                "glue:GetConnections",
+                "glue:SearchTables",
+                "glue:GetTable",
+                "glue:CreateTable",
+                "glue:UpdateTable",
+                "glue:DeleteTable",
+                "glue:GetTableVersions",
+                "glue:GetPartitions",
+                "glue:GetTables",
+                "glue:ListWorkflows",
+                "glue:BatchGetWorkflows",
+                "glue:DeleteWorkflow",
+                "glue:GetWorkflowRuns",
+                "glue:StartWorkflowRun",
+                "glue:GetWorkflow",
+                "s3:ListBucket",
+                "s3:GetBucketLocation",
+                "s3:ListAllMyBuckets",
+                "s3:GetBucketAcl",
+                "iam:ListUsers",
+                "iam:ListRoles",
+                "iam:GetRole",
+                "iam:GetRolePolicy"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSLakeFormationDataAdminDeny",
+              "Effect": "Deny",
+              "Action": [
+                "lakeformation:PutDataLakeSettings"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-08-08T17:33:44.000Z",
-    "lastUpdatedDate": "2019-12-16T22:41:40.000Z"
+    "lastUpdatedDate": "2024-03-22T18:27:42.000Z"
   },
   "AWSIQContractServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSIQContractServiceRolePolicy",
@@ -313117,8 +313171,8 @@
   },
   "AWSLakeFormationCrossAccountManager": {
     "arn": "arn:aws:iam::aws:policy/AWSLakeFormationCrossAccountManager",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2020-08-04T20:59:46.000Z",
@@ -313455,10 +313509,92 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2020-08-04T20:59:46.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowCreateResourceShare",
+              "Effect": "Allow",
+              "Action": [
+                "ram:CreateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLikeIfExists": {
+                  "ram:RequestedResourceType": [
+                    "glue:Table",
+                    "glue:Database",
+                    "glue:Catalog"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowManageResourceShare",
+              "Effect": "Allow",
+              "Action": [
+                "ram:UpdateResourceShare",
+                "ram:DeleteResourceShare",
+                "ram:AssociateResourceShare",
+                "ram:DisassociateResourceShare",
+                "ram:GetResourceShares"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:ResourceShareName": [
+                    "LakeFormation*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowManageResourceSharePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ram:AssociateResourceSharePermission"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:PermissionArn": [
+                    "arn:aws:ram::aws:permission/AWSRAMLFEnabled*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowXAcctManagerPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:PutResourcePolicy",
+                "glue:DeleteResourcePolicy",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeAccount",
+                "ram:Get*",
+                "ram:List*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowOrganizationsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListRoots",
+                "organizations:ListAccountsForParent",
+                "organizations:ListOrganizationalUnitsForParent"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-08-04T20:59:46.000Z",
-    "lastUpdatedDate": "2023-11-01T00:50:49.000Z"
+    "lastUpdatedDate": "2024-03-22T18:51:56.000Z"
   },
   "AmazonLaunchWizard_Fullaccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonLaunchWizard_Fullaccess",
