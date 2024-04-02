@@ -463401,8 +463401,8 @@
   },
   "AWSMigrationHubStrategyCollector": {
     "arn": "arn:aws:iam::aws:policy/AWSMigrationHubStrategyCollector",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2021-10-19T20:15:15.000Z",
@@ -463719,10 +463719,107 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2021-10-19T20:15:15.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "MHSRAllowS3Resources",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:GetBucketAcl",
+                "s3:CreateBucket",
+                "s3:PutEncryptionConfiguration",
+                "s3:PutBucketPublicAccessBlock",
+                "s3:PutBucketVersioning",
+                "s3:PutLifecycleConfiguration",
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "arn:aws:s3:::migrationhub-strategy-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "MHSRAllowS3ListBucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "arn:aws:s3:::*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "MHSRAllowMetricsAndLogs",
+              "Effect": "Allow",
+              "Action": [
+                "application-transformation:PutMetricData",
+                "application-transformation:PutLogData",
+                "application-transformation:StartPortingCompatibilityAssessment",
+                "application-transformation:GetPortingCompatibilityAssessment",
+                "application-transformation:StartPortingRecommendationAssessment",
+                "application-transformation:GetPortingRecommendationAssessment"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "MHSRAllowExecuteAPI",
+              "Effect": "Allow",
+              "Action": [
+                "execute-api:Invoke",
+                "execute-api:ManageConnections"
+              ],
+              "Resource": [
+                "arn:aws:execute-api:*:*:*/prod/*/put-log-data",
+                "arn:aws:execute-api:*:*:*/prod/*/put-metric-data"
+              ]
+            },
+            {
+              "Sid": "MHSRAllowCollectorAPI",
+              "Effect": "Allow",
+              "Action": [
+                "migrationhub-strategy:RegisterCollector",
+                "migrationhub-strategy:GetAntiPattern",
+                "migrationhub-strategy:GetMessage",
+                "migrationhub-strategy:SendMessage",
+                "migrationhub-strategy:ListAntiPatterns",
+                "migrationhub-strategy:ListJarArtifacts",
+                "migrationhub-strategy:UpdateCollectorConfiguration",
+                "migrationhub-strategy:PutLogData",
+                "migrationhub-strategy:PutMetricData"
+              ],
+              "Resource": "arn:aws:migrationhub-strategy:*:*:*"
+            },
+            {
+              "Sid": "MHSRAllowSecretsManager",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:GetSecretValue"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:migrationhub-strategy-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-10-19T20:15:15.000Z",
-    "lastUpdatedDate": "2024-02-05T18:57:29.000Z"
+    "lastUpdatedDate": "2024-04-01T16:21:02.000Z"
   },
   "AWSPanoramaServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSPanoramaServiceLinkedRolePolicy",
@@ -513242,8 +513339,8 @@
   },
   "AmazonDataZoneGlueManageAccessRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonDataZoneGlueManageAccessRolePolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2023-09-22T20:21:53.000Z",
@@ -513652,15 +513749,212 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2023-09-22T20:21:53.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GlueDataQualityPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:ListDataQualityResults",
+                "glue:GetDataQualityResult"
+              ],
+              "Resource": "arn:aws:glue:*:*:dataQualityRuleset/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GlueTableDatabasePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateTable",
+                "glue:DeleteTable",
+                "glue:GetDatabases",
+                "glue:GetTables"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/*",
+                "arn:aws:glue:*:*:table/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "LakeformationResourceSharingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:BatchGrantPermissions",
+                "lakeformation:BatchRevokePermissions",
+                "lakeformation:CreateLakeFormationOptIn",
+                "lakeformation:DeleteLakeFormationOptIn",
+                "lakeformation:GrantPermissions",
+                "lakeformation:GetResourceLFTags",
+                "lakeformation:ListLakeFormationOptIns",
+                "lakeformation:ListPermissions",
+                "lakeformation:RegisterResource",
+                "lakeformation:RevokePermissions",
+                "glue:GetDatabase",
+                "glue:GetTable",
+                "organizations:DescribeOrganization",
+                "ram:GetResourceShareInvitations",
+                "ram:ListResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CrossAccountRAMResourceSharingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:DeleteResourcePolicy",
+                "glue:PutResourcePolicy"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/*",
+                "arn:aws:glue:*:*:table/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "ram.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CrossAccountLakeFormationResourceSharingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ram:CreateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "ram:RequestedResourceType": [
+                    "glue:Table",
+                    "glue:Database",
+                    "glue:Catalog"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CrossAccountRAMResourceShareInvitationPermission",
+              "Effect": "Allow",
+              "Action": [
+                "ram:AcceptResourceShareInvitation"
+              ],
+              "Resource": "arn:aws:ram:*:*:resource-share-invitation/*"
+            },
+            {
+              "Sid": "CrossAccountRAMResourceSharingViaLakeFormationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ram:AssociateResourceShare",
+                "ram:DeleteResourceShare",
+                "ram:DisassociateResourceShare",
+                "ram:GetResourceShares",
+                "ram:ListResourceSharePermissions",
+                "ram:UpdateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:ResourceShareName": [
+                    "LakeFormation*"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CrossAccountRAMResourceSharingViaLakeFormationHybrid",
+              "Effect": "Allow",
+              "Action": "ram:AssociateResourceSharePermission",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:PermissionArn": "arn:aws:ram::aws:permission/AWSRAMLFEnabled*"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "KMSDecryptPermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/datazone:projectId": "proj-all"
+                }
+              }
+            },
+            {
+              "Sid": "GetRoleForDataZone",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonDataZone*"
+              ]
+            },
+            {
+              "Sid": "PassRoleForDataLocationRegistration",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonDataZone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-09-22T20:21:53.000Z",
-    "lastUpdatedDate": "2023-12-14T23:03:20.000Z"
+    "lastUpdatedDate": "2024-04-01T19:05:41.000Z"
   },
   "AmazonDataZoneFullUserAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonDataZoneFullUserAccess",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2023-09-22T21:06:41.000Z",
@@ -514230,15 +514524,137 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2023-09-22T21:06:41.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonDataZoneUserOperations",
+              "Effect": "Allow",
+              "Action": [
+                "datazone:PostTimeSeriesDataPoints",
+                "datazone:ListTimeSeriesDataPoints",
+                "datazone:GetTimeSeriesDataPoint",
+                "datazone:DeleteTimeSeriesDataPoints",
+                "datazone:GetDomain",
+                "datazone:CreateFormType",
+                "datazone:GetFormType",
+                "datazone:GetIamPortalLoginUrl",
+                "datazone:SearchUserProfiles",
+                "datazone:SearchGroupProfiles",
+                "datazone:GetUserProfile",
+                "datazone:GetGroupProfile",
+                "datazone:ListGroupsForUser",
+                "datazone:DeleteFormType",
+                "datazone:CreateAssetType",
+                "datazone:GetAssetType",
+                "datazone:DeleteAssetType",
+                "datazone:CreateGlossary",
+                "datazone:GetGlossary",
+                "datazone:DeleteGlossary",
+                "datazone:UpdateGlossary",
+                "datazone:CreateGlossaryTerm",
+                "datazone:GetGlossaryTerm",
+                "datazone:DeleteGlossaryTerm",
+                "datazone:UpdateGlossaryTerm",
+                "datazone:CreateAsset",
+                "datazone:GetAsset",
+                "datazone:DeleteAsset",
+                "datazone:CreateAssetRevision",
+                "datazone:ListAssetRevisions",
+                "datazone:AcceptPredictions",
+                "datazone:RejectPredictions",
+                "datazone:Search",
+                "datazone:SearchTypes",
+                "datazone:CreateListingChangeSet",
+                "datazone:DeleteListing",
+                "datazone:SearchListings",
+                "datazone:GetListing",
+                "datazone:CreateDataSource",
+                "datazone:GetDataSource",
+                "datazone:DeleteDataSource",
+                "datazone:UpdateDataSource",
+                "datazone:ListDataSources",
+                "datazone:StartDataSourceRun",
+                "datazone:GetDataSourceRun",
+                "datazone:ListDataSourceRuns",
+                "datazone:ListDataSourceRunActivities",
+                "datazone:ListEnvironmentBlueprintConfigurations",
+                "datazone:CreateEnvironmentBlueprint",
+                "datazone:GetEnvironmentBlueprint",
+                "datazone:DeleteEnvironmentBlueprint",
+                "datazone:UpdateEnvironmentBlueprint",
+                "datazone:ListEnvironmentBlueprints",
+                "datazone:CreateProject",
+                "datazone:UpdateProject",
+                "datazone:GetProject",
+                "datazone:DeleteProject",
+                "datazone:ListProjects",
+                "datazone:CreateProjectMembership",
+                "datazone:DeleteProjectMembership",
+                "datazone:ListProjectMemberships",
+                "datazone:CreateEnvironmentProfile",
+                "datazone:GetEnvironmentProfile",
+                "datazone:UpdateEnvironmentProfile",
+                "datazone:DeleteEnvironmentProfile",
+                "datazone:ListEnvironmentProfiles",
+                "datazone:CreateEnvironment",
+                "datazone:GetEnvironment",
+                "datazone:DeleteEnvironment",
+                "datazone:UpdateEnvironment",
+                "datazone:UpdateEnvironmentDeploymentStatus",
+                "datazone:ListEnvironments",
+                "datazone:ListAccountEnvironments",
+                "datazone:GetEnvironmentActionLink",
+                "datazone:GetEnvironmentCredentials",
+                "datazone:GetSubscriptionTarget",
+                "datazone:DeleteSubscriptionTarget",
+                "datazone:ListSubscriptionTargets",
+                "datazone:CreateSubscriptionRequest",
+                "datazone:AcceptSubscriptionRequest",
+                "datazone:UpdateSubscriptionRequest",
+                "datazone:ListWarehouseMetadata",
+                "datazone:RejectSubscriptionRequest",
+                "datazone:GetSubscriptionRequestDetails",
+                "datazone:ListSubscriptionRequests",
+                "datazone:DeleteSubscriptionRequest",
+                "datazone:GetSubscription",
+                "datazone:CancelSubscription",
+                "datazone:GetSubscriptionEligibility",
+                "datazone:ListSubscriptions",
+                "datazone:RevokeSubscription",
+                "datazone:CreateSubscriptionGrant",
+                "datazone:DeleteSubscriptionGrant",
+                "datazone:GetSubscriptionGrant",
+                "datazone:ListSubscriptionGrants",
+                "datazone:UpdateSubscriptionGrantStatus",
+                "datazone:ListNotifications",
+                "datazone:StartMetadataGenerationRun",
+                "datazone:GetMetadataGenerationRun",
+                "datazone:CancelMetadataGenerationRun",
+                "datazone:ListMetadataGenerationRuns"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RAMResourceShareOperations",
+              "Effect": "Allow",
+              "Action": "ram:GetResourceShareAssociations",
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-09-22T21:06:41.000Z",
-    "lastUpdatedDate": "2024-03-12T23:47:37.000Z"
+    "lastUpdatedDate": "2024-04-01T19:27:32.000Z"
   },
   "AmazonDataZoneDomainExecutionRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonDataZoneDomainExecutionRolePolicy",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2023-09-27T21:55:08.000Z",
@@ -514705,10 +515121,131 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2023-09-27T21:55:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DomainExecutionRoleStatement",
+              "Effect": "Allow",
+              "Action": [
+                "datazone:ListTimeSeriesDataPoints",
+                "datazone:GetTimeSeriesDataPoint",
+                "datazone:DeleteTimeSeriesDataPoints",
+                "datazone:AcceptPredictions",
+                "datazone:AcceptSubscriptionRequest",
+                "datazone:CancelSubscription",
+                "datazone:CreateAsset",
+                "datazone:CreateAssetRevision",
+                "datazone:CreateAssetType",
+                "datazone:CreateDataSource",
+                "datazone:CreateEnvironment",
+                "datazone:CreateEnvironmentBlueprint",
+                "datazone:CreateEnvironmentProfile",
+                "datazone:CreateFormType",
+                "datazone:CreateGlossary",
+                "datazone:CreateGlossaryTerm",
+                "datazone:CreateListingChangeSet",
+                "datazone:CreateProject",
+                "datazone:CreateProjectMembership",
+                "datazone:CreateSubscriptionGrant",
+                "datazone:CreateSubscriptionRequest",
+                "datazone:DeleteAsset",
+                "datazone:DeleteAssetType",
+                "datazone:DeleteDataSource",
+                "datazone:DeleteEnvironment",
+                "datazone:DeleteEnvironmentBlueprint",
+                "datazone:DeleteEnvironmentProfile",
+                "datazone:DeleteFormType",
+                "datazone:DeleteGlossary",
+                "datazone:DeleteGlossaryTerm",
+                "datazone:DeleteListing",
+                "datazone:DeleteProject",
+                "datazone:DeleteProjectMembership",
+                "datazone:DeleteSubscriptionGrant",
+                "datazone:DeleteSubscriptionRequest",
+                "datazone:DeleteSubscriptionTarget",
+                "datazone:GetAsset",
+                "datazone:GetAssetType",
+                "datazone:GetDataSource",
+                "datazone:GetDataSourceRun",
+                "datazone:GetDomain",
+                "datazone:GetEnvironment",
+                "datazone:GetEnvironmentActionLink",
+                "datazone:GetEnvironmentBlueprint",
+                "datazone:GetEnvironmentCredentials",
+                "datazone:GetEnvironmentProfile",
+                "datazone:GetFormType",
+                "datazone:GetGlossary",
+                "datazone:GetGlossaryTerm",
+                "datazone:GetGroupProfile",
+                "datazone:GetListing",
+                "datazone:GetProject",
+                "datazone:GetSubscription",
+                "datazone:GetSubscriptionEligibility",
+                "datazone:GetSubscriptionGrant",
+                "datazone:GetSubscriptionRequestDetails",
+                "datazone:GetSubscriptionTarget",
+                "datazone:GetUserProfile",
+                "datazone:ListAccountEnvironments",
+                "datazone:ListAssetRevisions",
+                "datazone:ListDataSourceRunActivities",
+                "datazone:ListDataSourceRuns",
+                "datazone:ListDataSources",
+                "datazone:ListEnvironmentBlueprintConfigurations",
+                "datazone:ListEnvironmentBlueprintConfigurationSummaries",
+                "datazone:ListEnvironmentBlueprints",
+                "datazone:ListEnvironmentProfiles",
+                "datazone:ListEnvironments",
+                "datazone:ListGroupsForUser",
+                "datazone:ListNotifications",
+                "datazone:ListProjectMemberships",
+                "datazone:ListProjects",
+                "datazone:ListSubscriptionGrants",
+                "datazone:ListSubscriptionRequests",
+                "datazone:ListSubscriptionTargets",
+                "datazone:ListSubscriptions",
+                "datazone:ListWarehouseMetadata",
+                "datazone:RejectPredictions",
+                "datazone:RejectSubscriptionRequest",
+                "datazone:RevokeSubscription",
+                "datazone:Search",
+                "datazone:SearchGroupProfiles",
+                "datazone:SearchListings",
+                "datazone:SearchTypes",
+                "datazone:SearchUserProfiles",
+                "datazone:StartDataSourceRun",
+                "datazone:UpdateDataSource",
+                "datazone:UpdateEnvironment",
+                "datazone:UpdateEnvironmentBlueprint",
+                "datazone:UpdateEnvironmentDeploymentStatus",
+                "datazone:UpdateEnvironmentProfile",
+                "datazone:UpdateGlossary",
+                "datazone:UpdateGlossaryTerm",
+                "datazone:UpdateProject",
+                "datazone:UpdateSubscriptionGrantStatus",
+                "datazone:UpdateSubscriptionRequest",
+                "datazone:StartMetadataGenerationRun",
+                "datazone:GetMetadataGenerationRun",
+                "datazone:CancelMetadataGenerationRun",
+                "datazone:ListMetadataGenerationRuns"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RAMResourceShareStatement",
+              "Effect": "Allow",
+              "Action": "ram:GetResourceShareAssociations",
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-09-27T21:55:08.000Z",
-    "lastUpdatedDate": "2024-03-12T23:48:00.000Z"
+    "lastUpdatedDate": "2024-04-01T19:25:31.000Z"
   },
   "AWSS3OnOutpostsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSS3OnOutpostsServiceRolePolicy",
@@ -519400,8 +519937,8 @@
   },
   "AmazonSecurityLakeMetastoreManager": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonSecurityLakeMetastoreManager",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-01-23T15:26:57.000Z",
@@ -519482,10 +520019,106 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-01-23T15:26:57.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowWriteLambdaLogs",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:CreateLogGroup"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/lambda/AmazonSecurityLake*",
+                "arn:aws:logs:*:*:/aws/lambda/AmazonSecurityLake*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowGlueManage",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreatePartition",
+                "glue:BatchCreatePartition",
+                "glue:GetTable",
+                "glue:UpdateTable"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:table/amazon_security_lake_glue_db*/*",
+                "arn:aws:glue:*:*:database/amazon_security_lake_glue_db*",
+                "arn:aws:glue:*:*:catalog"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowToReadFromSqs",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:ReceiveMessage",
+                "sqs:DeleteMessage",
+                "sqs:GetQueueAttributes"
+              ],
+              "Resource": [
+                "arn:aws:sqs:*:*:AmazonSecurityLake*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowMetaDataReadWrite",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:PutObject",
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::aws-security-data-lake*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowMetaDataCleanup",
+              "Effect": "Allow",
+              "Action": [
+                "s3:DeleteObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::aws-security-data-lake*/metadata/*.avro",
+                "arn:aws:s3:::aws-security-data-lake*/metadata/*.metadata.json"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-01-23T15:26:57.000Z",
-    "lastUpdatedDate": "2024-01-23T15:26:57.000Z"
+    "lastUpdatedDate": "2024-04-01T20:04:24.000Z"
   },
   "AmazonInspector2ManagedCisPolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonInspector2ManagedCisPolicy",
@@ -520837,5 +521470,855 @@
     },
     "createdDate": "2024-03-27T21:40:34.000Z",
     "lastUpdatedDate": "2024-03-27T21:40:34.000Z"
+  },
+  "AWSDeadlineCloud-UserAccessFarms": {
+    "arn": "arn:aws:iam::aws:policy/AWSDeadlineCloud-UserAccessFarms",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-04-01T16:54:00.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AdditionalPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "identitystore:DescribeGroup",
+                "identitystore:DescribeUser",
+                "identitystore:ListGroupMembershipsForMember",
+                "deadline:GetApplicationVersion",
+                "ec2:DescribeInstanceTypes",
+                "identitystore:ListUsers"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "OwnerLevelPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssociateMemberToFarm",
+                "deadline:AssociateMemberToFleet",
+                "deadline:AssociateMemberToJob",
+                "deadline:AssociateMemberToQueue",
+                "deadline:CreateBudget",
+                "deadline:DeleteBudget",
+                "deadline:DisassociateMemberFromFarm",
+                "deadline:DisassociateMemberFromFleet",
+                "deadline:DisassociateMemberFromJob",
+                "deadline:DisassociateMemberFromQueue",
+                "deadline:GetBudget",
+                "deadline:GetSessionsStatisticsAggregation",
+                "deadline:ListBudgets",
+                "deadline:StartSessionsStatisticsAggregation",
+                "deadline:UpdateBudget"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FarmMembershipLevels": [
+                    "OWNER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManagerLevelMemberAssociation",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssociateMemberToFarm",
+                "deadline:AssociateMemberToFleet",
+                "deadline:AssociateMemberToJob",
+                "deadline:AssociateMemberToQueue"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FarmMembershipLevels": [
+                    "MANAGER"
+                  ]
+                },
+                "StringEquals": {
+                  "deadline:AssociatedMembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER",
+                    ""
+                  ],
+                  "deadline:MembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManagerLevelMemberDisassociation",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:DisassociateMemberFromFarm",
+                "deadline:DisassociateMemberFromFleet",
+                "deadline:DisassociateMemberFromJob",
+                "deadline:DisassociateMemberFromQueue"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FarmMembershipLevels": [
+                    "MANAGER"
+                  ]
+                },
+                "StringEquals": {
+                  "deadline:AssociatedMembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "OwnerManagerPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:ListFarmMembers",
+                "deadline:ListFleetMembers",
+                "deadline:ListJobMembers",
+                "deadline:ListQueueMembers",
+                "deadline:UpdateJob",
+                "deadline:UpdateSession",
+                "deadline:UpdateStep",
+                "deadline:UpdateTask"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FarmMembershipLevels": [
+                    "OWNER",
+                    "MANAGER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "OwnerManagerContributorPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssumeQueueRoleForUser",
+                "deadline:CreateJob"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FarmMembershipLevels": [
+                    "OWNER",
+                    "MANAGER",
+                    "CONTRIBUTOR"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllLevelsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssumeFleetRoleForRead",
+                "deadline:AssumeQueueRoleForRead",
+                "deadline:GetFarm",
+                "deadline:GetFleet",
+                "deadline:GetJob",
+                "deadline:GetQueue",
+                "deadline:GetQueueEnvironment",
+                "deadline:GetQueueFleetAssociation",
+                "deadline:GetSession",
+                "deadline:GetSessionAction",
+                "deadline:GetStep",
+                "deadline:GetStorageProfile",
+                "deadline:GetStorageProfileForQueue",
+                "deadline:GetTask",
+                "deadline:GetWorker",
+                "deadline:ListQueueEnvironments",
+                "deadline:ListQueueFleetAssociations",
+                "deadline:ListSessionActions",
+                "deadline:ListSessions",
+                "deadline:ListSessionsForWorker",
+                "deadline:ListStepConsumers",
+                "deadline:ListStepDependencies",
+                "deadline:ListSteps",
+                "deadline:ListStorageProfiles",
+                "deadline:ListStorageProfilesForQueue",
+                "deadline:ListTasks",
+                "deadline:ListWorkers",
+                "deadline:SearchJobs",
+                "deadline:SearchSteps",
+                "deadline:SearchTasks",
+                "deadline:SearchWorkers"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FarmMembershipLevels": [
+                    "OWNER",
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ListBasedOnMembership",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:ListFarms",
+                "deadline:ListFleets",
+                "deadline:ListJobs",
+                "deadline:ListQueues"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "deadline:RequesterPrincipalId": "${deadline:PrincipalId}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-04-01T16:54:00.000Z",
+    "lastUpdatedDate": "2024-04-01T16:54:00.000Z"
+  },
+  "AWSDeadlineCloud-UserAccessFleets": {
+    "arn": "arn:aws:iam::aws:policy/AWSDeadlineCloud-UserAccessFleets",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-04-01T17:01:50.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AdditionalPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "identitystore:DescribeGroup",
+                "identitystore:DescribeUser",
+                "identitystore:ListGroupMembershipsForMember",
+                "deadline:GetApplicationVersion",
+                "ec2:DescribeInstanceTypes",
+                "identitystore:ListUsers"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "OwnerLevelPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssociateMemberToFleet",
+                "deadline:DisassociateMemberFromFleet"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FleetMembershipLevels": [
+                    "OWNER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManagerLevelMemberAssociation",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssociateMemberToFleet"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FleetMembershipLevels": [
+                    "MANAGER"
+                  ]
+                },
+                "StringEquals": {
+                  "deadline:AssociatedMembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER",
+                    ""
+                  ],
+                  "deadline:MembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManagerLevelMemberDisassociation",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:DisassociateMemberFromFleet"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FleetMembershipLevels": [
+                    "MANAGER"
+                  ]
+                },
+                "StringEquals": {
+                  "deadline:AssociatedMembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "OwnerManagerPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:ListFleetMembers"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FleetMembershipLevels": [
+                    "OWNER",
+                    "MANAGER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllLevelsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssumeFleetRoleForRead",
+                "deadline:GetFleet",
+                "deadline:GetQueueFleetAssociation",
+                "deadline:GetWorker",
+                "deadline:ListQueueFleetAssociations",
+                "deadline:ListSessionsForWorker",
+                "deadline:ListWorkers",
+                "deadline:SearchWorkers"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:FleetMembershipLevels": [
+                    "OWNER",
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ListBasedOnMembership",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:ListFleets"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "deadline:RequesterPrincipalId": "${deadline:PrincipalId}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-04-01T17:01:50.000Z",
+    "lastUpdatedDate": "2024-04-01T17:01:50.000Z"
+  },
+  "AWSDeadlineCloud-UserAccessJobs": {
+    "arn": "arn:aws:iam::aws:policy/AWSDeadlineCloud-UserAccessJobs",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-04-01T17:05:38.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AdditionalPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "identitystore:DescribeGroup",
+                "identitystore:DescribeUser",
+                "identitystore:ListGroupMembershipsForMember",
+                "deadline:GetApplicationVersion",
+                "ec2:DescribeInstanceTypes",
+                "identitystore:ListUsers"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "OwnerLevelPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssociateMemberToJob",
+                "deadline:DisassociateMemberFromJob"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:JobMembershipLevels": [
+                    "OWNER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManagerLevelMemberAssociation",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssociateMemberToJob"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:JobMembershipLevels": [
+                    "MANAGER"
+                  ]
+                },
+                "StringEquals": {
+                  "deadline:AssociatedMembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER",
+                    ""
+                  ],
+                  "deadline:MembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManagerLevelMemberDisassociation",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:DisassociateMemberFromJob"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:JobMembershipLevels": [
+                    "MANAGER"
+                  ]
+                },
+                "StringEquals": {
+                  "deadline:AssociatedMembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "OwnerManagerPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:ListJobMembers",
+                "deadline:UpdateJob",
+                "deadline:UpdateSession",
+                "deadline:UpdateStep",
+                "deadline:UpdateTask"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:JobMembershipLevels": [
+                    "OWNER",
+                    "MANAGER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllLevelsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:GetJob",
+                "deadline:GetSession",
+                "deadline:GetSessionAction",
+                "deadline:GetStep",
+                "deadline:GetTask",
+                "deadline:ListSessionActions",
+                "deadline:ListSessions",
+                "deadline:ListStepConsumers",
+                "deadline:ListStepDependencies",
+                "deadline:ListSteps",
+                "deadline:ListTasks",
+                "deadline:SearchSteps",
+                "deadline:SearchTasks"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:JobMembershipLevels": [
+                    "OWNER",
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ListBasedOnMembership",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:ListJobs"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "deadline:RequesterPrincipalId": "${deadline:PrincipalId}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-04-01T17:05:38.000Z",
+    "lastUpdatedDate": "2024-04-01T17:05:38.000Z"
+  },
+  "AWSDeadlineCloud-UserAccessQueues": {
+    "arn": "arn:aws:iam::aws:policy/AWSDeadlineCloud-UserAccessQueues",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-04-01T17:10:03.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AdditionalPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "identitystore:DescribeGroup",
+                "identitystore:DescribeUser",
+                "identitystore:ListGroupMembershipsForMember",
+                "deadline:GetApplicationVersion",
+                "ec2:DescribeInstanceTypes",
+                "identitystore:ListUsers"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "OwnerLevelPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssociateMemberToJob",
+                "deadline:AssociateMemberToQueue",
+                "deadline:DisassociateMemberFromJob",
+                "deadline:DisassociateMemberFromQueue"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:QueueMembershipLevels": [
+                    "OWNER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManagerLevelMemberAssociation",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssociateMemberToJob",
+                "deadline:AssociateMemberToQueue"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:QueueMembershipLevels": [
+                    "MANAGER"
+                  ]
+                },
+                "StringEquals": {
+                  "deadline:AssociatedMembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER",
+                    ""
+                  ],
+                  "deadline:MembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManagerLevelMemberDisassociation",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:DisassociateMemberFromJob",
+                "deadline:DisassociateMemberFromQueue"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:QueueMembershipLevels": [
+                    "MANAGER"
+                  ]
+                },
+                "StringEquals": {
+                  "deadline:AssociatedMembershipLevel": [
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "OwnerManagerPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:ListJobMembers",
+                "deadline:ListQueueMembers",
+                "deadline:UpdateJob",
+                "deadline:UpdateSession",
+                "deadline:UpdateStep",
+                "deadline:UpdateTask"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:QueueMembershipLevels": [
+                    "OWNER",
+                    "MANAGER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "OwnerManagerContributorPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssumeQueueRoleForUser",
+                "deadline:CreateJob"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:QueueMembershipLevels": [
+                    "OWNER",
+                    "MANAGER",
+                    "CONTRIBUTOR"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllLevelsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssumeQueueRoleForRead",
+                "deadline:GetJob",
+                "deadline:GetQueue",
+                "deadline:GetQueueEnvironment",
+                "deadline:GetQueueFleetAssociation",
+                "deadline:GetSession",
+                "deadline:GetSessionAction",
+                "deadline:GetStep",
+                "deadline:GetStorageProfileForQueue",
+                "deadline:GetTask",
+                "deadline:ListQueueEnvironments",
+                "deadline:ListQueueFleetAssociations",
+                "deadline:ListSessionActions",
+                "deadline:ListSessions",
+                "deadline:ListStepConsumers",
+                "deadline:ListStepDependencies",
+                "deadline:ListSteps",
+                "deadline:ListStorageProfilesForQueue",
+                "deadline:ListTasks",
+                "deadline:SearchJobs",
+                "deadline:SearchSteps",
+                "deadline:SearchTasks"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "deadline:QueueMembershipLevels": [
+                    "OWNER",
+                    "MANAGER",
+                    "CONTRIBUTOR",
+                    "VIEWER"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ListBasedOnMembership",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:ListJobs",
+                "deadline:ListQueues"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "deadline:RequesterPrincipalId": "${deadline:PrincipalId}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-04-01T17:10:03.000Z",
+    "lastUpdatedDate": "2024-04-01T17:10:03.000Z"
+  },
+  "AWSDeadlineCloud-FleetWorker": {
+    "arn": "arn:aws:iam::aws:policy/AWSDeadlineCloud-FleetWorker",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-04-01T17:21:47.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "RunTasksPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:AssumeFleetRoleForWorker",
+                "deadline:UpdateWorker",
+                "deadline:UpdateWorkerSchedule",
+                "deadline:BatchGetJobEntity",
+                "deadline:AssumeQueueRoleForWorker"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalAccount": "${aws:ResourceAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-04-01T17:21:47.000Z",
+    "lastUpdatedDate": "2024-04-01T17:21:47.000Z"
+  },
+  "AWSDeadlineCloud-WorkerHost": {
+    "arn": "arn:aws:iam::aws:policy/AWSDeadlineCloud-WorkerHost",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-04-01T17:28:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "JoinFleetPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:CreateWorker",
+                "deadline:AssumeFleetRoleForWorker"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalAccount": "${aws:ResourceAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-04-01T17:28:28.000Z",
+    "lastUpdatedDate": "2024-04-01T17:28:28.000Z"
   }
 }
