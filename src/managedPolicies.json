@@ -135884,8 +135884,8 @@
   },
   "AWSXrayFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSXrayFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2016-12-01T18:30:55.000Z",
@@ -135903,10 +135903,28 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2016-12-01T18:30:55.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSXrayFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "xray:*"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2016-12-01T18:30:55.000Z",
-    "lastUpdatedDate": "2016-12-01T18:30:55.000Z"
+    "lastUpdatedDate": "2024-04-11T17:07:36.000Z"
   },
   "AWSCodeBuildDeveloperAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSCodeBuildDeveloperAccess",
@@ -476110,8 +476128,8 @@
   },
   "AWSMigrationHubRefactorSpacesFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSMigrationHubRefactorSpacesFullAccess",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2021-11-29T07:12:55.000Z",
@@ -477362,10 +477380,290 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2021-11-29T07:12:55.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "RefactorSpaces",
+              "Effect": "Allow",
+              "Action": [
+                "refactor-spaces:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2Describe",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcEndpointServiceConfigurations",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeTransitGatewayVpcAttachments",
+                "ec2:DescribeTransitGateways",
+                "ec2:DescribeTags",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeInternetGateways"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RequestTagTransitGatewayCreate",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTransitGateway",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateTransitGatewayVpcAttachment"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/refactor-spaces:environment-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ResourceTagTransitGatewayCreate",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTransitGateway",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateTransitGatewayVpcAttachment"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/refactor-spaces:environment-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "VpcEndpointServiceConfigurationCreate",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpointServiceConfiguration"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2NetworkingModify",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteTransitGateway",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:DeleteSecurityGroup",
+                "ec2:DeleteTransitGatewayVpcAttachment",
+                "ec2:CreateRoute",
+                "ec2:DeleteRoute",
+                "ec2:DeleteTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/refactor-spaces:environment-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "VpcEndpointServiceConfigurationDelete",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteVpcEndpointServiceConfigurations",
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/refactor-spaces:application-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ELBLoadBalancerCreate",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:AddTags",
+                "elasticloadbalancing:CreateLoadBalancer"
+              ],
+              "Resource": "arn:*:elasticloadbalancing:*:*:loadbalancer/net/refactor-spaces-nlb-*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/refactor-spaces:application-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ELBDescribe",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeTags",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeListeners"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ELBModify",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:RegisterTargets",
+                "elasticloadbalancing:CreateLoadBalancerListeners",
+                "elasticloadbalancing:CreateListener",
+                "elasticloadbalancing:DeleteListener",
+                "elasticloadbalancing:DeleteTargetGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/refactor-spaces:route-id": [
+                    "*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ELBLoadBalancerDelete",
+              "Effect": "Allow",
+              "Action": "elasticloadbalancing:DeleteLoadBalancer",
+              "Resource": "arn:*:elasticloadbalancing:*:*:loadbalancer/net/refactor-spaces-nlb-*"
+            },
+            {
+              "Sid": "ELBListenerCreate",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:AddTags",
+                "elasticloadbalancing:CreateListener"
+              ],
+              "Resource": [
+                "arn:*:elasticloadbalancing:*:*:loadbalancer/net/refactor-spaces-nlb-*",
+                "arn:*:elasticloadbalancing:*:*:listener/net/refactor-spaces-nlb-*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/refactor-spaces:route-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ELBListenerDelete",
+              "Effect": "Allow",
+              "Action": "elasticloadbalancing:DeleteListener",
+              "Resource": "arn:*:elasticloadbalancing:*:*:listener/net/refactor-spaces-nlb-*"
+            },
+            {
+              "Sid": "ELBTargetGroupModify",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DeleteTargetGroup",
+                "elasticloadbalancing:RegisterTargets"
+              ],
+              "Resource": "arn:*:elasticloadbalancing:*:*:targetgroup/refactor-spaces-tg-*"
+            },
+            {
+              "Sid": "ELBTargetGroupCreate",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:AddTags",
+                "elasticloadbalancing:CreateTargetGroup"
+              ],
+              "Resource": "arn:*:elasticloadbalancing:*:*:targetgroup/refactor-spaces-tg-*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/refactor-spaces:route-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "APIGatewayModify",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:GET",
+                "apigateway:DELETE",
+                "apigateway:PATCH",
+                "apigateway:POST",
+                "apigateway:PUT",
+                "apigateway:UpdateRestApiPolicy"
+              ],
+              "Resource": [
+                "arn:aws:apigateway:*::/restapis",
+                "arn:aws:apigateway:*::/restapis/*",
+                "arn:aws:apigateway:*::/vpclinks",
+                "arn:aws:apigateway:*::/vpclinks/*",
+                "arn:aws:apigateway:*::/tags",
+                "arn:aws:apigateway:*::/tags/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/refactor-spaces:application-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "APIGatewayVpcLinksGet",
+              "Effect": "Allow",
+              "Action": "apigateway:GET",
+              "Resource": [
+                "arn:aws:apigateway:*::/vpclinks",
+                "arn:aws:apigateway:*::/vpclinks/*"
+              ]
+            },
+            {
+              "Sid": "OrganizationDescribe",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeOrganization"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudformationStackCreate",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudformationStackTag",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:TagResource"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:stack/*"
+            },
+            {
+              "Sid": "CreateRefactorSpacesSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "refactor-spaces.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CreateELBSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "elasticloadbalancing.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-11-29T07:12:55.000Z",
-    "lastUpdatedDate": "2023-07-19T19:07:24.000Z"
+    "lastUpdatedDate": "2024-04-11T17:45:46.000Z"
   },
   "AmazonCloudWatchEvidentlyReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonCloudWatchEvidentlyReadOnlyAccess",
@@ -495189,8 +495487,8 @@
   },
   "AWSSSMForSAPServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSSSMForSAPServiceLinkedRolePolicy",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2022-11-16T01:18:21.000Z",
@@ -496277,10 +496575,289 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2022-11-16T01:18:21.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DescribeInstanceActions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ssm:GetCommandInvocation",
+                "ssm:DescribeInstanceInformation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DescribeInstanceStatus",
+              "Effect": "Allow",
+              "Action": "ec2:DescribeInstanceStatus",
+              "Resource": "*"
+            },
+            {
+              "Sid": "TargetRuleActions",
+              "Effect": "Allow",
+              "Action": [
+                "events:DeleteRule",
+                "events:PutTargets",
+                "events:DescribeRule",
+                "events:PutRule",
+                "events:RemoveTargets"
+              ],
+              "Resource": [
+                "arn:*:events:*:*:rule/SSMSAPManagedRule*",
+                "arn:*:events:*:*:event-bus/default"
+              ]
+            },
+            {
+              "Sid": "DocumentActions",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeDocument",
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:*:ssm:*:*:document/AWSSystemsManagerSAP-*",
+                "arn:*:ssm:*:*:document/AWSSSMSAP*",
+                "arn:*:ssm:*:*:document/AWSSAP*"
+              ]
+            },
+            {
+              "Sid": "CustomerSendCommand",
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": "arn:*:ec2:*:*:instance/*",
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "ssm:resourceTag/SSMForSAPManaged": "True"
+                }
+              }
+            },
+            {
+              "Sid": "InstanceTagActions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": "arn:*:ec2:*:*:instance/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/awsApplication": "false"
+                },
+                "StringEqualsIgnoreCase": {
+                  "ec2:ResourceTag/SSMForSAPManaged": "True"
+                }
+              }
+            },
+            {
+              "Sid": "DescribeTag",
+              "Effect": "Allow",
+              "Action": "ec2:DescribeTags",
+              "Resource": "*"
+            },
+            {
+              "Sid": "GetApplication",
+              "Effect": "Allow",
+              "Action": "servicecatalog:GetApplication",
+              "Resource": "arn:*:servicecatalog:*:*:*"
+            },
+            {
+              "Sid": "UpdateOrDeleteApplication",
+              "Effect": "Allow",
+              "Action": [
+                "servicecatalog:DeleteApplication",
+                "servicecatalog:UpdateApplication"
+              ],
+              "Resource": "arn:*:servicecatalog:*:*:*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SSMForSAPCreated": "True"
+                }
+              }
+            },
+            {
+              "Sid": "CreateApplication",
+              "Effect": "Allow",
+              "Action": [
+                "servicecatalog:TagResource",
+                "servicecatalog:CreateApplication"
+              ],
+              "Resource": "arn:*:servicecatalog:*:*:*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/SSMForSAPCreated": "True"
+                }
+              }
+            },
+            {
+              "Sid": "CreateServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:*:iam::*:role/aws-service-role/servicecatalog-appregistry.amazonaws.com/AWSServiceRoleForAWSServiceCatalogAppRegistry",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "servicecatalog-appregistry.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "PutMetricData",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/Usage",
+                    "AWS/SSMForSAP"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CreateAttributeGroup",
+              "Effect": "Allow",
+              "Action": "servicecatalog:CreateAttributeGroup",
+              "Resource": "arn:*:servicecatalog:*:*:/attribute-groups/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/SSMForSAPCreated": "True"
+                }
+              }
+            },
+            {
+              "Sid": "GetAttributeGroup",
+              "Effect": "Allow",
+              "Action": "servicecatalog:GetAttributeGroup",
+              "Resource": "arn:*:servicecatalog:*:*:/attribute-groups/*"
+            },
+            {
+              "Sid": "DeleteAttributeGroup",
+              "Effect": "Allow",
+              "Action": "servicecatalog:DeleteAttributeGroup",
+              "Resource": "arn:*:servicecatalog:*:*:/attribute-groups/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SSMForSAPCreated": "True"
+                }
+              }
+            },
+            {
+              "Sid": "AttributeGroupActions",
+              "Effect": "Allow",
+              "Action": [
+                "servicecatalog:AssociateAttributeGroup",
+                "servicecatalog:DisassociateAttributeGroup"
+              ],
+              "Resource": "arn:*:servicecatalog:*:*:*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SSMForSAPCreated": "True"
+                }
+              }
+            },
+            {
+              "Sid": "ListAssociatedAttributeGroups",
+              "Effect": "Allow",
+              "Action": "servicecatalog:ListAssociatedAttributeGroups",
+              "Resource": "arn:*:servicecatalog:*:*:*"
+            },
+            {
+              "Sid": "CreateGroup",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:CreateGroup",
+                "resource-groups:Tag"
+              ],
+              "Resource": "arn:*:resource-groups:*:*:group/SystemsManagerForSAP-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SSMForSAPCreated": "True"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "SSMForSAPCreated"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "GetGroup",
+              "Effect": "Allow",
+              "Action": "resource-groups:GetGroup",
+              "Resource": "arn:*:resource-groups:*:*:group/SystemsManagerForSAP-*"
+            },
+            {
+              "Sid": "DeleteGroup",
+              "Effect": "Allow",
+              "Action": "resource-groups:DeleteGroup",
+              "Resource": "arn:*:resource-groups:*:*:group/SystemsManagerForSAP-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SSMForSAPCreated": "True"
+                }
+              }
+            },
+            {
+              "Sid": "CreateAppTagResourceGroup",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:CreateGroup"
+              ],
+              "Resource": "arn:*:resource-groups:*:*:group/AWS_AppRegistry_AppTag_*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/EnableAWSServiceCatalogAppRegistry": "true"
+                }
+              }
+            },
+            {
+              "Sid": "TagAppTagResourceGroup",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:Tag"
+              ],
+              "Resource": "arn:*:resource-groups:*:*:group/AWS_AppRegistry_AppTag_*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/EnableAWSServiceCatalogAppRegistry": "true"
+                }
+              }
+            },
+            {
+              "Sid": "GetAppTagResourceGroupConfig",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:GetGroupConfiguration"
+              ],
+              "Resource": [
+                "arn:*:resource-groups:*:*:group/AWS_AppRegistry_AppTag_*"
+              ]
+            },
+            {
+              "Sid": "StartStopInstances",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:StartInstances",
+                "ec2:StopInstances"
+              ],
+              "Resource": "arn:*:ec2:*:*:instance/*",
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "ec2:resourceTag/SSMForSAPManaged": "True"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-11-16T01:18:21.000Z",
-    "lastUpdatedDate": "2023-11-21T03:35:14.000Z"
+    "lastUpdatedDate": "2024-04-11T18:31:07.000Z"
   },
   "AWSSystemsManagerForSAPFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSSystemsManagerForSAPFullAccess",
@@ -503130,8 +503707,8 @@
   },
   "AWSMigrationHubRefactorSpaces-EnvironmentsWithoutBridgesFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSMigrationHubRefactorSpaces-EnvironmentsWithoutBridgesFullAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2023-04-03T20:09:48.000Z",
@@ -503553,10 +504130,248 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2023-04-03T20:09:48.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "RefactorSpaces",
+              "Effect": "Allow",
+              "Action": [
+                "refactor-spaces:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2Describe",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcEndpointServiceConfigurations",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeTags",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeInternetGateways"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "VpcEndpointServiceConfigurationCreate",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpointServiceConfiguration"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2TagsDelete",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/refactor-spaces:environment-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "VpcEndpointServiceConfigurationDelete",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteVpcEndpointServiceConfigurations",
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/refactor-spaces:application-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ELBLoadBalancerCreate",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:AddTags",
+                "elasticloadbalancing:CreateLoadBalancer"
+              ],
+              "Resource": "arn:*:elasticloadbalancing:*:*:loadbalancer/net/refactor-spaces-nlb-*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/refactor-spaces:application-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ELBDescribe",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeTags",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeListeners"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ELBModify",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:RegisterTargets",
+                "elasticloadbalancing:CreateLoadBalancerListeners",
+                "elasticloadbalancing:CreateListener",
+                "elasticloadbalancing:DeleteListener",
+                "elasticloadbalancing:DeleteTargetGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/refactor-spaces:route-id": [
+                    "*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ELBLoadBalancerDelete",
+              "Effect": "Allow",
+              "Action": "elasticloadbalancing:DeleteLoadBalancer",
+              "Resource": "arn:*:elasticloadbalancing:*:*:loadbalancer/net/refactor-spaces-nlb-*"
+            },
+            {
+              "Sid": "ELBListenerCreate",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:AddTags",
+                "elasticloadbalancing:CreateListener"
+              ],
+              "Resource": [
+                "arn:*:elasticloadbalancing:*:*:loadbalancer/net/refactor-spaces-nlb-*",
+                "arn:*:elasticloadbalancing:*:*:listener/net/refactor-spaces-nlb-*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/refactor-spaces:route-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ELBListenerDelete",
+              "Effect": "Allow",
+              "Action": "elasticloadbalancing:DeleteListener",
+              "Resource": "arn:*:elasticloadbalancing:*:*:listener/net/refactor-spaces-nlb-*"
+            },
+            {
+              "Sid": "ELBTargetGroupModify",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DeleteTargetGroup",
+                "elasticloadbalancing:RegisterTargets"
+              ],
+              "Resource": "arn:*:elasticloadbalancing:*:*:targetgroup/refactor-spaces-tg-*"
+            },
+            {
+              "Sid": "ELBTargetGroupCreate",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:AddTags",
+                "elasticloadbalancing:CreateTargetGroup"
+              ],
+              "Resource": "arn:*:elasticloadbalancing:*:*:targetgroup/refactor-spaces-tg-*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/refactor-spaces:route-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "APIGatewayModify",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:GET",
+                "apigateway:DELETE",
+                "apigateway:PATCH",
+                "apigateway:POST",
+                "apigateway:PUT",
+                "apigateway:UpdateRestApiPolicy"
+              ],
+              "Resource": [
+                "arn:aws:apigateway:*::/restapis",
+                "arn:aws:apigateway:*::/restapis/*",
+                "arn:aws:apigateway:*::/vpclinks",
+                "arn:aws:apigateway:*::/vpclinks/*",
+                "arn:aws:apigateway:*::/tags",
+                "arn:aws:apigateway:*::/tags/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/refactor-spaces:application-id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "APIGatewayVpcLinksGet",
+              "Effect": "Allow",
+              "Action": "apigateway:GET",
+              "Resource": [
+                "arn:aws:apigateway:*::/vpclinks",
+                "arn:aws:apigateway:*::/vpclinks/*"
+              ]
+            },
+            {
+              "Sid": "OrganizationDescribe",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeOrganization"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudformationStackCreate",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudformationStackTag",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:TagResource"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:stack/*"
+            },
+            {
+              "Sid": "CreateRefactorSpacesSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "refactor-spaces.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CreateELBSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "elasticloadbalancing.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-04-03T20:09:48.000Z",
-    "lastUpdatedDate": "2023-07-20T15:39:19.000Z"
+    "lastUpdatedDate": "2024-04-11T18:16:48.000Z"
   },
   "AWSMediaConnectServicePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSMediaConnectServicePolicy",
@@ -519529,8 +520344,8 @@
   },
   "AWSIAMIdentityCenterAllowListForIdentityContext": {
     "arn": "arn:aws:iam::aws:policy/AWSIAMIdentityCenterAllowListForIdentityContext",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2023-11-08T15:21:33.000Z",
@@ -519679,10 +520494,90 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2023-11-08T15:21:33.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TrustedIdentityPropagation",
+              "Effect": "Deny",
+              "NotAction": [
+                "athena:BatchGetNamedQuery",
+                "athena:BatchGetPreparedStatement",
+                "athena:BatchGetQueryExecution",
+                "athena:CreateNamedQuery",
+                "athena:CreatePreparedStatement",
+                "athena:DeleteNamedQuery",
+                "athena:DeletePreparedStatement",
+                "athena:GetNamedQuery",
+                "athena:GetPreparedStatement",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults",
+                "athena:GetQueryResultsStream",
+                "athena:GetQueryRuntimeStatistics",
+                "athena:GetWorkGroup",
+                "athena:ListNamedQueries",
+                "athena:ListPreparedStatements",
+                "athena:ListQueryExecutions",
+                "athena:StartQueryExecution",
+                "athena:StopQueryExecution",
+                "athena:UpdateNamedQuery",
+                "athena:UpdatePreparedStatement",
+                "athena:GetDatabase",
+                "athena:GetDataCatalog",
+                "athena:GetTableMetadata",
+                "athena:ListDatabases",
+                "athena:ListDataCatalogs",
+                "athena:ListTableMetadata",
+                "athena:ListWorkGroups",
+                "elasticmapreduce:GetClusterSessionCredentials",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetTableVersions",
+                "glue:GetPartition",
+                "glue:GetPartitions",
+                "glue:BatchGetPartition",
+                "glue:GetColumnStatisticsForPartition",
+                "glue:GetColumnStatisticsForTable",
+                "glue:SearchTables",
+                "glue:CreateDatabase",
+                "glue:UpdateDatabase",
+                "glue:DeleteDatabase",
+                "glue:CreateTable",
+                "glue:DeleteTable",
+                "glue:BatchDeleteTable",
+                "glue:UpdateTable",
+                "glue:BatchCreatePartition",
+                "glue:CreatePartition",
+                "glue:DeletePartition",
+                "glue:BatchDeletePartition",
+                "glue:UpdatePartition",
+                "glue:BatchUpdatePartition",
+                "glue:DeleteColumnStatisticsForPartition",
+                "glue:DeleteColumnStatisticsForTable",
+                "glue:UpdateColumnStatisticsForPartition",
+                "glue:UpdateColumnStatisticsForTable",
+                "lakeformation:GetDataAccess",
+                "s3:GetAccessGrantsInstanceForPrefix",
+                "s3:GetDataAccess",
+                "qbusiness:Chat",
+                "qbusiness:ChatSync",
+                "qbusiness:ListConversations",
+                "qbusiness:ListMessages",
+                "qbusiness:DeleteConversation"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-08T15:21:33.000Z",
-    "lastUpdatedDate": "2023-11-25T19:27:00.000Z"
+    "lastUpdatedDate": "2024-04-11T18:33:06.000Z"
   },
   "CloudWatchApplicationSignalsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudWatchApplicationSignalsServiceRolePolicy",
