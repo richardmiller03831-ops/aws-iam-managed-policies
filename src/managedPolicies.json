@@ -143383,8 +143383,8 @@
   },
   "AWSStepFunctionsReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSStepFunctionsReadOnlyAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2017-01-11T21:46:19.000Z",
@@ -143457,10 +143457,40 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2017-01-11T21:46:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "states:ListStateMachines",
+                "states:ListActivities",
+                "states:DescribeStateMachine",
+                "states:DescribeStateMachineForExecution",
+                "states:ListExecutions",
+                "states:DescribeExecution",
+                "states:GetExecutionHistory",
+                "states:DescribeActivity",
+                "states:ListTagsForResource",
+                "states:DescribeMapRun",
+                "states:ListMapRuns",
+                "states:DescribeStateMachineAlias",
+                "states:ListStateMachineAliases",
+                "states:ListStateMachineVersions",
+                "states:ValidateStateMachineDefinition"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-01-11T21:46:19.000Z",
-    "lastUpdatedDate": "2024-04-16T22:09:29.000Z"
+    "lastUpdatedDate": "2024-04-26T18:53:54.000Z"
   },
   "AWSStepFunctionsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSStepFunctionsFullAccess",
@@ -525854,8 +525884,8 @@
   },
   "AWSIAMIdentityCenterAllowListForIdentityContext": {
     "arn": "arn:aws:iam::aws:policy/AWSIAMIdentityCenterAllowListForIdentityContext",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2023-11-08T15:21:33.000Z",
@@ -526254,15 +526284,105 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2023-11-08T15:21:33.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TrustedIdentityPropagation",
+              "Effect": "Deny",
+              "NotAction": [
+                "athena:BatchGetNamedQuery",
+                "athena:BatchGetPreparedStatement",
+                "athena:BatchGetQueryExecution",
+                "athena:CreateNamedQuery",
+                "athena:CreatePreparedStatement",
+                "athena:DeleteNamedQuery",
+                "athena:DeletePreparedStatement",
+                "athena:GetNamedQuery",
+                "athena:GetPreparedStatement",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults",
+                "athena:GetQueryResultsStream",
+                "athena:GetQueryRuntimeStatistics",
+                "athena:GetWorkGroup",
+                "athena:ListNamedQueries",
+                "athena:ListPreparedStatements",
+                "athena:ListQueryExecutions",
+                "athena:StartQueryExecution",
+                "athena:StopQueryExecution",
+                "athena:UpdateNamedQuery",
+                "athena:UpdatePreparedStatement",
+                "athena:GetDatabase",
+                "athena:GetDataCatalog",
+                "athena:GetTableMetadata",
+                "athena:ListDatabases",
+                "athena:ListDataCatalogs",
+                "athena:ListTableMetadata",
+                "athena:ListWorkGroups",
+                "elasticmapreduce:GetClusterSessionCredentials",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetTableVersions",
+                "glue:GetPartition",
+                "glue:GetPartitions",
+                "glue:BatchGetPartition",
+                "glue:GetColumnStatisticsForPartition",
+                "glue:GetColumnStatisticsForTable",
+                "glue:SearchTables",
+                "glue:CreateDatabase",
+                "glue:UpdateDatabase",
+                "glue:DeleteDatabase",
+                "glue:CreateTable",
+                "glue:DeleteTable",
+                "glue:BatchDeleteTable",
+                "glue:UpdateTable",
+                "glue:BatchCreatePartition",
+                "glue:CreatePartition",
+                "glue:DeletePartition",
+                "glue:BatchDeletePartition",
+                "glue:UpdatePartition",
+                "glue:BatchUpdatePartition",
+                "glue:DeleteColumnStatisticsForPartition",
+                "glue:DeleteColumnStatisticsForTable",
+                "glue:UpdateColumnStatisticsForPartition",
+                "glue:UpdateColumnStatisticsForTable",
+                "lakeformation:GetDataAccess",
+                "s3:GetAccessGrantsInstanceForPrefix",
+                "s3:GetDataAccess",
+                "q:StartConversation",
+                "q:SendMessage",
+                "q:ListConversations",
+                "q:GetConversation",
+                "q:StartTroubleshootingAnalysis",
+                "q:GetTroubleshootingResults",
+                "q:StartTroubleshootingResolutionExplanation",
+                "q:UpdateTroubleshootingCommandResult",
+                "qbusiness:Chat",
+                "qbusiness:ChatSync",
+                "qbusiness:ListConversations",
+                "qbusiness:ListMessages",
+                "qbusiness:DeleteConversation",
+                "qbusiness:PutFeedback",
+                "sts:SetContext"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-08T15:21:33.000Z",
-    "lastUpdatedDate": "2024-04-24T19:03:59.000Z"
+    "lastUpdatedDate": "2024-04-26T20:13:15.000Z"
   },
   "CloudWatchApplicationSignalsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudWatchApplicationSignalsServiceRolePolicy",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2023-11-09T18:09:57.000Z",
@@ -526563,10 +526683,105 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2023-11-09T18:09:57.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "XRayPermission",
+              "Effect": "Allow",
+              "Action": [
+                "xray:GetServiceGraph"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CWLogsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "logs:StartQuery",
+                "logs:GetQueryResults"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/appsignals/*:*",
+                "arn:aws:logs:*:*:log-group:/aws/application-signals/data:*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CWListMetricsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:ListMetrics"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CWGetMetricDataPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "TagsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetResources"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "EC2AutoScalingPermission",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:DescribeAutoScalingGroups"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-09T18:09:57.000Z",
-    "lastUpdatedDate": "2024-04-18T22:52:11.000Z"
+    "lastUpdatedDate": "2024-04-26T21:29:34.000Z"
   },
   "PartnerCentralAccountManagementUserRoleAssociation": {
     "arn": "arn:aws:iam::aws:policy/PartnerCentralAccountManagementUserRoleAssociation",
@@ -527140,8 +527355,8 @@
   },
   "AWSGitSyncServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSGitSyncServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-11-16T17:05:42.000Z",
@@ -527163,10 +527378,35 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-11-16T17:05:42.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AccessGitRepos",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-connections:UseConnection",
+                "codeconnections:UseConnection"
+              ],
+              "Resource": [
+                "arn:aws:codestar-connections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-16T17:05:42.000Z",
-    "lastUpdatedDate": "2023-11-16T17:05:42.000Z"
+    "lastUpdatedDate": "2024-04-26T18:12:31.000Z"
   },
   "EC2ImageBuilderLifecycleExecutionPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/EC2ImageBuilderLifecycleExecutionPolicy",
@@ -527466,8 +527706,8 @@
   },
   "AmazonPrometheusScraperServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonPrometheusScraperServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-11-26T14:19:52.000Z",
@@ -527552,10 +527792,108 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-11-26T14:19:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DeleteSLR",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/scraper.aps.amazonaws.com/AWSServiceRoleForAmazonPrometheusScraper*"
+            },
+            {
+              "Sid": "NetworkDiscovery",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ENIManagement",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AMPAgentlessScraper"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "TagManagement",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateNetworkInterface"
+                },
+                "Null": {
+                  "aws:RequestTag/AMPAgentlessScraper": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ENIUpdating",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteNetworkInterface",
+                "ec2:ModifyNetworkInterfaceAttribute"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "ec2:ResourceTag/AMPAgentlessScraper": "false"
+                }
+              }
+            },
+            {
+              "Sid": "EKSAccess",
+              "Effect": "Allow",
+              "Action": "eks:DescribeCluster",
+              "Resource": "arn:aws:eks:*:*:cluster/*"
+            },
+            {
+              "Sid": "DeleteEKSAccessEntry",
+              "Effect": "Allow",
+              "Action": "eks:DeleteAccessEntry",
+              "Resource": "arn:aws:eks:*:*:access-entry/*/role/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalAccount": "${aws:ResourceAccount}"
+                },
+                "ArnLike": {
+                  "eks:principalArn": "arn:aws:iam::*:role/aws-service-role/scraper.aps.amazonaws.com/AWSServiceRoleForAmazonPrometheusScraper*"
+                }
+              }
+            },
+            {
+              "Sid": "APSWriting",
+              "Effect": "Allow",
+              "Action": "aps:RemoteWrite",
+              "Resource": "arn:aws:aps:*:*:workspace/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalAccount": "${aws:ResourceAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-26T14:19:52.000Z",
-    "lastUpdatedDate": "2023-11-26T14:19:52.000Z"
+    "lastUpdatedDate": "2024-04-26T20:25:54.000Z"
   },
   "AWSRepostSpaceSupportOperationsPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSRepostSpaceSupportOperationsPolicy",
