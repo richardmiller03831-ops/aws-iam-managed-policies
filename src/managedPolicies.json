@@ -526639,8 +526639,8 @@
   },
   "AWSIAMIdentityCenterAllowListForIdentityContext": {
     "arn": "arn:aws:iam::aws:policy/AWSIAMIdentityCenterAllowListForIdentityContext",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2023-11-08T15:21:33.000Z",
@@ -527129,10 +527129,120 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2023-11-08T15:21:33.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TrustedIdentityPropagation",
+              "Effect": "Deny",
+              "NotAction": [
+                "athena:BatchGetNamedQuery",
+                "athena:BatchGetPreparedStatement",
+                "athena:BatchGetQueryExecution",
+                "athena:CreateNamedQuery",
+                "athena:CreatePreparedStatement",
+                "athena:DeleteNamedQuery",
+                "athena:DeletePreparedStatement",
+                "athena:GetNamedQuery",
+                "athena:GetPreparedStatement",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults",
+                "athena:GetQueryResultsStream",
+                "athena:GetQueryRuntimeStatistics",
+                "athena:GetWorkGroup",
+                "athena:ListNamedQueries",
+                "athena:ListPreparedStatements",
+                "athena:ListQueryExecutions",
+                "athena:StartQueryExecution",
+                "athena:StopQueryExecution",
+                "athena:UpdateNamedQuery",
+                "athena:UpdatePreparedStatement",
+                "athena:GetDatabase",
+                "athena:GetDataCatalog",
+                "athena:GetTableMetadata",
+                "athena:ListDatabases",
+                "athena:ListDataCatalogs",
+                "athena:ListTableMetadata",
+                "athena:ListWorkGroups",
+                "elasticmapreduce:GetClusterSessionCredentials",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetTableVersions",
+                "glue:GetPartition",
+                "glue:GetPartitions",
+                "glue:BatchGetPartition",
+                "glue:GetColumnStatisticsForPartition",
+                "glue:GetColumnStatisticsForTable",
+                "glue:SearchTables",
+                "glue:CreateDatabase",
+                "glue:UpdateDatabase",
+                "glue:DeleteDatabase",
+                "glue:CreateTable",
+                "glue:DeleteTable",
+                "glue:BatchDeleteTable",
+                "glue:UpdateTable",
+                "glue:BatchCreatePartition",
+                "glue:CreatePartition",
+                "glue:DeletePartition",
+                "glue:BatchDeletePartition",
+                "glue:UpdatePartition",
+                "glue:BatchUpdatePartition",
+                "glue:DeleteColumnStatisticsForPartition",
+                "glue:DeleteColumnStatisticsForTable",
+                "glue:UpdateColumnStatisticsForPartition",
+                "glue:UpdateColumnStatisticsForTable",
+                "lakeformation:GetDataAccess",
+                "s3:GetAccessGrantsInstanceForPrefix",
+                "s3:GetDataAccess",
+                "q:StartConversation",
+                "q:SendMessage",
+                "q:ListConversations",
+                "q:GetConversation",
+                "q:StartTroubleshootingAnalysis",
+                "q:GetTroubleshootingResults",
+                "q:StartTroubleshootingResolutionExplanation",
+                "q:UpdateTroubleshootingCommandResult",
+                "qapps:CreateQApp",
+                "qapps:PredictProblemStatementFromConversation",
+                "qapps:PredictQAppFromProblemStatement",
+                "qapps:CopyQApp",
+                "qapps:GetQApp",
+                "qapps:ListQApps",
+                "qapps:UpdateQApp",
+                "qapps:DeleteQApp",
+                "qapps:AssociateQAppWithUser",
+                "qapps:DisassociateQAppFromUser",
+                "qapps:ImportDocumentToQApp",
+                "qapps:ImportDocumentToQAppSession",
+                "qapps:CreateLibraryItem",
+                "qapps:GetLibraryItem",
+                "qapps:UpdateLibraryItem",
+                "qapps:CreateLibraryItemReview",
+                "qapps:ListLibraryItems",
+                "qapps:CreateSubscriptionToken",
+                "qapps:StartQAppSession",
+                "qapps:StopQAppSession",
+                "qbusiness:Chat",
+                "qbusiness:ChatSync",
+                "qbusiness:ListConversations",
+                "qbusiness:ListMessages",
+                "qbusiness:DeleteConversation",
+                "qbusiness:PutFeedback",
+                "sts:SetContext"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-08T15:21:33.000Z",
-    "lastUpdatedDate": "2024-04-26T20:13:15.000Z"
+    "lastUpdatedDate": "2024-04-30T09:31:36.000Z"
   },
   "CloudWatchApplicationSignalsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudWatchApplicationSignalsServiceRolePolicy",
@@ -535906,5 +536016,92 @@
     },
     "createdDate": "2024-04-29T16:05:44.000Z",
     "lastUpdatedDate": "2024-04-29T16:05:44.000Z"
+  },
+  "AmazonRoute53ProfilesReadOnlyAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonRoute53ProfilesReadOnlyAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-04-30T18:29:25.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonRoute53ProfilesReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "route53profiles:GetProfile",
+                "route53profiles:GetProfileAssociation",
+                "route53profiles:GetProfileResourceAssociation",
+                "route53profiles:ListProfileAssociations",
+                "route53profiles:ListProfileResourceAssociations",
+                "route53profiles:ListProfiles",
+                "route53profiles:ListTagsForResource",
+                "route53resolver:GetFirewallConfig",
+                "route53resolver:GetResolverConfig",
+                "route53resolver:GetResolverDnssecConfig",
+                "route53resolver:GetResolverQueryLogConfig"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-04-30T18:29:25.000Z",
+    "lastUpdatedDate": "2024-04-30T18:29:25.000Z"
+  },
+  "AmazonRoute53ProfilesFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonRoute53ProfilesFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-04-30T18:30:29.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonRoute53ProfilesFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "route53profiles:AssociateProfile",
+                "route53profiles:AssociateResourceToProfile",
+                "route53profiles:CreateProfile",
+                "route53profiles:DeleteProfile",
+                "route53profiles:DisassociateProfile",
+                "route53profiles:DisassociateResourceFromProfile",
+                "route53profiles:GetProfile",
+                "route53profiles:GetProfileAssociation",
+                "route53profiles:GetProfileResourceAssociation",
+                "route53profiles:ListProfileAssociations",
+                "route53profiles:ListProfileResourceAssociations",
+                "route53profiles:ListProfiles",
+                "route53profiles:ListTagsForResource",
+                "route53profiles:TagResource",
+                "route53profiles:UntagResource",
+                "route53profiles:UpdateProfileResourceAssociation",
+                "route53resolver:GetFirewallConfig",
+                "route53resolver:GetFirewallRuleGroup",
+                "route53resolver:GetResolverConfig",
+                "route53resolver:GetResolverDnssecConfig",
+                "route53resolver:GetResolverQueryLogConfig",
+                "route53resolver:GetResolverRule",
+                "ec2:DescribeVpcs",
+                "route53:GetHostedZone"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-04-30T18:30:29.000Z",
+    "lastUpdatedDate": "2024-04-30T18:30:29.000Z"
   }
 }
