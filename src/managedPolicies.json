@@ -448927,8 +448927,8 @@
   },
   "AmazonEMRServicePolicy_v2": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonEMRServicePolicy_v2",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2021-03-12T01:11:08.000Z",
@@ -449586,10 +449586,340 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2021-03-12T01:11:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CreateInTaggedNetwork",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface",
+                "ec2:RunInstances",
+                "ec2:CreateFleet",
+                "ec2:CreateLaunchTemplate",
+                "ec2:CreateLaunchTemplateVersion"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateWithEMRTaggedLaunchTemplate",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateFleet",
+                "ec2:RunInstances",
+                "ec2:CreateLaunchTemplateVersion"
+              ],
+              "Resource": "arn:aws:ec2:*:*:launch-template/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateEMRTaggedLaunchTemplate",
+              "Effect": "Allow",
+              "Action": "ec2:CreateLaunchTemplate",
+              "Resource": "arn:aws:ec2:*:*:launch-template/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateEMRTaggedInstancesAndVolumes",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances",
+                "ec2:CreateFleet"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ResourcesToLaunchEC2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances",
+                "ec2:CreateFleet",
+                "ec2:CreateLaunchTemplate",
+                "ec2:CreateLaunchTemplateVersion"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*::image/ami-*",
+                "arn:aws:ec2:*:*:key-pair/*",
+                "arn:aws:ec2:*:*:capacity-reservation/*",
+                "arn:aws:ec2:*:*:placement-group/EMR_*",
+                "arn:aws:ec2:*:*:fleet/*",
+                "arn:aws:ec2:*:*:dedicated-host/*",
+                "arn:aws:resource-groups:*:*:group/*"
+              ]
+            },
+            {
+              "Sid": "ManageEMRTaggedResources",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateLaunchTemplateVersion",
+                "ec2:DeleteLaunchTemplate",
+                "ec2:DeleteNetworkInterface",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:TerminateInstances"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ManageTagsOnEMRTaggedResources",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:launch-template/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateNetworkInterfaceNeededForPrivateSubnet",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+              }
+            },
+            {
+              "Sid": "TagOnCreateTaggedEMRResources",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:launch-template/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "RunInstances",
+                    "CreateFleet",
+                    "CreateLaunchTemplate",
+                    "CreateNetworkInterface"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "TagPlacementGroups",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:placement-group/EMR_*"
+              ]
+            },
+            {
+              "Sid": "ListActionsForEC2Resources",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeCapacityReservations",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVolumeStatus",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcs"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateDefaultSecurityGroupWithEMRTags",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateDefaultSecurityGroupInVPCWithEMRTags",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+              }
+            },
+            {
+              "Sid": "TagOnCreateDefaultSecurityGroupWithEMRTags",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/for-use-with-amazon-emr-managed-policies": "true",
+                  "ec2:CreateAction": "CreateSecurityGroup"
+                }
+              }
+            },
+            {
+              "Sid": "ManageSecurityGroups",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupIngress"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateEMRPlacementGroups",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreatePlacementGroup"
+              ],
+              "Resource": "arn:aws:ec2:*:*:placement-group/EMR_*"
+            },
+            {
+              "Sid": "DeletePlacementGroups",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeletePlacementGroup"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AutoScaling",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DeleteScalingPolicy",
+                "application-autoscaling:DeregisterScalableTarget",
+                "application-autoscaling:DescribeScalableTargets",
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-autoscaling:PutScalingPolicy",
+                "application-autoscaling:RegisterScalableTarget"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ResourceGroupsForCapacityReservations",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:ListGroupResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AutoScalingCloudWatch",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricAlarm",
+                "cloudwatch:DeleteAlarms",
+                "cloudwatch:DescribeAlarms"
+              ],
+              "Resource": "arn:aws:cloudwatch:*:*:alarm:*_EMR_Auto_Scaling"
+            },
+            {
+              "Sid": "PassRoleForAutoScaling",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/EMR_AutoScaling_DefaultRole",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "application-autoscaling.amazonaws.com*"
+                }
+              }
+            },
+            {
+              "Sid": "PassRoleForEC2",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/EMR_EC2_DefaultRole",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "ec2.amazonaws.com*"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-03-12T01:11:08.000Z",
-    "lastUpdatedDate": "2022-02-15T16:48:29.000Z"
+    "lastUpdatedDate": "2024-05-02T18:43:30.000Z"
   },
   "AmazonEMRReadOnlyAccessPolicy_v2": {
     "arn": "arn:aws:iam::aws:policy/AmazonEMRReadOnlyAccessPolicy_v2",
@@ -519027,8 +519357,8 @@
   },
   "ROSANodePoolManagementPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/ROSANodePoolManagementPolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-06-08T20:48:08.000Z",
@@ -519272,10 +519602,254 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-06-08T20:48:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "CreateServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:*:iam::*:role/aws-service-role/elasticloadbalancing.amazonaws.com/AWSServiceRoleForElasticLoadBalancing"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "elasticloadbalancing.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "PassWorkerRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:*:iam::*:role/*-ROSA-Worker-Role"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AuthorizeSecurityGroupIngressRestrictedResourceTag",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupIngress"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:security-group-rule/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "NetworkInterfaces",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyNetworkInterfaceAttribute"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "NetworkInterfacesNoCondition",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyNetworkInterfaceAttribute"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:vpc/*"
+              ]
+            },
+            {
+              "Sid": "TerminateInstances",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:TerminateInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateTags",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "RunInstances"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CreateTagsCAPAControllerReconcileInstance",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateTagsCAPAControllerReconcileVolume",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "RunInstancesRequest",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "RunInstancesNoCondition",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:volume/*"
+              ]
+            },
+            {
+              "Sid": "RunInstancesRedHatAMI",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:image/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:Owner": [
+                    "531415883065",
+                    "251351625822"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManagedKMSRestrictedResourceTag",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey",
+                "kms:GenerateDataKeyWithoutPlaintext"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/red-hat": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateGrantRestricted",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Bool": {
+                  "kms:GrantIsForAWSResource": true
+                },
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat": "true"
+                },
+                "StringLike": {
+                  "kms:ViaService": "ec2.*.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-06-08T20:48:08.000Z",
-    "lastUpdatedDate": "2023-06-08T20:48:08.000Z"
+    "lastUpdatedDate": "2024-05-02T14:01:47.000Z"
   },
   "AWSElasticDisasterRecoveryNetworkReplicationPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSElasticDisasterRecoveryNetworkReplicationPolicy",
