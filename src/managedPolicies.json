@@ -541578,5 +541578,33 @@
     },
     "createdDate": "2024-04-30T18:30:29.000Z",
     "lastUpdatedDate": "2024-04-30T18:30:29.000Z"
+  },
+  "AmazonOpenSearchDirectQueryGlueCreateAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonOpenSearchDirectQueryGlueCreateAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-05-06T12:24:38.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonOpenSearchDirectQueryGlueCreateAccess",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateDatabase",
+                "glue:CreatePartition",
+                "glue:CreateTable",
+                "glue:BatchCreatePartition"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-05-06T12:24:38.000Z",
+    "lastUpdatedDate": "2024-05-06T12:24:38.000Z"
   }
 }
