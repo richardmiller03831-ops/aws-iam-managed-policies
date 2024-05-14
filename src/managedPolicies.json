@@ -144980,8 +144980,8 @@
   },
   "AmazonLexReadOnly": {
     "arn": "arn:aws:iam::aws:policy/AmazonLexReadOnly",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2017-04-11T23:13:33.000Z",
@@ -145187,10 +145187,75 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2017-04-11T23:13:33.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonLexReadOnlyStatement1",
+              "Effect": "Allow",
+              "Action": [
+                "lex:GetBot",
+                "lex:GetBotAlias",
+                "lex:GetBotAliases",
+                "lex:GetBots",
+                "lex:GetBotChannelAssociation",
+                "lex:GetBotChannelAssociations",
+                "lex:GetBotVersions",
+                "lex:GetBuiltinIntent",
+                "lex:GetBuiltinIntents",
+                "lex:GetBuiltinSlotTypes",
+                "lex:GetIntent",
+                "lex:GetIntents",
+                "lex:GetIntentVersions",
+                "lex:GetSlotType",
+                "lex:GetSlotTypes",
+                "lex:GetSlotTypeVersions",
+                "lex:GetUtterancesView",
+                "lex:DescribeBot",
+                "lex:DescribeBotAlias",
+                "lex:DescribeBotChannel",
+                "lex:DescribeBotLocale",
+                "lex:DescribeBotRecommendation",
+                "lex:DescribeBotReplica",
+                "lex:DescribeBotVersion",
+                "lex:DescribeExport",
+                "lex:DescribeImport",
+                "lex:DescribeIntent",
+                "lex:DescribeResourcePolicy",
+                "lex:DescribeSlot",
+                "lex:DescribeSlotType",
+                "lex:ListBots",
+                "lex:ListBotLocales",
+                "lex:ListBotAliases",
+                "lex:ListBotAliasReplicas",
+                "lex:ListBotChannels",
+                "lex:ListBotRecommendations",
+                "lex:ListBotReplicas",
+                "lex:ListBotVersions",
+                "lex:ListBotVersionReplicas",
+                "lex:ListBuiltInIntents",
+                "lex:ListBuiltInSlotTypes",
+                "lex:ListExports",
+                "lex:ListImports",
+                "lex:ListIntents",
+                "lex:ListRecommendedIntents",
+                "lex:ListSlots",
+                "lex:ListSlotTypes",
+                "lex:ListTagsForResource",
+                "lex:SearchAssociatedTranscripts",
+                "lex:ListCustomVocabularyItems"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-04-11T23:13:33.000Z",
-    "lastUpdatedDate": "2023-01-31T19:31:41.000Z"
+    "lastUpdatedDate": "2024-05-13T16:58:13.000Z"
   },
   "AmazonLexFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonLexFullAccess",
@@ -543208,5 +543273,127 @@
     },
     "createdDate": "2024-05-06T12:24:38.000Z",
     "lastUpdatedDate": "2024-05-06T12:24:38.000Z"
+  },
+  "EC2FastLaunchFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/EC2FastLaunchFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-05-13T22:45:26.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "EC2FastLaunch",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:EnableFastLaunch",
+                "ec2:DisableFastLaunch",
+                "ec2:DescribeFastLaunchImages"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2ReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeImages",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeRegions",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeInstances",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeTags"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2LaunchInstance",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*::image/*",
+                "arn:aws:ec2:*:*:key-pair/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:launch-template/*"
+              ]
+            },
+            {
+              "Sid": "EC2LaunchInstanceWithVolAndInstance",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/CreatedBy": "EC2 Fast Launch"
+                }
+              }
+            },
+            {
+              "Sid": "EC2Tags",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:snapshot/*",
+                "arn:aws:ec2:*:*:launch-template/*",
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:subnet/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "RunInstances"
+                }
+              }
+            },
+            {
+              "Sid": "IAMSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/ec2fastlaunch.amazonaws.com/AWSServiceRoleForEC2FastLaunch",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "ec2fastlaunch.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IAMSLRPassRole",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:instance-profile/*",
+                "arn:aws:iam::*:role/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com",
+                    "ec2.amazonaws.com.cn"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-05-13T22:45:26.000Z",
+    "lastUpdatedDate": "2024-05-13T22:45:26.000Z"
   }
 }
