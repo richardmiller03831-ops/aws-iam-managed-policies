@@ -100276,8 +100276,8 @@
   },
   "AmazonSESReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSESReadOnlyAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:41:03.000Z",
@@ -100294,10 +100294,28 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2015-02-06T18:41:03.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SESReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ses:Get*",
+                "ses:List*",
+                "ses:BatchGetMetricData"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:41:03.000Z",
-    "lastUpdatedDate": "2015-02-06T18:41:03.000Z"
+    "lastUpdatedDate": "2024-05-14T12:03:02.000Z"
   },
   "SimpleWorkflowFullAccess": {
     "arn": "arn:aws:iam::aws:policy/SimpleWorkflowFullAccess",
@@ -508274,8 +508292,8 @@
   },
   "AmazonSecurityLakePermissionsBoundary": {
     "arn": "arn:aws:iam::aws:policy/AmazonSecurityLakePermissionsBoundary",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-11-29T14:11:12.000Z",
@@ -508405,10 +508423,146 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-11-29T14:11:12.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowActionsForSecurityLake",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion",
+                "s3:ListBucket",
+                "s3:ListBucketVersions",
+                "s3:PutObject",
+                "s3:GetBucketLocation",
+                "kms:Decrypt",
+                "kms:GenerateDataKey",
+                "sqs:ReceiveMessage",
+                "sqs:ChangeMessageVisibility",
+                "sqs:DeleteMessage",
+                "sqs:GetQueueUrl",
+                "sqs:SendMessage",
+                "sqs:GetQueueAttributes",
+                "sqs:ListQueues"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DenyActionsForSecurityLake",
+              "Effect": "Deny",
+              "NotAction": [
+                "s3:GetObject",
+                "s3:GetObjectVersion",
+                "s3:ListBucket",
+                "s3:ListBucketVersions",
+                "s3:PutObject",
+                "s3:GetBucketLocation",
+                "kms:Decrypt",
+                "kms:GenerateDataKey",
+                "sqs:ReceiveMessage",
+                "sqs:ChangeMessageVisibility",
+                "sqs:DeleteMessage",
+                "sqs:GetQueueUrl",
+                "sqs:SendMessage",
+                "sqs:GetQueueAttributes",
+                "sqs:ListQueues"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DenyActionsNotOnSecurityLakeBucket",
+              "Effect": "Deny",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion",
+                "s3:ListBucket",
+                "s3:ListBucketVersions",
+                "s3:PutObject",
+                "s3:GetBucketLocation"
+              ],
+              "NotResource": [
+                "arn:aws:s3:::aws-security-data-lake*"
+              ]
+            },
+            {
+              "Sid": "DenyActionsNotOnSecurityLakeSQS",
+              "Effect": "Deny",
+              "Action": [
+                "sqs:ReceiveMessage",
+                "sqs:ChangeMessageVisibility",
+                "sqs:DeleteMessage",
+                "sqs:GetQueueUrl",
+                "sqs:SendMessage",
+                "sqs:GetQueueAttributes",
+                "sqs:ListQueues"
+              ],
+              "NotResource": "arn:aws:sqs:*:*:AmazonSecurityLake*"
+            },
+            {
+              "Sid": "DenyActionsNotOnSecurityLakeKMSS3SQS",
+              "Effect": "Deny",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringNotLike": {
+                  "kms:ViaService": [
+                    "s3.*.amazonaws.com",
+                    "sqs.*.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DenyActionsNotOnSecurityLakeKMSForS3",
+              "Effect": "Deny",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "kms:EncryptionContext:aws:s3:arn": "false"
+                },
+                "StringNotLikeIfExists": {
+                  "kms:EncryptionContext:aws:s3:arn": [
+                    "arn:aws:s3:::aws-security-data-lake*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DenyActionsNotOnSecurityLakeKMSForS3SQS",
+              "Effect": "Deny",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "kms:EncryptionContext:aws:sqs:arn": "false"
+                },
+                "StringNotLikeIfExists": {
+                  "kms:EncryptionContext:aws:sqs:arn": [
+                    "arn:aws:sqs:*:*:AmazonSecurityLake*"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-11-29T14:11:12.000Z",
-    "lastUpdatedDate": "2022-11-29T14:11:12.000Z"
+    "lastUpdatedDate": "2024-05-14T20:39:20.000Z"
   },
   "AmazonSageMakerModelGovernanceUseAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerModelGovernanceUseAccess",
@@ -509593,8 +509747,8 @@
   },
   "AWSCleanRoomsFullAccessNoQuerying": {
     "arn": "arn:aws:iam::aws:policy/AWSCleanRoomsFullAccessNoQuerying",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2023-01-12T16:12:31.000Z",
@@ -510188,10 +510342,215 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2023-01-12T16:12:31.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CleanRoomsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:BatchGetCollaborationAnalysisTemplate",
+                "cleanrooms:BatchGetSchema",
+                "cleanrooms:BatchGetSchemaAnalysisRule",
+                "cleanrooms:CreateAnalysisTemplate",
+                "cleanrooms:CreateCollaboration",
+                "cleanrooms:CreateConfiguredTable",
+                "cleanrooms:CreateConfiguredTableAnalysisRule",
+                "cleanrooms:CreateConfiguredTableAssociation",
+                "cleanrooms:CreateMembership",
+                "cleanrooms:DeleteAnalysisTemplate",
+                "cleanrooms:DeleteCollaboration",
+                "cleanrooms:DeleteConfiguredTable",
+                "cleanrooms:DeleteConfiguredTableAnalysisRule",
+                "cleanrooms:DeleteConfiguredTableAssociation",
+                "cleanrooms:DeleteMember",
+                "cleanrooms:DeleteMembership",
+                "cleanrooms:GetAnalysisTemplate",
+                "cleanrooms:GetCollaborationAnalysisTemplate",
+                "cleanrooms:GetCollaboration",
+                "cleanrooms:GetConfiguredTable",
+                "cleanrooms:GetConfiguredTableAnalysisRule",
+                "cleanrooms:GetConfiguredTableAssociation",
+                "cleanrooms:GetMembership",
+                "cleanrooms:GetProtectedQuery",
+                "cleanrooms:GetSchema",
+                "cleanrooms:GetSchemaAnalysisRule",
+                "cleanrooms:ListAnalysisTemplates",
+                "cleanrooms:ListCollaborationAnalysisTemplates",
+                "cleanrooms:ListCollaborations",
+                "cleanrooms:ListConfiguredTableAssociations",
+                "cleanrooms:ListConfiguredTables",
+                "cleanrooms:ListMembers",
+                "cleanrooms:ListMemberships",
+                "cleanrooms:ListProtectedQueries",
+                "cleanrooms:ListSchemas",
+                "cleanrooms:UpdateAnalysisTemplate",
+                "cleanrooms:UpdateCollaboration",
+                "cleanrooms:UpdateConfiguredTable",
+                "cleanrooms:UpdateConfiguredTableAnalysisRule",
+                "cleanrooms:UpdateConfiguredTableAssociation",
+                "cleanrooms:UpdateMembership",
+                "cleanrooms:ListTagsForResource",
+                "cleanrooms:UntagResource",
+                "cleanrooms:TagResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CleanRoomsNoQuerying",
+              "Effect": "Deny",
+              "Action": [
+                "cleanrooms:StartProtectedQuery",
+                "cleanrooms:UpdateProtectedQuery"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PassServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/service-role/*cleanrooms*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "cleanrooms.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ListRolesToPickServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListRoles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GetRoleAndListRolePoliciesToInspectServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:ListRolePolicies",
+                "iam:ListAttachedRolePolicies"
+              ],
+              "Resource": "arn:aws:iam::*:role/service-role/*cleanrooms*"
+            },
+            {
+              "Sid": "ListPoliciesToInspectServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListPolicies"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GetPolicyToInspectServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion"
+              ],
+              "Resource": "arn:aws:iam::*:policy/*cleanrooms*"
+            },
+            {
+              "Sid": "ConsoleDisplayTables",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetPartition",
+                "glue:GetPartitions",
+                "glue:GetSchema",
+                "glue:GetSchemaVersion",
+                "glue:BatchGetPartition"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EstablishLogDeliveries",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogDelivery",
+                "logs:GetLogDelivery",
+                "logs:UpdateLogDelivery",
+                "logs:DeleteLogDelivery",
+                "logs:ListLogDeliveries"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "cleanrooms.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SetupLogGroupsDescribe",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogGroups"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "cleanrooms.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SetupLogGroupsCreate",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/cleanrooms*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "cleanrooms.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SetupLogGroupsResourcePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeResourcePolicies",
+                "logs:PutResourcePolicy"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "cleanrooms.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleLogSummaryQueryLogs",
+              "Effect": "Allow",
+              "Action": [
+                "logs:StartQuery"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/cleanrooms*"
+            },
+            {
+              "Sid": "ConsoleLogSummaryObtainLogs",
+              "Effect": "Allow",
+              "Action": [
+                "logs:GetQueryResults"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-01-12T16:12:31.000Z",
-    "lastUpdatedDate": "2023-07-31T20:03:50.000Z"
+    "lastUpdatedDate": "2024-05-14T18:31:21.000Z"
   },
   "AWSHealth_EventProcessorServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSHealth_EventProcessorServiceRolePolicy",
