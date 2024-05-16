@@ -442138,8 +442138,8 @@
   },
   "AWSAuditManagerAdministratorAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSAuditManagerAdministratorAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v2": {
         "createdDate": "2022-04-30T00:02:56.000Z",
@@ -442456,10 +442456,180 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2020-12-11T20:02:42.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AuditManagerAccess",
+              "Effect": "Allow",
+              "Action": [
+                "auditmanager:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "OrganizationsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListAccountsForParent",
+                "organizations:ListAccounts",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeOrganizationalUnit",
+                "organizations:DescribeAccount",
+                "organizations:ListParents",
+                "organizations:ListChildren"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowOnlyAuditManagerIntegration",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:RegisterDelegatedAdministrator",
+                "organizations:DeregisterDelegatedAdministrator",
+                "organizations:EnableAWSServiceAccess"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLikeIfExists": {
+                  "organizations:ServicePrincipal": [
+                    "auditmanager.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetUser",
+                "iam:ListUsers",
+                "iam:ListRoles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMAccessCreateSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/auditmanager.amazonaws.com/AWSServiceRoleForAuditManager*",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "auditmanager.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IAMAccessManageSLR",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteServiceLinkedRole",
+                "iam:UpdateRoleDescription",
+                "iam:GetServiceLinkedRoleDeletionStatus"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/auditmanager.amazonaws.com/AWSServiceRoleForAuditManager*"
+            },
+            {
+              "Sid": "S3Access",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "KmsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey",
+                "kms:ListKeys",
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "KmsCreateGrantAccess",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Bool": {
+                  "kms:GrantIsForAWSResource": "true"
+                },
+                "StringLike": {
+                  "kms:ViaService": "auditmanager.*.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SNSAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sns:ListTopics"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateEventsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "events:detail-type": "Security Hub Findings - Imported"
+                },
+                "ForAllValues:StringEquals": {
+                  "events:source": [
+                    "aws.securityhub"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "EventsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "events:DeleteRule",
+                "events:DescribeRule",
+                "events:EnableRule",
+                "events:DisableRule",
+                "events:ListTargetsByRule",
+                "events:PutTargets",
+                "events:RemoveTargets"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/AuditManagerSecurityHubFindingsReceiver"
+            },
+            {
+              "Sid": "TagAccess",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ControlCatalogAccess",
+              "Effect": "Allow",
+              "Action": [
+                "controlcatalog:ListCommonControls",
+                "controlcatalog:ListDomains",
+                "controlcatalog:ListObjectives"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-12-11T20:02:42.000Z",
-    "lastUpdatedDate": "2022-04-30T00:02:56.000Z"
+    "lastUpdatedDate": "2024-05-15T23:46:15.000Z"
   },
   "AWSTransferConsoleFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSTransferConsoleFullAccess",
@@ -507091,8 +507261,8 @@
   },
   "AWSReachabilityAnalyzerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSReachabilityAnalyzerServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2022-11-23T17:12:28.000Z",
@@ -507284,10 +507454,109 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2022-11-23T17:12:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReachabilityAnalyzerPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStacks",
+                "cloudformation:ListStackResources",
+                "directconnect:DescribeConnections",
+                "directconnect:DescribeDirectConnectGatewayAssociations",
+                "directconnect:DescribeDirectConnectGatewayAttachments",
+                "directconnect:DescribeDirectConnectGateways",
+                "directconnect:DescribeVirtualGateways",
+                "directconnect:DescribeVirtualInterfaces",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeCustomerGateways",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeManagedPrefixLists",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePrefixLists",
+                "ec2:DescribeRegions",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTransitGatewayAttachments",
+                "ec2:DescribeTransitGatewayConnects",
+                "ec2:DescribeTransitGatewayPeeringAttachments",
+                "ec2:DescribeTransitGatewayRouteTables",
+                "ec2:DescribeTransitGatewayVpcAttachments",
+                "ec2:DescribeTransitGateways",
+                "ec2:DescribeVpcEndpointServiceConfigurations",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpnConnections",
+                "ec2:DescribeVpnGateways",
+                "ec2:GetManagedPrefixListEntries",
+                "ec2:GetTransitGatewayRouteTablePropagations",
+                "ec2:SearchTransitGatewayRoutes",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeTags",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "globalaccelerator:ListAccelerators",
+                "globalaccelerator:ListCustomRoutingAccelerators",
+                "globalaccelerator:ListCustomRoutingEndpointGroups",
+                "globalaccelerator:ListCustomRoutingListeners",
+                "globalaccelerator:ListCustomRoutingPortMappings",
+                "globalaccelerator:ListEndpointGroups",
+                "globalaccelerator:ListListeners",
+                "network-firewall:DescribeFirewall",
+                "network-firewall:DescribeFirewallPolicy",
+                "network-firewall:DescribeResourcePolicy",
+                "network-firewall:DescribeRuleGroup",
+                "network-firewall:ListFirewallPolicies",
+                "network-firewall:ListFirewalls",
+                "network-firewall:ListRuleGroups",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListDelegatedAdministrators",
+                "resource-groups:ListGroups",
+                "resource-groups:ListGroupResources",
+                "tag:GetResources",
+                "tiros:CreateQuery",
+                "tiros:ExtendQuery",
+                "tiros:GetQueryAnswer",
+                "tiros:GetQueryExplanation",
+                "tiros:GetQueryExtensionAccounts"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ApigatewayPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:GET"
+              ],
+              "Resource": [
+                "arn:aws:apigateway:*::/restapis",
+                "arn:aws:apigateway:*::/restapis/*/stages",
+                "arn:aws:apigateway:*::/restapis/*/stages/*",
+                "arn:aws:apigateway:*::/vpclinks"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-11-23T17:12:28.000Z",
-    "lastUpdatedDate": "2023-06-23T21:04:06.000Z"
+    "lastUpdatedDate": "2024-05-15T20:49:51.000Z"
   },
   "AmazonOpenSearchServerlessServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonOpenSearchServerlessServiceRolePolicy",
@@ -520889,8 +521158,8 @@
   },
   "AmazonVPCReachabilityAnalyzerFullAccessPolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonVPCReachabilityAnalyzerFullAccessPolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2023-06-14T20:12:17.000Z",
@@ -521133,10 +521402,139 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2023-06-14T20:12:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DirectconnectPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "directconnect:DescribeConnections",
+                "directconnect:DescribeDirectConnectGatewayAssociations",
+                "directconnect:DescribeDirectConnectGatewayAttachments",
+                "directconnect:DescribeDirectConnectGateways",
+                "directconnect:DescribeVirtualGateways",
+                "directconnect:DescribeVirtualInterfaces"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2Permissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInsightsPath",
+                "ec2:DeleteNetworkInsightsAnalysis",
+                "ec2:DeleteNetworkInsightsPath",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeCustomerGateways",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeManagedPrefixLists",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeNetworkInsightsAnalyses",
+                "ec2:DescribeNetworkInsightsPaths",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePrefixLists",
+                "ec2:DescribeRegions",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTransitGatewayAttachments",
+                "ec2:DescribeTransitGatewayConnects",
+                "ec2:DescribeTransitGatewayPeeringAttachments",
+                "ec2:DescribeTransitGatewayRouteTables",
+                "ec2:DescribeTransitGateways",
+                "ec2:DescribeTransitGatewayVpcAttachments",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcEndpointServiceConfigurations",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpnConnections",
+                "ec2:DescribeVpnGateways",
+                "ec2:GetManagedPrefixListEntries",
+                "ec2:GetTransitGatewayRouteTablePropagations",
+                "ec2:SearchTransitGatewayRoutes",
+                "ec2:StartNetworkInsightsAnalysis"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2TagsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": [
+                "arn:*:ec2:*:*:network-insights-path/*",
+                "arn:*:ec2:*:*:network-insights-analysis/*"
+              ]
+            },
+            {
+              "Sid": "ElasticloadbalancingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeTags",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GlobalacceleratorPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "globalaccelerator:ListAccelerators",
+                "globalaccelerator:ListCustomRoutingAccelerators",
+                "globalaccelerator:ListCustomRoutingEndpointGroups",
+                "globalaccelerator:ListCustomRoutingListeners",
+                "globalaccelerator:ListCustomRoutingPortMappings",
+                "globalaccelerator:ListEndpointGroups",
+                "globalaccelerator:ListListeners"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "NetworkFirewallPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "network-firewall:DescribeFirewall",
+                "network-firewall:DescribeFirewallPolicy",
+                "network-firewall:DescribeResourcePolicy",
+                "network-firewall:DescribeRuleGroup",
+                "network-firewall:ListFirewallPolicies",
+                "network-firewall:ListFirewalls",
+                "network-firewall:ListRuleGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TirosPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "tiros:CreateQuery",
+                "tiros:ExtendQuery",
+                "tiros:GetQueryAnswer",
+                "tiros:GetQueryExplanation",
+                "tiros:GetQueryExtensionAccounts"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-06-14T20:12:17.000Z",
-    "lastUpdatedDate": "2023-11-03T19:37:28.000Z"
+    "lastUpdatedDate": "2024-05-15T20:47:28.000Z"
   },
   "AmazonMacieReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonMacieReadOnlyAccess",
@@ -521168,8 +521566,8 @@
   },
   "AmazonVPCNetworkAccessAnalyzerFullAccessPolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonVPCNetworkAccessAnalyzerFullAccessPolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2023-06-15T22:56:58.000Z",
@@ -521438,10 +521836,154 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2023-06-15T22:56:58.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DirectconnectPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "directconnect:DescribeConnections",
+                "directconnect:DescribeDirectConnectGatewayAssociations",
+                "directconnect:DescribeDirectConnectGatewayAttachments",
+                "directconnect:DescribeDirectConnectGateways",
+                "directconnect:DescribeVirtualGateways",
+                "directconnect:DescribeVirtualInterfaces"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2Permissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInsightsAccessScope",
+                "ec2:DeleteNetworkInsightsAccessScope",
+                "ec2:DeleteNetworkInsightsAccessScopeAnalysis",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeCustomerGateways",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeManagedPrefixLists",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeNetworkInsightsAccessScopeAnalyses",
+                "ec2:DescribeNetworkInsightsAccessScopes",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePrefixLists",
+                "ec2:DescribeRegions",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTransitGatewayAttachments",
+                "ec2:DescribeTransitGatewayConnects",
+                "ec2:DescribeTransitGatewayPeeringAttachments",
+                "ec2:DescribeTransitGatewayRouteTables",
+                "ec2:DescribeTransitGateways",
+                "ec2:DescribeTransitGatewayVpcAttachments",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcEndpointServiceConfigurations",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpnConnections",
+                "ec2:DescribeVpnGateways",
+                "ec2:GetManagedPrefixListEntries",
+                "ec2:GetNetworkInsightsAccessScopeAnalysisFindings",
+                "ec2:GetNetworkInsightsAccessScopeContent",
+                "ec2:GetTransitGatewayRouteTablePropagations",
+                "ec2:SearchTransitGatewayRoutes",
+                "ec2:StartNetworkInsightsAccessScopeAnalysis"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2TagsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": [
+                "arn:*:ec2:*:*:network-insights-access-scope/*",
+                "arn:*:ec2:*:*:network-insights-access-scope-analysis/*"
+              ]
+            },
+            {
+              "Sid": "ElasticloadbalancingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeTags",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GlobalacceleratorPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "globalaccelerator:ListAccelerators",
+                "globalaccelerator:ListCustomRoutingAccelerators",
+                "globalaccelerator:ListCustomRoutingEndpointGroups",
+                "globalaccelerator:ListCustomRoutingListeners",
+                "globalaccelerator:ListCustomRoutingPortMappings",
+                "globalaccelerator:ListEndpointGroups",
+                "globalaccelerator:ListListeners"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "NetworkFirewallPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "network-firewall:DescribeFirewall",
+                "network-firewall:DescribeFirewallPolicy",
+                "network-firewall:DescribeResourcePolicy",
+                "network-firewall:DescribeRuleGroup",
+                "network-firewall:ListFirewallPolicies",
+                "network-firewall:ListFirewalls",
+                "network-firewall:ListRuleGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ResourceGroupsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:ListGroupResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TagsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TirosPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "tiros:CreateQuery",
+                "tiros:GetQueryAnswer"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-06-15T22:56:58.000Z",
-    "lastUpdatedDate": "2023-11-03T19:31:09.000Z"
+    "lastUpdatedDate": "2024-05-15T21:40:54.000Z"
   },
   "EMRDescribeClusterPolicyForEMRWAL": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/EMRDescribeClusterPolicyForEMRWAL",
