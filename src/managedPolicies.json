@@ -455551,8 +455551,8 @@
   },
   "AWSApplicationMigrationFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSApplicationMigrationFullAccess",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2021-04-07T06:56:05.000Z",
@@ -456522,10 +456522,266 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2021-04-07T06:56:05.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "VisualEditor0",
+              "Effect": "Allow",
+              "Action": [
+                "mgn:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "VisualEditor1",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListAliases",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "VisualEditor2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeTags",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVolumes",
+                "ec2:GetEbsEncryptionByDefault",
+                "ec2:GetEbsDefaultKmsKeyId"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "VisualEditor3",
+              "Effect": "Allow",
+              "Action": "license-manager:ListLicenseConfigurations",
+              "Resource": "*"
+            },
+            {
+              "Sid": "VisualEditor4",
+              "Effect": "Allow",
+              "Action": "elasticloadbalancing:DescribeLoadBalancers",
+              "Resource": "*"
+            },
+            {
+              "Sid": "VisualEditor5",
+              "Effect": "Allow",
+              "Action": "iam:ListInstanceProfiles",
+              "Resource": "*"
+            },
+            {
+              "Sid": "VisualEditor6",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AWSApplicationMigrationLaunchInstanceWithSsmRole",
+                "arn:aws:iam::*:role/service-role/AWSApplicationMigrationLaunchInstanceWithDrsRole"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "ec2.amazonaws.com"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "VisualEditor7",
+              "Effect": "Allow",
+              "Action": [
+                "drs:DescribeSourceServers"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "VisualEditor8",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSApplicationMigrationServiceManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "VisualEditor9",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:ListCommandInvocations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "VisualEditor10",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeInstanceInformation",
+                "ssm:GetCommandInvocation"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "VisualEditor11",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeDocument",
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWSDisasterRecovery-InstallDRAgentOnInstance",
+                "arn:aws:ssm:*:*:document/AWSMigration-*"
+              ],
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "VisualEditor12",
+              "Effect": "Allow",
+              "Action": [
+                "drs:DisconnectSourceServer"
+              ],
+              "Resource": "arn:aws:drs:*:*:source-server/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSApplicationMigrationServiceConfiguredDR": "false"
+                }
+              }
+            },
+            {
+              "Sid": "VisualEditor13",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter",
+                "ssm:PutParameter"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/ManagedByAWSApplicationMigrationService-*"
+            },
+            {
+              "Sid": "VisualEditor14",
+              "Effect": "Allow",
+              "Action": [
+                "servicequotas:GetServiceQuota"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "VisualEditor15",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetAutomationExecution"
+              ],
+              "Resource": "arn:aws:ssm:*:*:automation-execution/*"
+            },
+            {
+              "Sid": "VisualEditor16",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetDocument"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWSDisasterRecovery-InstallDRAgentOnInstance",
+                "arn:aws:ssm:*:*:document/AWSMigration-*"
+              ]
+            },
+            {
+              "Sid": "VisualEditor17",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameters"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/ManagedByAWSApplicationMigrationService-*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "ssm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "VisualEditor18",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartAutomationExecution"
+              ],
+              "Resource": "arn:aws:ssm:*:*:automation-definition/AWSMigration-*:$DEFAULT",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "mgn.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "VisualEditor19",
+              "Effect": "Allow",
+              "Action": "ssm:ListCommands",
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "ssm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "VisualEditor20",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeParameters"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "mgn.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-04-07T06:56:05.000Z",
-    "lastUpdatedDate": "2023-04-20T17:28:13.000Z"
+    "lastUpdatedDate": "2024-05-19T08:30:02.000Z"
   },
   "AWSApplicationMigrationAgentPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSApplicationMigrationAgentPolicy",
@@ -530599,8 +530855,8 @@
   },
   "AWSElasticDisasterRecoveryLaunchActionsPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSElasticDisasterRecoveryLaunchActionsPolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2023-09-13T07:38:26.000Z",
@@ -531081,10 +531337,266 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2023-09-13T07:38:26.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "LaunchActionsPolicy1",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeInstanceInformation",
+                "ssm:DescribeParameters"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "LaunchActionsPolicy2",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand",
+                "ssm:StartAutomationExecution"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/*",
+                "arn:aws:ssm:*:*:automation-definition/*:*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "LaunchActionsPolicy3",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand",
+                "ssm:StartAutomationExecution"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*::document/AWS-*",
+                "arn:aws:ssm:*::document/AWSCodeDeployAgent-*",
+                "arn:aws:ssm:*::document/AWSConfigRemediation-*",
+                "arn:aws:ssm:*::document/AWSConformancePacks-*",
+                "arn:aws:ssm:*::document/AWSDisasterRecovery-*",
+                "arn:aws:ssm:*::document/AWSDistroOTel-*",
+                "arn:aws:ssm:*::document/AWSDocs-*",
+                "arn:aws:ssm:*::document/AWSEC2-*",
+                "arn:aws:ssm:*::document/AWSEC2Launch-*",
+                "arn:aws:ssm:*::document/AWSFIS-*",
+                "arn:aws:ssm:*::document/AWSFleetManager-*",
+                "arn:aws:ssm:*::document/AWSIncidents-*",
+                "arn:aws:ssm:*::document/AWSKinesisTap-*",
+                "arn:aws:ssm:*::document/AWSMigration-*",
+                "arn:aws:ssm:*::document/AWSNVMe-*",
+                "arn:aws:ssm:*::document/AWSNitroEnclavesWindows-*",
+                "arn:aws:ssm:*::document/AWSObservabilityExporter-*",
+                "arn:aws:ssm:*::document/AWSPVDriver-*",
+                "arn:aws:ssm:*::document/AWSQuickSetupType-*",
+                "arn:aws:ssm:*::document/AWSQuickStarts-*",
+                "arn:aws:ssm:*::document/AWSRefactorSpaces-*",
+                "arn:aws:ssm:*::document/AWSResilienceHub-*",
+                "arn:aws:ssm:*::document/AWSSAP-*",
+                "arn:aws:ssm:*::document/AWSSAPTools-*",
+                "arn:aws:ssm:*::document/AWSSQLServer-*",
+                "arn:aws:ssm:*::document/AWSSSO-*",
+                "arn:aws:ssm:*::document/AWSSupport-*",
+                "arn:aws:ssm:*::document/AWSSystemsManagerSAP-*",
+                "arn:aws:ssm:*::document/AmazonCloudWatch-*",
+                "arn:aws:ssm:*::document/AmazonCloudWatchAgent-*",
+                "arn:aws:ssm:*::document/AmazonECS-*",
+                "arn:aws:ssm:*::document/AmazonEFSUtils-*",
+                "arn:aws:ssm:*::document/AmazonEKS-*",
+                "arn:aws:ssm:*::document/AmazonInspector-*",
+                "arn:aws:ssm:*::document/AmazonInspector2-*",
+                "arn:aws:ssm:*::document/AmazonInternal-*",
+                "arn:aws:ssm:*::document/AwsEnaNetworkDriver-*",
+                "arn:aws:ssm:*::document/AwsVssComponents-*",
+                "arn:aws:ssm:*::automation-definition/AWS-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSCodeDeployAgent-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSConfigRemediation-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSConformancePacks-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSDisasterRecovery-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSDistroOTel-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSDocs-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSEC2-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSEC2Launch-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSFIS-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSFleetManager-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSIncidents-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSKinesisTap-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSMigration-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSNVMe-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSNitroEnclavesWindows-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSObservabilityExporter-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSPVDriver-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSQuickSetupType-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSQuickStarts-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSRefactorSpaces-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSResilienceHub-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSSAP-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSSAPTools-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSSQLServer-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSSSO-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSSupport-*:*",
+                "arn:aws:ssm:*::automation-definition/AWSSystemsManagerSAP-*:*",
+                "arn:aws:ssm:*::automation-definition/AmazonCloudWatch-*:*",
+                "arn:aws:ssm:*::automation-definition/AmazonCloudWatchAgent-*:*",
+                "arn:aws:ssm:*::automation-definition/AmazonECS-*:*",
+                "arn:aws:ssm:*::automation-definition/AmazonEFSUtils-*:*",
+                "arn:aws:ssm:*::automation-definition/AmazonEKS-*:*",
+                "arn:aws:ssm:*::automation-definition/AmazonInspector-*:*",
+                "arn:aws:ssm:*::automation-definition/AmazonInspector2-*:*",
+                "arn:aws:ssm:*::automation-definition/AmazonInternal-*:*",
+                "arn:aws:ssm:*::automation-definition/AwsEnaNetworkDriver-*:*",
+                "arn:aws:ssm:*::automation-definition/AwsVssComponents-*:*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "LaunchActionsPolicy4",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "LaunchActionsPolicy5",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AWSDRS": "AllowLaunchingIntoThisInstance"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "LaunchActionsPolicy6",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:ListDocuments",
+                "ssm:ListCommandInvocations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "LaunchActionsPolicy7",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:ListDocumentVersions",
+                "ssm:GetDocument",
+                "ssm:DescribeDocument"
+              ],
+              "Resource": "arn:aws:ssm:*:*:document/*"
+            },
+            {
+              "Sid": "LaunchActionsPolicy8",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetAutomationExecution"
+              ],
+              "Resource": "arn:aws:ssm:*:*:automation-execution/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "LaunchActionsPolicy9",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameters"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/ManagedByAWSElasticDisasterRecoveryService-*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "ssm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "LaunchActionsPolicy10",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter",
+                "ssm:PutParameter"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/ManagedByAWSElasticDisasterRecoveryService-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "LaunchActionsPolicy11",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AWSElasticDisasterRecoveryRecoveryInstanceWithLaunchActionsRole"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "ec2.amazonaws.com"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "drs.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-09-13T07:38:26.000Z",
-    "lastUpdatedDate": "2023-10-16T12:28:44.000Z"
+    "lastUpdatedDate": "2024-05-19T07:29:42.000Z"
   },
   "AmazonDataZoneFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonDataZoneFullAccess",
@@ -538262,8 +538774,8 @@
   },
   "AWSElasticDisasterRecoveryConsoleFullAccess_v2": {
     "arn": "arn:aws:iam::aws:policy/AWSElasticDisasterRecoveryConsoleFullAccess_v2",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-11-27T13:35:19.000Z",
@@ -538809,10 +539321,556 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-11-27T13:35:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ConsoleFullAccess1",
+              "Effect": "Allow",
+              "Action": [
+                "drs:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess2",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListAliases",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess3",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVolumes",
+                "ec2:GetEbsEncryptionByDefault",
+                "ec2:GetEbsDefaultKmsKeyId",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeCapacityReservations",
+                "ec2:DescribeHosts"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess4",
+              "Effect": "Allow",
+              "Action": "license-manager:ListLicenseConfigurations",
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess5",
+              "Effect": "Allow",
+              "Action": "resource-groups:ListGroups",
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess6",
+              "Effect": "Allow",
+              "Action": "elasticloadbalancing:DescribeLoadBalancers",
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess7",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListInstanceProfiles",
+                "iam:ListRoles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess8",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AWSElasticDisasterRecoveryConversionServerRole",
+                "arn:aws:iam::*:role/service-role/AWSElasticDisasterRecoveryRecoveryInstanceRole",
+                "arn:aws:iam::*:role/service-role/AWSElasticDisasterRecoveryRecoveryInstanceWithLaunchActionsRole"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "ec2.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess9",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteSnapshot"
+              ],
+              "Resource": "arn:aws:ec2:*:*:snapshot/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess10",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateLaunchTemplateVersion",
+                "ec2:ModifyLaunchTemplate",
+                "ec2:DeleteLaunchTemplateVersions",
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:launch-template/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess11",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateLaunchTemplate"
+              ],
+              "Resource": "arn:aws:ec2:*:*:launch-template/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess12",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess13",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:StartInstances",
+                "ec2:StopInstances",
+                "ec2:TerminateInstances",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:GetConsoleOutput",
+                "ec2:GetConsoleScreenshot"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess14",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess15",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess16",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSecurityGroup",
+              "Resource": "arn:aws:ec2:*:*:vpc/*"
+            },
+            {
+              "Sid": "ConsoleFullAccess17",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess18",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSnapshot"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Null": {
+                  "ec2:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess19",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSnapshot"
+              ],
+              "Resource": "arn:aws:ec2:*:*:snapshot/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess20",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DetachVolume",
+                "ec2:AttachVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "Null": {
+                  "ec2:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess21",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DetachVolume",
+                "ec2:AttachVolume",
+                "ec2:StartInstances",
+                "ec2:GetConsoleOutput",
+                "ec2:GetConsoleScreenshot"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/AWSDRS": "AllowLaunchingIntoThisInstance"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess22",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Null": {
+                  "ec2:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess23",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DetachVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess24",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess25",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:image/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:launch-template/*"
+              ],
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess26",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:snapshot/*",
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateSecurityGroup",
+                    "CreateVolume",
+                    "CreateSnapshot",
+                    "RunInstances"
+                  ]
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess27",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:launch-template/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateLaunchTemplate"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess28",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStacks",
+                "cloudformation:ListStacks"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess29",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess30",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeInstanceInformation",
+                "ssm:DescribeParameters"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess31",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand",
+                "ssm:StartAutomationExecution"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:automation-definition/AWS-CreateImage:$DEFAULT",
+                "arn:aws:ssm:*:*:document/AWSMigration-ValidateNetworkConnectivity",
+                "arn:aws:ssm:*:*:document/AWSMigration-VerifyMountedVolumes",
+                "arn:aws:ssm:*:*:document/AWSMigration-ValidateHttpResponse",
+                "arn:aws:ssm:*:*:document/AWSMigration-ValidateDiskSpace",
+                "arn:aws:ssm:*:*:document/AWSMigration-VerifyProcessIsRunning",
+                "arn:aws:ssm:*:*:document/AWSMigration-LinuxTimeSyncSetting",
+                "arn:aws:ssm:*:*:document/AWSEC2-ApplicationInsightsCloudwatchAgentInstallAndConfigure"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess32",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess33",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:ListDocuments",
+                "ssm:ListCommandInvocations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess34",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter",
+                "ssm:PutParameter"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/ManagedByAWSElasticDisasterRecoveryService-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess35",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeDocument",
+                "ssm:GetDocument"
+              ],
+              "Resource": "arn:aws:ssm:*:*:document/*"
+            },
+            {
+              "Sid": "ConsoleFullAccess36",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameters"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:parameter/ManagedByAWSElasticDisasterRecovery-*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "ssm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess37",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetAutomationExecution"
+              ],
+              "Resource": "arn:aws:ssm:*:*:automation-execution/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-27T13:35:19.000Z",
-    "lastUpdatedDate": "2023-11-27T13:35:19.000Z"
+    "lastUpdatedDate": "2024-05-19T07:38:32.000Z"
   },
   "AmazonOneEnterpriseFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonOneEnterpriseFullAccess",
