@@ -135161,8 +135161,8 @@
   },
   "Billing": {
     "arn": "arn:aws:iam::aws:policy/job-function/Billing",
-    "latestVersionId": "v9",
-    "versionsCount": 9,
+    "latestVersionId": "v10",
+    "versionsCount": 10,
     "versions": {
       "v1": {
         "createdDate": "2016-11-10T17:33:18.000Z",
@@ -135663,10 +135663,127 @@
             }
           ]
         }
+      },
+      "v10": {
+        "createdDate": "2016-11-10T17:33:18.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "VisualEditor0",
+              "Effect": "Allow",
+              "Action": [
+                "account:GetAccountInformation",
+                "aws-portal:*Billing",
+                "aws-portal:*PaymentMethods",
+                "aws-portal:*Usage",
+                "billing:GetBillingData",
+                "billing:GetBillingDetails",
+                "billing:GetBillingNotifications",
+                "billing:GetBillingPreferences",
+                "billing:GetContractInformation",
+                "billing:GetCredits",
+                "billing:GetIAMAccessPreference",
+                "billing:GetSellerOfRecord",
+                "billing:ListBillingViews",
+                "billing:PutContractInformation",
+                "billing:RedeemCredits",
+                "billing:UpdateBillingPreferences",
+                "billing:UpdateIAMAccessPreference",
+                "budgets:CreateBudgetAction",
+                "budgets:DeleteBudgetAction",
+                "budgets:DescribeBudgetActionsForBudget",
+                "budgets:DescribeBudgetAction",
+                "budgets:DescribeBudgetActionsForAccount",
+                "budgets:DescribeBudgetActionHistories",
+                "budgets:ExecuteBudgetAction",
+                "budgets:ModifyBudget",
+                "budgets:UpdateBudgetAction",
+                "budgets:ViewBudget",
+                "ce:CreateCostCategoryDefinition",
+                "ce:CreateNotificationSubscription",
+                "ce:CreateReport",
+                "ce:DeleteCostCategoryDefinition",
+                "ce:DeleteNotificationSubscription",
+                "ce:DeleteReport",
+                "ce:DescribeCostCategoryDefinition",
+                "ce:GetCostAndUsage",
+                "ce:ListCostAllocationTags",
+                "ce:ListCostCategoryDefinitions",
+                "ce:ListTagsForResource",
+                "ce:TagResource",
+                "ce:UpdateCostAllocationTagsStatus",
+                "ce:UpdateNotificationSubscription",
+                "ce:UpdatePreferences",
+                "ce:UpdateReport",
+                "ce:UpdateCostCategoryDefinition",
+                "ce:UntagResource",
+                "ce:StartCostAllocationTagBackfill",
+                "ce:ListCostAllocationTagBackfillHistory",
+                "ce:GetTags",
+                "ce:GetDimensionValues",
+                "consolidatedbilling:GetAccountBillingRole",
+                "consolidatedbilling:ListLinkedAccounts",
+                "cur:DeleteReportDefinition",
+                "cur:DescribeReportDefinitions",
+                "cur:GetClassicReport",
+                "cur:GetClassicReportPreferences",
+                "cur:GetUsageReport",
+                "cur:ModifyReportDefinition",
+                "cur:PutClassicReportPreferences",
+                "cur:PutReportDefinition",
+                "cur:ValidateReportDestination",
+                "freetier:GetFreeTierAlertPreference",
+                "freetier:GetFreeTierUsage",
+                "freetier:PutFreeTierAlertPreference",
+                "invoicing:GetInvoiceEmailDeliveryPreferences",
+                "invoicing:GetInvoicePDF",
+                "invoicing:ListInvoiceSummaries",
+                "invoicing:PutInvoiceEmailDeliveryPreferences",
+                "payments:CreatePaymentInstrument",
+                "payments:DeletePaymentInstrument",
+                "payments:GetPaymentInstrument",
+                "payments:GetPaymentStatus",
+                "payments:ListPaymentPreferences",
+                "payments:MakePayment",
+                "payments:UpdatePaymentPreferences",
+                "pricing:DescribeServices",
+                "purchase-orders:AddPurchaseOrder",
+                "purchase-orders:DeletePurchaseOrder",
+                "purchase-orders:GetPurchaseOrder",
+                "purchase-orders:ListPurchaseOrderInvoices",
+                "purchase-orders:ListPurchaseOrders",
+                "purchase-orders:ListTagsForResource",
+                "purchase-orders:ModifyPurchaseOrders",
+                "purchase-orders:TagResource",
+                "purchase-orders:UntagResource",
+                "purchase-orders:UpdatePurchaseOrder",
+                "purchase-orders:UpdatePurchaseOrderStatus",
+                "purchase-orders:ViewPurchaseOrders",
+                "support:CreateCase",
+                "support:AddAttachmentsToSet",
+                "sustainability:GetCarbonFootprintSummary",
+                "tax:BatchPutTaxRegistration",
+                "tax:DeleteTaxRegistration",
+                "tax:GetExemptions",
+                "tax:GetTaxInheritance",
+                "tax:GetTaxInterview",
+                "tax:GetTaxRegistration",
+                "tax:GetTaxRegistrationDocument",
+                "tax:ListTaxRegistrations",
+                "tax:PutTaxInheritance",
+                "tax:PutTaxInterview",
+                "tax:PutTaxRegistration",
+                "tax:UpdateExemptions"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2016-11-10T17:33:18.000Z",
-    "lastUpdatedDate": "2024-01-17T18:03:48.000Z"
+    "lastUpdatedDate": "2024-05-21T21:12:57.000Z"
   },
   "IAMUserChangePassword": {
     "arn": "arn:aws:iam::aws:policy/IAMUserChangePassword",
@@ -283932,8 +284049,8 @@
   },
   "AWSDataExchangeSubscriberFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSDataExchangeSubscriberFullAccess",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v2": {
         "createdDate": "2020-04-27T14:28:00.000Z",
@@ -284383,10 +284500,104 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2019-11-13T19:27:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DataExchangeReadOnlyActions",
+              "Effect": "Allow",
+              "Action": [
+                "dataexchange:Get*",
+                "dataexchange:List*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DataExchangeExportActions",
+              "Effect": "Allow",
+              "Action": [
+                "dataexchange:CreateJob",
+                "dataexchange:StartJob",
+                "dataexchange:CancelJob"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "dataexchange:JobType": [
+                    "EXPORT_ASSETS_TO_S3",
+                    "EXPORT_ASSET_TO_SIGNED_URL",
+                    "EXPORT_REVISIONS_TO_S3"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DataExchangeEventActionActions",
+              "Effect": "Allow",
+              "Action": [
+                "dataexchange:CreateEventAction",
+                "dataexchange:UpdateEventAction",
+                "dataexchange:DeleteEventAction",
+                "dataexchange:SendApiAsset"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "S3GetActionConditionalResourceAndADX",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::*aws-data-exchange*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "dataexchange.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "S3ReadActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation",
+                "s3:ListBucket",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSMarketplaceSubscriberActions",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:Subscribe",
+                "aws-marketplace:Unsubscribe",
+                "aws-marketplace:ViewSubscriptions",
+                "aws-marketplace:GetAgreementRequest",
+                "aws-marketplace:ListAgreementRequests",
+                "aws-marketplace:CancelAgreementRequest",
+                "aws-marketplace:ListPrivateListings"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "KMSActions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey",
+                "kms:ListAliases",
+                "kms:ListKeys"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-11-13T19:27:52.000Z",
-    "lastUpdatedDate": "2021-11-29T23:00:06.000Z"
+    "lastUpdatedDate": "2024-05-21T17:36:35.000Z"
   },
   "AWSDataExchangeProviderFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSDataExchangeProviderFullAccess",
@@ -333155,8 +333366,8 @@
   },
   "AWSBillingReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2020-08-27T20:08:51.000Z",
@@ -333372,10 +333583,72 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2020-08-27T20:08:51.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "VisualEditor0",
+              "Effect": "Allow",
+              "Action": [
+                "account:GetAccountInformation",
+                "aws-portal:ViewBilling",
+                "billing:GetBillingData",
+                "billing:GetBillingDetails",
+                "billing:GetBillingNotifications",
+                "billing:GetBillingPreferences",
+                "billing:GetCredits",
+                "billing:GetContractInformation",
+                "billing:GetIAMAccessPreference",
+                "billing:GetSellerOfRecord",
+                "billing:ListBillingViews",
+                "budgets:ViewBudget",
+                "budgets:DescribeBudgetActionsForBudget",
+                "budgets:DescribeBudgetAction",
+                "budgets:DescribeBudgetActionsForAccount",
+                "budgets:DescribeBudgetActionHistories",
+                "ce:DescribeCostCategoryDefinition",
+                "ce:GetCostAndUsage",
+                "ce:ListCostCategoryDefinitions",
+                "ce:ListTagsForResource",
+                "ce:ListCostAllocationTags",
+                "ce:ListCostAllocationTagBackfillHistory",
+                "ce:GetTags",
+                "ce:GetDimensionValues",
+                "consolidatedbilling:ListLinkedAccounts",
+                "consolidatedbilling:GetAccountBillingRole",
+                "cur:GetClassicReport",
+                "cur:GetClassicReportPreferences",
+                "cur:GetUsageReport",
+                "cur:DescribeReportDefinitions",
+                "freetier:GetFreeTierAlertPreference",
+                "freetier:GetFreeTierUsage",
+                "invoicing:GetInvoiceEmailDeliveryPreferences",
+                "invoicing:GetInvoicePDF",
+                "invoicing:ListInvoiceSummaries",
+                "payments:GetPaymentInstrument",
+                "payments:GetPaymentStatus",
+                "payments:ListPaymentPreferences",
+                "purchase-orders:GetPurchaseOrder",
+                "purchase-orders:ViewPurchaseOrders",
+                "purchase-orders:ListPurchaseOrderInvoices",
+                "purchase-orders:ListPurchaseOrders",
+                "purchase-orders:ListTagsForResource",
+                "sustainability:GetCarbonFootprintSummary",
+                "tax:GetTaxRegistrationDocument",
+                "tax:GetTaxInheritance",
+                "tax:ListTaxRegistrations"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-08-27T20:08:51.000Z",
-    "lastUpdatedDate": "2024-01-17T18:15:35.000Z"
+    "lastUpdatedDate": "2024-05-21T19:58:07.000Z"
   },
   "ElementalActivationsReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/ElementalActivationsReadOnlyAccess",
@@ -549159,5 +549432,37 @@
     },
     "createdDate": "2024-05-13T22:45:26.000Z",
     "lastUpdatedDate": "2024-05-13T22:45:26.000Z"
+  },
+  "AmazonSESServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonSESServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-05-21T16:02:20.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowPutMetricDataToSESCloudWatchNamespaces",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "cloudwatch:namespace": [
+                    "AWS/SES",
+                    "AWS/SES/MailManager",
+                    "AWS/SES/Addons"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-05-21T16:02:20.000Z",
+    "lastUpdatedDate": "2024-05-21T16:02:20.000Z"
   }
 }
