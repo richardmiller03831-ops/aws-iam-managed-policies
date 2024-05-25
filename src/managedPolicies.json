@@ -102648,8 +102648,8 @@
   },
   "AmazonSQSReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSQSReadOnlyAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:41:08.000Z",
@@ -102703,10 +102703,31 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2015-02-06T18:41:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonSQSReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:GetQueueAttributes",
+                "sqs:GetQueueUrl",
+                "sqs:ListDeadLetterSourceQueues",
+                "sqs:ListQueues",
+                "sqs:ListMessageMoveTasks",
+                "sqs:ListQueueTags"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:41:08.000Z",
-    "lastUpdatedDate": "2023-06-15T15:37:35.000Z"
+    "lastUpdatedDate": "2024-05-24T18:16:44.000Z"
   },
   "AWSStorageGatewayFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSStorageGatewayFullAccess",
