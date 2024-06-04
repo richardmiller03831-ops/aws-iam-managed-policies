@@ -281817,8 +281817,8 @@
   },
   "WAFV2LoggingServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/WAFV2LoggingServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2019-11-07T00:40:56.000Z",
@@ -281860,10 +281860,35 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2019-11-07T00:40:56.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "FirehoseAPIStatement",
+              "Effect": "Allow",
+              "Action": [
+                "firehose:PutRecord",
+                "firehose:PutRecordBatch"
+              ],
+              "Resource": [
+                "arn:aws:firehose:*:*:deliverystream/aws-waf-logs-*"
+              ]
+            },
+            {
+              "Sid": "DescribeOrganizationAPIStatement",
+              "Effect": "Allow",
+              "Action": "organizations:DescribeOrganization",
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-11-07T00:40:56.000Z",
-    "lastUpdatedDate": "2020-07-23T17:04:25.000Z"
+    "lastUpdatedDate": "2024-06-03T17:29:04.000Z"
   },
   "AWSServiceRoleForAmazonEKSNodegroup": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForAmazonEKSNodegroup",
@@ -533808,8 +533833,8 @@
   },
   "AmazonDataZoneGlueManageAccessRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonDataZoneGlueManageAccessRolePolicy",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2023-09-22T20:21:53.000Z",
@@ -534415,10 +534440,225 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2023-09-22T20:21:53.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GlueTagDatabasePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:TagResource",
+                "glue:UntagResource",
+                "glue:GetTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ForAnyValue:StringLikeIfExists": {
+                  "aws:TagKeys": "DataZoneDiscoverable_*"
+                }
+              }
+            },
+            {
+              "Sid": "GlueDataQualityPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:ListDataQualityResults",
+                "glue:GetDataQualityResult"
+              ],
+              "Resource": "arn:aws:glue:*:*:dataQualityRuleset/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GlueTableDatabasePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateTable",
+                "glue:DeleteTable",
+                "glue:GetDatabases",
+                "glue:GetTables"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/*",
+                "arn:aws:glue:*:*:table/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "LakeformationResourceSharingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:BatchGrantPermissions",
+                "lakeformation:BatchRevokePermissions",
+                "lakeformation:CreateLakeFormationOptIn",
+                "lakeformation:DeleteLakeFormationOptIn",
+                "lakeformation:GrantPermissions",
+                "lakeformation:GetResourceLFTags",
+                "lakeformation:ListLakeFormationOptIns",
+                "lakeformation:ListPermissions",
+                "lakeformation:RegisterResource",
+                "lakeformation:RevokePermissions",
+                "glue:GetDatabase",
+                "glue:GetTable",
+                "organizations:DescribeOrganization",
+                "ram:GetResourceShareInvitations",
+                "ram:ListResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CrossAccountRAMResourceSharingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:DeleteResourcePolicy",
+                "glue:PutResourcePolicy"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/*",
+                "arn:aws:glue:*:*:table/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "ram.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CrossAccountLakeFormationResourceSharingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ram:CreateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "ram:RequestedResourceType": [
+                    "glue:Table",
+                    "glue:Database",
+                    "glue:Catalog"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CrossAccountRAMResourceShareInvitationPermission",
+              "Effect": "Allow",
+              "Action": [
+                "ram:AcceptResourceShareInvitation"
+              ],
+              "Resource": "arn:aws:ram:*:*:resource-share-invitation/*"
+            },
+            {
+              "Sid": "CrossAccountRAMResourceSharingViaLakeFormationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ram:AssociateResourceShare",
+                "ram:DeleteResourceShare",
+                "ram:DisassociateResourceShare",
+                "ram:GetResourceShares",
+                "ram:ListResourceSharePermissions",
+                "ram:UpdateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:ResourceShareName": [
+                    "LakeFormation*"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CrossAccountRAMResourceSharingViaLakeFormationHybrid",
+              "Effect": "Allow",
+              "Action": "ram:AssociateResourceSharePermission",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:PermissionArn": "arn:aws:ram::aws:permission/AWSRAMLFEnabled*"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "KMSDecryptPermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/datazone:projectId": "proj-all"
+                }
+              }
+            },
+            {
+              "Sid": "GetRoleForDataZone",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonDataZone*"
+              ]
+            },
+            {
+              "Sid": "PassRoleForDataLocationRegistration",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonDataZone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-09-22T20:21:53.000Z",
-    "lastUpdatedDate": "2024-04-01T19:05:41.000Z"
+    "lastUpdatedDate": "2024-06-03T23:29:25.000Z"
   },
   "AmazonDataZoneFullUserAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonDataZoneFullUserAccess",
