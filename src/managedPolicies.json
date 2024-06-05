@@ -513721,8 +513721,8 @@
   },
   "AmazonSageMakerModelGovernanceUseAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerModelGovernanceUseAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2022-11-30T08:58:19.000Z",
@@ -513869,10 +513869,89 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2022-11-30T08:58:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowSMMonitoringModelCards",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:ListMonitoringAlerts",
+                "sagemaker:ListMonitoringExecutions",
+                "sagemaker:UpdateMonitoringAlert",
+                "sagemaker:StartMonitoringSchedule",
+                "sagemaker:StopMonitoringSchedule",
+                "sagemaker:ListMonitoringAlertHistory",
+                "sagemaker:DescribeModelPackage",
+                "sagemaker:DescribeModelPackageGroup",
+                "sagemaker:CreateModelCard",
+                "sagemaker:DescribeModelCard",
+                "sagemaker:UpdateModelCard",
+                "sagemaker:DeleteModelCard",
+                "sagemaker:ListModelCards",
+                "sagemaker:ListModelCardVersions",
+                "sagemaker:CreateModelCardExportJob",
+                "sagemaker:DescribeModelCardExportJob",
+                "sagemaker:ListModelCardExportJobs"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSMTrainingModelsSearchTags",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:ListTrainingJobs",
+                "sagemaker:DescribeTrainingJob",
+                "sagemaker:ListModels",
+                "sagemaker:DescribeModel",
+                "sagemaker:Search",
+                "sagemaker:AddTags",
+                "sagemaker:DeleteTags",
+                "sagemaker:ListTags"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowKMSActions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowS3Actions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:CreateBucket",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*SageMaker*",
+                "arn:aws:s3:::*Sagemaker*",
+                "arn:aws:s3:::*sagemaker*"
+              ]
+            },
+            {
+              "Sid": "AllowS3ListActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-11-30T08:58:19.000Z",
-    "lastUpdatedDate": "2023-07-17T22:31:07.000Z"
+    "lastUpdatedDate": "2024-06-04T21:48:12.000Z"
   },
   "AmazonSageMakerGeospatialFullAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonSageMakerGeospatialFullAccess",
