@@ -356127,8 +356127,8 @@
   },
   "AmazonTimestreamReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonTimestreamReadOnlyAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2020-09-30T21:47:08.000Z",
@@ -356207,10 +356207,40 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2020-09-30T21:47:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonTimestreamReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "timestream:CancelQuery",
+                "timestream:DescribeDatabase",
+                "timestream:DescribeEndpoints",
+                "timestream:DescribeTable",
+                "timestream:ListDatabases",
+                "timestream:ListMeasures",
+                "timestream:ListTables",
+                "timestream:ListTagsForResource",
+                "timestream:Select",
+                "timestream:SelectValues",
+                "timestream:DescribeScheduledQuery",
+                "timestream:ListScheduledQueries",
+                "timestream:DescribeBatchLoadTask",
+                "timestream:ListBatchLoadTasks",
+                "timestream:DescribeAccountSettings"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-09-30T21:47:08.000Z",
-    "lastUpdatedDate": "2023-02-28T18:22:57.000Z"
+    "lastUpdatedDate": "2024-06-05T19:11:27.000Z"
   },
   "AmazonTimestreamFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonTimestreamFullAccess",
