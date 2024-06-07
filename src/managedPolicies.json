@@ -449972,8 +449972,8 @@
   },
   "AWSProtonDeveloperAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSProtonDeveloperAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2021-02-17T19:02:08.000Z",
@@ -450179,10 +450179,110 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2021-02-17T19:02:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ProtonPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:ListRepositories",
+                "codepipeline:GetPipeline",
+                "codepipeline:GetPipelineExecution",
+                "codepipeline:GetPipelineState",
+                "codepipeline:ListPipelineExecutions",
+                "codepipeline:ListPipelines",
+                "codestar-connections:ListConnections",
+                "codestar-connections:UseConnection",
+                "proton:CancelServiceInstanceDeployment",
+                "proton:CancelServicePipelineDeployment",
+                "proton:CreateService",
+                "proton:DeleteService",
+                "proton:GetAccountRoles",
+                "proton:GetAccountSettings",
+                "proton:GetEnvironment",
+                "proton:GetEnvironmentAccountConnection",
+                "proton:GetEnvironmentTemplate",
+                "proton:GetEnvironmentTemplateMajorVersion",
+                "proton:GetEnvironmentTemplateMinorVersion",
+                "proton:GetEnvironmentTemplateVersion",
+                "proton:GetRepository",
+                "proton:GetRepositorySyncStatus",
+                "proton:GetResourcesSummary",
+                "proton:GetService",
+                "proton:GetServiceInstance",
+                "proton:GetServiceTemplate",
+                "proton:GetServiceTemplateMajorVersion",
+                "proton:GetServiceTemplateMinorVersion",
+                "proton:GetServiceTemplateVersion",
+                "proton:GetTemplateSyncConfig",
+                "proton:GetTemplateSyncStatus",
+                "proton:ListEnvironmentAccountConnections",
+                "proton:ListEnvironmentOutputs",
+                "proton:ListEnvironmentProvisionedResources",
+                "proton:ListEnvironments",
+                "proton:ListEnvironmentTemplateMajorVersions",
+                "proton:ListEnvironmentTemplateMinorVersions",
+                "proton:ListEnvironmentTemplates",
+                "proton:ListEnvironmentTemplateVersions",
+                "proton:ListRepositories",
+                "proton:ListRepositorySyncDefinitions",
+                "proton:ListServiceInstanceOutputs",
+                "proton:ListServiceInstanceProvisionedResources",
+                "proton:ListServiceInstances",
+                "proton:ListServicePipelineOutputs",
+                "proton:ListServicePipelineProvisionedResources",
+                "proton:ListServices",
+                "proton:ListServiceTemplateMajorVersions",
+                "proton:ListServiceTemplateMinorVersions",
+                "proton:ListServiceTemplates",
+                "proton:ListServiceTemplateVersions",
+                "proton:ListTagsForResource",
+                "proton:UpdateService",
+                "proton:UpdateServiceInstance",
+                "proton:UpdateServicePipeline",
+                "s3:ListAllMyBuckets",
+                "s3:ListBucket"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CodeStarConnectionsPermissions",
+              "Effect": "Allow",
+              "Action": "codestar-connections:PassConnection",
+              "Resource": [
+                "arn:aws:codestar-connections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "codestar-connections:PassedToService": "proton.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CodeConnectionsPermissions",
+              "Effect": "Allow",
+              "Action": "codeconnections:PassConnection",
+              "Resource": [
+                "arn:aws:codestar-connections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "codeconnections:PassedToService": "proton.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-02-17T19:02:08.000Z",
-    "lastUpdatedDate": "2022-11-18T18:35:07.000Z"
+    "lastUpdatedDate": "2024-06-06T18:26:38.000Z"
   },
   "AWSStorageGatewayServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSStorageGatewayServiceRolePolicy",
@@ -450210,8 +450310,8 @@
   },
   "AWSProtonFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSProtonFullAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2021-02-17T19:07:18.000Z",
@@ -450330,10 +450430,98 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2021-02-17T19:07:18.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ProtonPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "proton:*",
+                "codestar-connections:ListConnections",
+                "kms:ListAliases",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateGrantPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "proton.*.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "PassRolePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "proton.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CreateServiceLinkedRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/sync.proton.amazonaws.com/AWSServiceRoleForProtonSync",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "sync.proton.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CodeStarConnectionsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-connections:PassConnection"
+              ],
+              "Resource": [
+                "arn:aws:codestar-connections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "codestar-connections:PassedToService": "proton.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CodeConnectionsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:PassConnection"
+              ],
+              "Resource": [
+                "arn:aws:codestar-connections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "codeconnections:PassedToService": "proton.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-02-17T19:07:18.000Z",
-    "lastUpdatedDate": "2022-06-20T12:36:26.000Z"
+    "lastUpdatedDate": "2024-06-06T18:29:00.000Z"
   },
   "AWSProtonReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSProtonReadOnlyAccess",
@@ -520284,8 +520472,8 @@
   },
   "AmazonSageMakerModelRegistryFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerModelRegistryFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-04-13T05:20:48.000Z",
@@ -520412,10 +520600,166 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-04-13T05:20:48.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonSageMakerModelRegistrySageMakerReadPermission",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeAction",
+                "sagemaker:DescribeInferenceRecommendationsJob",
+                "sagemaker:DescribeModelPackage",
+                "sagemaker:DescribeModelPackageGroup",
+                "sagemaker:DescribePipeline",
+                "sagemaker:DescribePipelineExecution",
+                "sagemaker:ListAssociations",
+                "sagemaker:ListArtifacts",
+                "sagemaker:ListModelMetadata",
+                "sagemaker:ListModelPackages",
+                "sagemaker:Search",
+                "sagemaker:GetSearchSuggestions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistrySageMakerWritePermission",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:AddTags",
+                "sagemaker:CreateModel",
+                "sagemaker:CreateModelPackage",
+                "sagemaker:CreateModelPackageGroup",
+                "sagemaker:CreateEndpoint",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateInferenceRecommendationsJob",
+                "sagemaker:DeleteModelPackage",
+                "sagemaker:DeleteModelPackageGroup",
+                "sagemaker:DeleteTags",
+                "sagemaker:UpdateModelPackage"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryS3GetPermission",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*SageMaker*",
+                "arn:aws:s3:::*Sagemaker*",
+                "arn:aws:s3:::*sagemaker*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryS3ListPermission",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryECRReadPermission",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:BatchGetImage",
+                "ecr:DescribeImages"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryIAMPassRolePermission",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "sagemaker.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryTagReadPermission",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryResourceGroupGetPermission",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:GetGroupQuery"
+              ],
+              "Resource": "arn:aws:resource-groups:*:*:group/*"
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryResourceGroupListPermission",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:ListGroupResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryResourceGroupWritePermission",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:CreateGroup",
+                "resource-groups:Tag"
+              ],
+              "Resource": "arn:aws:resource-groups:*:*:group/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "sagemaker:collection"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryResourceGroupDeletePermission",
+              "Effect": "Allow",
+              "Action": "resource-groups:DeleteGroup",
+              "Resource": "arn:aws:resource-groups:*:*:group/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/sagemaker:collection": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryResourceKMSPermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant",
+                "kms:DescribeKey",
+                "kms:GenerateDataKey",
+                "kms:Decrypt"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/sagemaker": "true"
+                },
+                "StringLike": {
+                  "kms:ViaService": "sagemaker.*.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-04-13T05:20:48.000Z",
-    "lastUpdatedDate": "2023-04-13T05:20:48.000Z"
+    "lastUpdatedDate": "2024-06-06T18:48:51.000Z"
   },
   "AWSUserNotificationsServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSUserNotificationsServiceLinkedRolePolicy",
@@ -550684,5 +551028,235 @@
     },
     "createdDate": "2024-05-21T16:02:20.000Z",
     "lastUpdatedDate": "2024-05-21T16:02:20.000Z"
+  },
+  "CloudWatchApplicationSignalsReadOnlyAccess": {
+    "arn": "arn:aws:iam::aws:policy/CloudWatchApplicationSignalsReadOnlyAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-06-06T22:48:30.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatchApplicationSignalsReadOnlyAccessPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-signals:BatchGetServiceLevelObjectiveBudgetReport",
+                "application-signals:GetService",
+                "application-signals:GetServiceLevelObjective",
+                "application-signals:ListServiceLevelObjectives",
+                "application-signals:ListServiceDependencies",
+                "application-signals:ListServiceDependents",
+                "application-signals:ListServiceOperations",
+                "application-signals:ListServices",
+                "application-signals:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsGetRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:GetRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsLogGroupPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:StartQuery"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/application-signals/data:*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsLogsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:StopQuery",
+                "logs:GetQueryResults"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsAlarmsReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarms"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsMetricsReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData",
+                "cloudwatch:ListMetrics"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsSyntheticsReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "synthetics:DescribeCanaries",
+                "synthetics:DescribeCanariesLastRun",
+                "synthetics:GetCanaryRuns"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsRumReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "rum:BatchGetRumMetricDefinitions",
+                "rum:GetAppMonitor",
+                "rum:GetAppMonitorData",
+                "rum:ListAppMonitors"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsXrayReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "xray:GetTraceSummaries"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-06-06T22:48:30.000Z",
+    "lastUpdatedDate": "2024-06-06T22:48:30.000Z"
+  },
+  "CloudWatchApplicationSignalsFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/CloudWatchApplicationSignalsFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-06-06T22:50:16.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatchApplicationSignalsFullAccessPermissions",
+              "Effect": "Allow",
+              "Action": "application-signals:*",
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsAlarmsPermissions",
+              "Effect": "Allow",
+              "Action": "cloudwatch:DescribeAlarms",
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsMetricsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData",
+                "cloudwatch:ListMetrics"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsLogGroupPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:StartQuery"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/application-signals/data:*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsLogsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:StopQuery",
+                "logs:GetQueryResults"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsSyntheticsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "synthetics:DescribeCanaries",
+                "synthetics:DescribeCanariesLastRun",
+                "synthetics:GetCanaryRuns"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsRumPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "rum:BatchCreateRumMetricDefinitions",
+                "rum:BatchDeleteRumMetricDefinitions",
+                "rum:BatchGetRumMetricDefinitions",
+                "rum:GetAppMonitor",
+                "rum:GetAppMonitorData",
+                "rum:ListAppMonitors",
+                "rum:PutRumMetricsDestination",
+                "rum:UpdateRumMetricDefinition"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsXrayPermissions",
+              "Effect": "Allow",
+              "Action": "xray:GetTraceSummaries",
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsPutMetricAlarmPermissions",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricAlarm",
+              "Resource": [
+                "arn:aws:cloudwatch:*:*:alarm:SLO-AttainmentGoalAlarm-*",
+                "arn:aws:cloudwatch:*:*:alarm:SLO-WarningAlarm-*",
+                "arn:aws:cloudwatch:*:*:alarm:SLI-HealthAlarm-*"
+              ]
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsCreateServiceLinkedRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "application-signals.cloudwatch.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsGetRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:GetRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsSnsWritePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sns:CreateTopic",
+                "sns:Subscribe"
+              ],
+              "Resource": "arn:aws:sns:*:*:cloudwatch-application-signals-*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsSnsReadPermissions",
+              "Effect": "Allow",
+              "Action": "sns:ListTopics",
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-06-06T22:50:16.000Z",
+    "lastUpdatedDate": "2024-06-06T22:50:16.000Z"
   }
 }
