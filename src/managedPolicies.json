@@ -239994,8 +239994,8 @@
   },
   "AWSOrganizationsReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSOrganizationsReadOnlyAccess",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2018-11-06T20:32:38.000Z",
@@ -240117,10 +240117,39 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2018-11-06T20:32:38.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSOrganizationsReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:Describe*",
+                "organizations:List*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSOrganizationsReadOnlyAccount",
+              "Effect": "Allow",
+              "Action": [
+                "account:GetAlternateContact",
+                "account:GetContactInformation",
+                "account:ListRegions",
+                "account:GetRegionOptStatus",
+                "account:GetPrimaryEmail"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-06T20:32:38.000Z",
-    "lastUpdatedDate": "2024-02-06T17:36:59.000Z"
+    "lastUpdatedDate": "2024-06-07T21:32:16.000Z"
   },
   "AWSServiceRoleForIoTSiteWise": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForIoTSiteWise",
