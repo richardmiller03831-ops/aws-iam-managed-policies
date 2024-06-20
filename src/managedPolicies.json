@@ -240983,8 +240983,8 @@
   },
   "AmazonConnectReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonConnectReadOnlyAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2018-10-17T21:00:44.000Z",
@@ -241057,10 +241057,35 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2018-10-17T21:00:44.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowConnectReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "connect:Get*",
+                "connect:Describe*",
+                "connect:List*",
+                "ds:DescribeDirectories"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DenyConnectEmergencyAccess",
+              "Effect": "Deny",
+              "Action": "connect:AdminGetEmergencyAccessToken",
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-10-17T21:00:44.000Z",
-    "lastUpdatedDate": "2019-11-06T22:10:18.000Z"
+    "lastUpdatedDate": "2024-06-19T15:15:33.000Z"
   },
   "AWSCertificateManagerPrivateCAAuditor": {
     "arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAAuditor",
@@ -556800,5 +556825,30 @@
     },
     "createdDate": "2024-06-17T18:39:07.000Z",
     "lastUpdatedDate": "2024-06-17T18:39:07.000Z"
+  },
+  "ECRTemplateServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/ECRTemplateServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-06-19T23:11:37.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CreateRepositoryWithTemplate",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:CreateRepository"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-06-19T23:11:37.000Z",
+    "lastUpdatedDate": "2024-06-19T23:11:37.000Z"
   }
 }
