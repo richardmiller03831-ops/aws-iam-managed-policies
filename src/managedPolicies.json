@@ -139282,8 +139282,8 @@
   },
   "AmazonAthenaFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonAthenaFullAccess",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2016-11-30T16:46:01.000Z",
@@ -140356,10 +140356,157 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2016-11-30T16:46:01.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "BaseAthenaPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "athena:*"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "BaseGluePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateDatabase",
+                "glue:DeleteDatabase",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:UpdateDatabase",
+                "glue:CreateTable",
+                "glue:DeleteTable",
+                "glue:BatchDeleteTable",
+                "glue:UpdateTable",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:BatchCreatePartition",
+                "glue:CreatePartition",
+                "glue:DeletePartition",
+                "glue:BatchDeletePartition",
+                "glue:UpdatePartition",
+                "glue:GetPartition",
+                "glue:GetPartitions",
+                "glue:BatchGetPartition",
+                "glue:StartColumnStatisticsTaskRun",
+                "glue:GetColumnStatisticsTaskRun",
+                "glue:GetColumnStatisticsTaskRuns",
+                "glue:GetCatalogImportStatus"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "BaseQueryResultsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation",
+                "s3:GetObject",
+                "s3:ListBucket",
+                "s3:ListBucketMultipartUploads",
+                "s3:ListMultipartUploadParts",
+                "s3:AbortMultipartUpload",
+                "s3:CreateBucket",
+                "s3:PutObject",
+                "s3:PutBucketPublicAccessBlock"
+              ],
+              "Resource": [
+                "arn:aws:s3:::aws-athena-query-results-*"
+              ]
+            },
+            {
+              "Sid": "BaseAthenaExamplesPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:ListBucket"
+              ],
+              "Resource": [
+                "arn:aws:s3:::athena-examples*"
+              ]
+            },
+            {
+              "Sid": "BaseS3BucketPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "BaseSNSPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sns:ListTopics",
+                "sns:GetTopicAttributes"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "BaseCloudWatchPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricAlarm",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:DeleteAlarms",
+                "cloudwatch:GetMetricData"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "BaseLakeFormationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:GetDataAccess"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "BaseDataZonePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "datazone:ListDomains",
+                "datazone:ListProjects",
+                "datazone:ListAccountEnvironments"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "BasePricingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "pricing:GetProducts"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2016-11-30T16:46:01.000Z",
-    "lastUpdatedDate": "2024-01-03T19:05:55.000Z"
+    "lastUpdatedDate": "2024-06-20T16:10:44.000Z"
   },
   "AmazonPollyFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonPollyFullAccess",
@@ -311739,8 +311886,8 @@
   },
   "ComputeOptimizerReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/ComputeOptimizerReadOnlyAccess",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v2": {
         "createdDate": "2020-11-04T20:57:54.000Z",
@@ -311969,10 +312116,55 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2020-03-07T00:11:02.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "computeOptimizerReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "compute-optimizer:DescribeRecommendationExportJobs",
+                "compute-optimizer:GetEnrollmentStatus",
+                "compute-optimizer:GetEnrollmentStatusesForOrganization",
+                "compute-optimizer:GetRecommendationSummaries",
+                "compute-optimizer:GetEC2InstanceRecommendations",
+                "compute-optimizer:GetEC2RecommendationProjectedMetrics",
+                "compute-optimizer:GetAutoScalingGroupRecommendations",
+                "compute-optimizer:GetEBSVolumeRecommendations",
+                "compute-optimizer:GetLambdaFunctionRecommendations",
+                "compute-optimizer:GetRecommendationPreferences",
+                "compute-optimizer:GetEffectiveRecommendationPreferences",
+                "compute-optimizer:GetECSServiceRecommendations",
+                "compute-optimizer:GetECSServiceRecommendationProjectedMetrics",
+                "compute-optimizer:GetRDSDatabaseRecommendations",
+                "compute-optimizer:GetRDSDatabaseRecommendationProjectedMetrics",
+                "compute-optimizer:GetLicenseRecommendations",
+                "ec2:DescribeInstances",
+                "ec2:DescribeVolumes",
+                "ecs:ListServices",
+                "ecs:ListClusters",
+                "autoscaling:DescribeAutoScalingGroups",
+                "autoscaling:DescribeAutoScalingInstances",
+                "lambda:ListFunctions",
+                "lambda:ListProvisionedConcurrencyConfigs",
+                "cloudwatch:GetMetricData",
+                "organizations:ListAccounts",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeAccount",
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBClusters"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-03-07T00:11:02.000Z",
-    "lastUpdatedDate": "2023-08-28T19:22:58.000Z"
+    "lastUpdatedDate": "2024-06-20T16:15:31.000Z"
   },
   "AWSApplicationAutoscalingCassandraTablePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSApplicationAutoscalingCassandraTablePolicy",
