@@ -290838,8 +290838,8 @@
   },
   "AWSDataExchangeFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSDataExchangeFullAccess",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v2": {
         "createdDate": "2020-04-27T14:22:05.000Z",
@@ -291620,10 +291620,159 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2019-11-13T19:27:59.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DataExchangeActions",
+              "Effect": "Allow",
+              "Action": [
+                "dataexchange:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "S3GetActionConditionalResourceAndADX",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::*aws-data-exchange*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "dataexchange.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "S3GetActionConditionalTagAndADX",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "s3:ExistingObjectTag/AWSDataExchange": "true"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "dataexchange.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "S3WriteActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutObject",
+                "s3:PutObjectAcl"
+              ],
+              "Resource": "arn:aws:s3:::*aws-data-exchange*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "dataexchange.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "S3ReadActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation",
+                "s3:ListBucket",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSMarketplaceProviderActions",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:DescribeEntity",
+                "aws-marketplace:ListEntities",
+                "aws-marketplace:StartChangeSet",
+                "aws-marketplace:ListChangeSets",
+                "aws-marketplace:DescribeChangeSet",
+                "aws-marketplace:CancelChangeSet",
+                "aws-marketplace:GetAgreementApprovalRequest",
+                "aws-marketplace:ListAgreementApprovalRequests",
+                "aws-marketplace:AcceptAgreementApprovalRequest",
+                "aws-marketplace:RejectAgreementApprovalRequest",
+                "aws-marketplace:UpdateAgreementApprovalRequest",
+                "aws-marketplace:SearchAgreements",
+                "aws-marketplace:GetAgreementTerms",
+                "aws-marketplace:TagResource",
+                "aws-marketplace:UntagResource",
+                "aws-marketplace:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSMarketplaceSubscriberActions",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:Subscribe",
+                "aws-marketplace:Unsubscribe",
+                "aws-marketplace:ViewSubscriptions",
+                "aws-marketplace:GetAgreementRequest",
+                "aws-marketplace:ListAgreementRequests",
+                "aws-marketplace:CancelAgreementRequest",
+                "aws-marketplace:ListPrivateListings",
+                "aws-marketplace:DescribeAgreement"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "KMSActions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey",
+                "kms:ListAliases",
+                "kms:ListKeys"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RedshiftConditionalActions",
+              "Effect": "Allow",
+              "Action": [
+                "redshift:AuthorizeDataShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "redshift:ConsumerIdentifier": "ADX"
+                }
+              }
+            },
+            {
+              "Sid": "RedshiftActions",
+              "Effect": "Allow",
+              "Action": [
+                "redshift:DescribeDataSharesForProducer",
+                "redshift:DescribeDataShares"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "APIGatewayActions",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:GET"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-11-13T19:27:59.000Z",
-    "lastUpdatedDate": "2024-05-07T17:04:55.000Z"
+    "lastUpdatedDate": "2024-06-24T19:54:18.000Z"
   },
   "AWSIoTSiteWiseMonitorServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSIoTSiteWiseMonitorServiceRolePolicy",
@@ -559221,5 +559370,60 @@
     },
     "createdDate": "2024-06-19T23:11:37.000Z",
     "lastUpdatedDate": "2024-06-19T23:11:37.000Z"
+  },
+  "AmazonWorkSpacesSecureBrowserReadOnly": {
+    "arn": "arn:aws:iam::aws:policy/AmazonWorkSpacesSecureBrowserReadOnly",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-06-24T20:01:09.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "WorkSpacesSecureBrowser",
+              "Effect": "Allow",
+              "Action": [
+                "workspaces-web:GetBrowserSettings",
+                "workspaces-web:GetIdentityProvider",
+                "workspaces-web:GetNetworkSettings",
+                "workspaces-web:GetPortal",
+                "workspaces-web:GetPortalServiceProviderMetadata",
+                "workspaces-web:GetTrustStore",
+                "workspaces-web:GetTrustStoreCertificate",
+                "workspaces-web:GetUserSettings",
+                "workspaces-web:GetUserAccessLoggingSettings",
+                "workspaces-web:GetIpAccessSettings",
+                "workspaces-web:ListBrowserSettings",
+                "workspaces-web:ListIdentityProviders",
+                "workspaces-web:ListNetworkSettings",
+                "workspaces-web:ListPortals",
+                "workspaces-web:ListTagsForResource",
+                "workspaces-web:ListTrustStoreCertificates",
+                "workspaces-web:ListTrustStores",
+                "workspaces-web:ListUserSettings",
+                "workspaces-web:ListUserAccessLoggingSettings",
+                "workspaces-web:ListIpAccessSettings"
+              ],
+              "Resource": "arn:aws:workspaces-web:*:*:*"
+            },
+            {
+              "Sid": "Dependencies",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups",
+                "kinesis:ListStreams"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-06-24T20:01:09.000Z",
+    "lastUpdatedDate": "2024-06-24T20:01:09.000Z"
   }
 }
