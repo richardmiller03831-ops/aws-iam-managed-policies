@@ -171528,8 +171528,8 @@
   },
   "AWSPriceListServiceFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSPriceListServiceFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2017-11-22T00:36:27.000Z",
@@ -171545,10 +171545,26 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2017-11-22T00:36:27.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSPriceListServiceFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "pricing:*"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-11-22T00:36:27.000Z",
-    "lastUpdatedDate": "2017-11-22T00:36:27.000Z"
+    "lastUpdatedDate": "2024-07-02T13:34:19.000Z"
   },
   "AWSCodeDeployRoleForLambda": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSCodeDeployRoleForLambda",
