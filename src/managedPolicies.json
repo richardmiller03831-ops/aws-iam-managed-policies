@@ -550109,8 +550109,8 @@
   },
   "CostOptimizationHubServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CostOptimizationHubServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-11-26T08:03:59.000Z",
@@ -550143,10 +550143,58 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-11-26T08:03:59.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AwsOrgsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListParents",
+                "organizations:DescribeOrganizationalUnit"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AwsOrgsScopedAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListDelegatedAdministrators"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLikeIfExists": {
+                  "organizations:ServicePrincipal": [
+                    "cost-optimization-hub.bcm.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CostExplorerAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ce:ListCostAllocationTags",
+                "ce:GetCostAndUsage"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-26T08:03:59.000Z",
-    "lastUpdatedDate": "2023-11-26T08:03:59.000Z"
+    "lastUpdatedDate": "2024-07-05T18:02:53.000Z"
   },
   "AmazonPrometheusScraperServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonPrometheusScraperServiceRolePolicy",
