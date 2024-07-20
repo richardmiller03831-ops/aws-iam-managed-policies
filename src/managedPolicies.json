@@ -568186,5 +568186,37 @@
     },
     "createdDate": "2024-07-10T05:01:15.000Z",
     "lastUpdatedDate": "2024-07-10T05:01:15.000Z"
+  },
+  "AmazonWorkSpacesThinClientReadOnlyAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonWorkSpacesThinClientReadOnlyAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-07-19T08:50:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowThinClientReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "thinclient:GetEnvironment",
+                "thinclient:ListEnvironments",
+                "thinclient:GetDevice",
+                "thinclient:ListDevices",
+                "thinclient:ListDeviceSessions",
+                "thinclient:GetSoftwareSet",
+                "thinclient:ListSoftwareSets",
+                "thinclient:ListTagsForResource"
+              ],
+              "Resource": "arn:aws:thinclient:*:*:*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-07-19T08:50:52.000Z",
+    "lastUpdatedDate": "2024-07-19T08:50:52.000Z"
   }
 }
