@@ -287844,8 +287844,8 @@
   },
   "AmazonSageMakerNotebooksServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonSageMakerNotebooksServiceRolePolicy",
-    "latestVersionId": "v8",
-    "versionsCount": 8,
+    "latestVersionId": "v9",
+    "versionsCount": 9,
     "versions": {
       "v1": {
         "createdDate": "2019-10-18T20:27:37.000Z",
@@ -288708,10 +288708,188 @@
             }
           ]
         }
+      },
+      "v9": {
+        "createdDate": "2019-10-18T20:27:37.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowSageMakerDeleteApp",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DeleteApp"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:app/*"
+            },
+            {
+              "Sid": "AllowEFSAccessPointCreation",
+              "Effect": "Allow",
+              "Action": "elasticfilesystem:CreateAccessPoint",
+              "Resource": "arn:aws:elasticfilesystem:*:*:file-system/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/ManagedByAmazonSageMakerResource": "*",
+                  "aws:RequestTag/ManagedByAmazonSageMakerResource": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEFSAccessPointDeletion",
+              "Effect": "Allow",
+              "Action": [
+                "elasticfilesystem:DeleteAccessPoint"
+              ],
+              "Resource": "arn:aws:elasticfilesystem:*:*:access-point/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/ManagedByAmazonSageMakerResource": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEFSCreation",
+              "Effect": "Allow",
+              "Action": "elasticfilesystem:CreateFileSystem",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/ManagedByAmazonSageMakerResource": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEFSMountWithDeletion",
+              "Effect": "Allow",
+              "Action": [
+                "elasticfilesystem:CreateMountTarget",
+                "elasticfilesystem:DeleteFileSystem",
+                "elasticfilesystem:DeleteMountTarget"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/ManagedByAmazonSageMakerResource": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEFSDescribe",
+              "Effect": "Allow",
+              "Action": [
+                "elasticfilesystem:DescribeAccessPoints",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:DescribeMountTargets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowEFSTagging",
+              "Effect": "Allow",
+              "Action": "elasticfilesystem:TagResource",
+              "Resource": [
+                "arn:aws:elasticfilesystem:*:*:access-point/*",
+                "arn:aws:elasticfilesystem:*:*:file-system/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/ManagedByAmazonSageMakerResource": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEC2Tagging",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "AllowEC2Operations",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface",
+                "ec2:CreateSecurityGroup",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:ModifyNetworkInterfaceAttribute"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowEC2AuthZ",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterfacePermission",
+                "ec2:DeleteSecurityGroup",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupIngress"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/ManagedByAmazonSageMakerResource": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowIdcOperations",
+              "Effect": "Allow",
+              "Action": [
+                "sso:CreateManagedApplicationInstance",
+                "sso:DeleteManagedApplicationInstance",
+                "sso:GetManagedApplicationInstance"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSagemakerProfileCreation",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateUserProfile",
+                "sagemaker:DescribeUserProfile"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSagemakerSpaceOperationsForCanvasManagedSpaces",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateSpace",
+                "sagemaker:DescribeSpace",
+                "sagemaker:DeleteSpace",
+                "sagemaker:ListTags"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:space/*/CanvasManagedSpace-*"
+            },
+            {
+              "Sid": "AllowSagemakerAddTagsForAppManagedSpaces",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:AddTags"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:space/*/CanvasManagedSpace-*",
+              "Condition": {
+                "StringEquals": {
+                  "sagemaker:TaggingAction": "CreateSpace"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-10-18T20:27:37.000Z",
-    "lastUpdatedDate": "2024-05-22T19:18:48.000Z"
+    "lastUpdatedDate": "2024-07-24T18:05:40.000Z"
   },
   "AWSApplicationAutoscalingLambdaConcurrencyPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSApplicationAutoscalingLambdaConcurrencyPolicy",
@@ -300454,8 +300632,8 @@
   },
   "AWSBackupOperatorAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSBackupOperatorAccess",
-    "latestVersionId": "v15",
-    "versionsCount": 15,
+    "latestVersionId": "v16",
+    "versionsCount": 16,
     "versions": {
       "v1": {
         "createdDate": "2019-11-18T22:23:17.000Z",
@@ -303305,10 +303483,344 @@
             }
           ]
         }
+      },
+      "v16": {
+        "createdDate": "2019-11-18T22:23:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AwsBackupAllAccess",
+              "Effect": "Allow",
+              "Action": [
+                "backup:Get*",
+                "backup:List*",
+                "backup:Describe*",
+                "backup:CreateBackupSelection",
+                "backup:DeleteBackupSelection",
+                "backup:StartBackupJob",
+                "backup:StartRestoreJob",
+                "backup:StartCopyJob"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RDSDescribeAccess",
+              "Effect": "Allow",
+              "Action": [
+                "rds:DescribeDBSnapshots",
+                "rds:ListTagsForResource",
+                "rds:DescribeDBInstances",
+                "rds:describeDBEngineVersions",
+                "rds:describeOptionGroups",
+                "rds:describeOrderableDBInstanceOptions",
+                "rds:describeDBSubnetGroups",
+                "rds:DescribeDBClusterSnapshots",
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBParameterGroups",
+                "rds:DescribeDBClusterParameterGroups",
+                "rds:DescribeDBInstanceAutomatedBackups",
+                "rds:DescribeDBClusterAutomatedBackups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DynamoDBAccess",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:ListBackups",
+                "dynamodb:ListTables"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EFSAccess",
+              "Effect": "Allow",
+              "Action": [
+                "elasticfilesystem:DescribeFilesystems"
+              ],
+              "Resource": "arn:aws:elasticfilesystem:*:*:file-system/*"
+            },
+            {
+              "Sid": "EC2Access",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeVolumes",
+                "ec2:describeAvailabilityZones",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeImages",
+                "ec2:DescribeSubnets",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeAddresses"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TagReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetTagKeys",
+                "tag:GetTagValues",
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "StorageGatewaySCSIAccess",
+              "Effect": "Allow",
+              "Action": [
+                "storagegateway:DescribeCachediSCSIVolumes",
+                "storagegateway:DescribeStorediSCSIVolumes"
+              ],
+              "Resource": "arn:aws:storagegateway:*:*:gateway/*/volume/*"
+            },
+            {
+              "Sid": "StorageGatewayReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "storagegateway:ListGateways"
+              ],
+              "Resource": "arn:aws:storagegateway:*:*:*"
+            },
+            {
+              "Sid": "StorageGatewayDiskReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "storagegateway:DescribeGatewayInformation",
+                "storagegateway:ListLocalDisks"
+              ],
+              "Resource": "arn:aws:storagegateway:*:*:gateway/*"
+            },
+            {
+              "Sid": "StorageGatewayVolumeReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "storagegateway:ListVolumes"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMRoleAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListRoles",
+                "iam:GetRole"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PassRoleAccess",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/*AwsBackup*",
+                "arn:aws:iam::*:role/*AWSBackup*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "backup.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "OrganizationsAccess",
+              "Effect": "Allow",
+              "Action": "organizations:DescribeOrganization",
+              "Resource": "*"
+            },
+            {
+              "Sid": "SSMReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CancelCommand",
+                "ssm:GetCommandInvocation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SSMComandAccess",
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWSEC2-CreateVssSnapshot",
+                "arn:aws:ec2:*:*:instance/*"
+              ]
+            },
+            {
+              "Sid": "FSXDescribeAccess",
+              "Effect": "Allow",
+              "Action": "fsx:DescribeBackups",
+              "Resource": "arn:aws:fsx:*:*:backup/*"
+            },
+            {
+              "Sid": "FSxFileAccess",
+              "Effect": "Allow",
+              "Action": "fsx:DescribeFileSystems",
+              "Resource": "arn:aws:fsx:*:*:file-system/*"
+            },
+            {
+              "Sid": "FSxVolumeAccess",
+              "Effect": "Allow",
+              "Action": "fsx:DescribeVolumes",
+              "Resource": "arn:aws:fsx:*:*:volume/*/*"
+            },
+            {
+              "Sid": "FSxMachineAccess",
+              "Effect": "Allow",
+              "Action": "fsx:DescribeStorageVirtualMachines",
+              "Resource": "arn:aws:fsx:*:*:storage-virtual-machine/*/*"
+            },
+            {
+              "Sid": "DirectoryServiceAccess",
+              "Effect": "Allow",
+              "Action": "ds:DescribeDirectories",
+              "Resource": "*"
+            },
+            {
+              "Sid": "BackupGatewayListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "backup-gateway:ListGateways",
+                "backup-gateway:ListHypervisors",
+                "backup-gateway:ListTagsForResource",
+                "backup-gateway:ListVirtualMachines"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "BackupGatewayHypervisorAccess",
+              "Effect": "Allow",
+              "Action": [
+                "backup-gateway:GetHypervisor",
+                "backup-gateway:GetHypervisorPropertyMappings"
+              ],
+              "Resource": "arn:aws:backup-gateway:*:*:hypervisor/*"
+            },
+            {
+              "Sid": "BackupGatewayMachineAccess",
+              "Effect": "Allow",
+              "Action": [
+                "backup-gateway:GetVirtualMachine"
+              ],
+              "Resource": "arn:aws:backup-gateway:*:*:vm/*"
+            },
+            {
+              "Sid": "BackupGatewayAccess",
+              "Effect": "Allow",
+              "Action": [
+                "backup-gateway:GetBandwidthRateLimitSchedule",
+                "backup-gateway:GetGateway"
+              ],
+              "Resource": "arn:aws:backup-gateway:*:*:gateway/*"
+            },
+            {
+              "Sid": "CloudWatchAccess",
+              "Effect": "Allow",
+              "Action": "cloudwatch:GetMetricData",
+              "Resource": "*"
+            },
+            {
+              "Sid": "TimestreamListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "timestream:ListDatabases",
+                "timestream:ListTables"
+              ],
+              "Resource": [
+                "arn:aws:timestream:*:*:database/*"
+              ]
+            },
+            {
+              "Sid": "TimestreamDescribeAccess",
+              "Effect": "Allow",
+              "Action": [
+                "timestream:DescribeEndpoints"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "S3ListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "arn:aws:s3:::*"
+            },
+            {
+              "Sid": "RedshiftAccess",
+              "Effect": "Allow",
+              "Action": [
+                "redshift:DescribeClusters",
+                "redshift:DescribeClusterSubnetGroups",
+                "redshift:DescribeClusterSnapshots",
+                "redshift:DescribeSnapshotSchedules"
+              ],
+              "Resource": [
+                "arn:aws:redshift:*:*:cluster:*",
+                "arn:aws:redshift:*:*:subnetgroup:*",
+                "arn:aws:redshift:*:*:snapshot:*/*",
+                "arn:aws:redshift:*:*:snapshotschedule:*"
+              ]
+            },
+            {
+              "Sid": "RedshiftOptionsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "redshift:DescribeNodeConfigurationOptions",
+                "redshift:DescribeOrderableClusterOptions",
+                "redshift:DescribeClusterParameterGroups",
+                "redshift:DescribeClusterTracks"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudFormationAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:ListStacks"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/*"
+              ]
+            },
+            {
+              "Sid": "SAPAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ssm-sap:GetOperation",
+                "ssm-sap:ListDatabases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SAPDatabaseAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ssm-sap:GetDatabase",
+                "ssm-sap:ListTagsForResource"
+              ],
+              "Resource": "arn:aws:ssm-sap:*:*:*"
+            },
+            {
+              "Sid": "RAMAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ram:GetResourceShareAssociations"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-11-18T22:23:17.000Z",
-    "lastUpdatedDate": "2023-09-06T20:45:05.000Z"
+    "lastUpdatedDate": "2024-07-24T18:58:33.000Z"
   },
   "AWSTrustedAdvisorReportingServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSTrustedAdvisorReportingServiceRolePolicy",
@@ -551872,8 +552384,8 @@
   },
   "AmazonConnectSynchronizationServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonConnectSynchronizationServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-10-27T22:38:25.000Z",
@@ -551960,10 +552472,106 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-10-27T22:38:25.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowConnectActions",
+              "Effect": "Allow",
+              "Action": [
+                "connect:CreateUser*",
+                "connect:UpdateUser*",
+                "connect:DeleteUser*",
+                "connect:DescribeUser*",
+                "connect:ListUser*",
+                "connect:CreateRoutingProfile",
+                "connect:UpdateRoutingProfile*",
+                "connect:DeleteRoutingProfile",
+                "connect:DescribeRoutingProfile",
+                "connect:ListRoutingProfile*",
+                "connect:CreateAgentStatus",
+                "connect:UpdateAgentStatus",
+                "connect:DescribeAgentStatus",
+                "connect:ListAgentStatuses",
+                "connect:CreateQuickConnect",
+                "connect:UpdateQuickConnect*",
+                "connect:DeleteQuickConnect",
+                "connect:DescribeQuickConnect",
+                "connect:ListQuickConnects",
+                "connect:CreateHoursOfOperation",
+                "connect:UpdateHoursOfOperation",
+                "connect:DeleteHoursOfOperation",
+                "connect:DescribeHoursOfOperation",
+                "connect:ListHoursOfOperations",
+                "connect:CreateQueue",
+                "connect:UpdateQueue*",
+                "connect:DeleteQueue",
+                "connect:DescribeQueue",
+                "connect:ListQueue*",
+                "connect:CreatePrompt",
+                "connect:UpdatePrompt",
+                "connect:DeletePrompt",
+                "connect:DescribePrompt",
+                "connect:ListPrompts",
+                "connect:GetPromptFile",
+                "connect:CreateSecurityProfile",
+                "connect:UpdateSecurityProfile",
+                "connect:DeleteSecurityProfile",
+                "connect:DescribeSecurityProfile",
+                "connect:ListSecurityProfile*",
+                "connect:CreateContactFlow*",
+                "connect:UpdateContactFlow*",
+                "connect:DeleteContactFlow*",
+                "connect:DescribeContactFlow*",
+                "connect:ListContactFlow*",
+                "connect:BatchGetFlowAssociation",
+                "connect:CreatePredefinedAttribute",
+                "connect:UpdatePredefinedAttribute",
+                "connect:DeletePredefinedAttribute",
+                "connect:DescribePredefinedAttribute",
+                "connect:ListPredefinedAttributes",
+                "connect:ListTagsForResource",
+                "connect:TagResource",
+                "connect:UntagResource",
+                "connect:ListTrafficDistributionGroups",
+                "connect:ListPhoneNumbersV2",
+                "connect:UpdatePhoneNumber",
+                "connect:DescribePhoneNumber",
+                "connect:AssociatePhoneNumberContactFlow",
+                "connect:DisassociatePhoneNumberContactFlow",
+                "connect:AssociateRoutingProfileQueues",
+                "connect:DisassociateQueueQuickConnects",
+                "connect:AssociateQueueQuickConnects",
+                "connect:DisassociateUserProficiencies",
+                "connect:AssociateUserProficiencies",
+                "connect:DisassociateRoutingProfileQueues",
+                "connect:CreateAuthenticationProfile",
+                "connect:UpdateAuthenticationProfile",
+                "connect:DescribeAuthenticationProfile",
+                "connect:ListAuthenticationProfiles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowPutMetricsForConnectNamespace",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/Connect"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-10-27T22:38:25.000Z",
-    "lastUpdatedDate": "2023-10-27T22:38:25.000Z"
+    "lastUpdatedDate": "2024-07-24T17:45:43.000Z"
   },
   "AmazonSageMakerCanvasDataPrepFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerCanvasDataPrepFullAccess",
