@@ -122480,8 +122480,8 @@
   },
   "AmazonDMSVPCManagementRole": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonDMSVPCManagementRole",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2015-11-18T16:33:19.000Z",
@@ -122543,10 +122543,35 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2015-11-18T16:33:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Statement1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:ModifyNetworkInterfaceAttribute"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-11-18T16:33:19.000Z",
-    "lastUpdatedDate": "2016-05-23T16:29:57.000Z"
+    "lastUpdatedDate": "2024-07-25T15:19:01.000Z"
   },
   "AmazonMechanicalTurkFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonMechanicalTurkFullAccess",
@@ -256301,8 +256326,8 @@
   },
   "CloudwatchApplicationInsightsServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudwatchApplicationInsightsServiceLinkedRolePolicy",
-    "latestVersionId": "v24",
-    "versionsCount": 24,
+    "latestVersionId": "v25",
+    "versionsCount": 25,
     "versions": {
       "v1": {
         "createdDate": "2018-12-01T16:22:12.000Z",
@@ -263088,10 +263113,468 @@
             }
           ]
         }
+      },
+      "v25": {
+        "createdDate": "2018-12-01T16:22:12.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatch",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarmHistory",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData",
+                "cloudwatch:ListMetrics",
+                "cloudwatch:PutMetricAlarm",
+                "cloudwatch:DeleteAlarms",
+                "cloudwatch:PutAnomalyDetector",
+                "cloudwatch:DeleteAnomalyDetector",
+                "cloudwatch:DescribeAnomalyDetectors"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "CloudWatchLogs",
+              "Effect": "Allow",
+              "Action": [
+                "logs:FilterLogEvents",
+                "logs:GetLogEvents",
+                "logs:DescribeLogStreams",
+                "logs:DescribeLogGroups"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "EventBridge",
+              "Effect": "Allow",
+              "Action": [
+                "events:DescribeRule"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "CloudFormation",
+              "Effect": "Allow",
+              "Action": [
+                "cloudFormation:CreateStack",
+                "cloudFormation:UpdateStack",
+                "cloudFormation:DeleteStack",
+                "cloudFormation:DescribeStackResources",
+                "cloudFormation:UpdateTerminationProtection"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/ApplicationInsights-*"
+              ]
+            },
+            {
+              "Sid": "CloudFormationStacks",
+              "Effect": "Allow",
+              "Action": [
+                "cloudFormation:DescribeStacks",
+                "cloudFormation:ListStackResources",
+                "cloudFormation:ListStacks"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "Tag",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetResources"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "ResourceGroups",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:ListGroupResources",
+                "resource-groups:GetGroupQuery",
+                "resource-groups:GetGroup"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "ApplicationInsightsResourceGroup",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:CreateGroup",
+                "resource-groups:DeleteGroup"
+              ],
+              "Resource": [
+                "arn:aws:resource-groups:*:*:group/ApplicationInsights-*"
+              ]
+            },
+            {
+              "Sid": "ElasticLoadBalancing",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AutoScaling",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:DescribeAutoScalingGroups"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "SSMParameter",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:PutParameter",
+                "ssm:DeleteParameter",
+                "ssm:AddTagsToResource",
+                "ssm:RemoveTagsFromResource",
+                "ssm:GetParameters"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/AmazonCloudWatch-ApplicationInsights-*"
+            },
+            {
+              "Sid": "SSMAssociation",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CreateAssociation",
+                "ssm:UpdateAssociation",
+                "ssm:DeleteAssociation",
+                "ssm:DescribeAssociation"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:association/*",
+                "arn:aws:ssm:*:*:managed-instance/*",
+                "arn:aws:ssm:*:*:document/AWSEC2-ApplicationInsightsCloudwatchAgentInstallAndConfigure",
+                "arn:aws:ssm:*:*:document/AWS-ConfigureAWSPackage",
+                "arn:aws:ssm:*:*:document/AmazonCloudWatch-ManageAgent"
+              ]
+            },
+            {
+              "Sid": "SSMOpsItem",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetOpsItem",
+                "ssm:CreateOpsItem",
+                "ssm:DescribeOpsItems",
+                "ssm:UpdateOpsItem",
+                "ssm:DescribeInstanceInformation"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "SSMTags",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:AddTagsToResource"
+              ],
+              "Resource": "arn:aws:ssm:*:*:opsitem/*"
+            },
+            {
+              "Sid": "SSMGetCommandInvocation",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:ListCommandInvocations",
+                "ssm:GetCommandInvocation"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "SSMSendCommand",
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:document/AWSEC2-CheckPerformanceCounterSets",
+                "arn:aws:ssm:*:*:document/AWS-ConfigureAWSPackage",
+                "arn:aws:ssm:*:*:document/AWSEC2-DetectWorkload",
+                "arn:aws:ssm:*:*:document/AmazonCloudWatch-ManageAgent"
+              ]
+            },
+            {
+              "Sid": "EC2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVolumeStatus",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeNatGateways"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "RDS",
+              "Effect": "Allow",
+              "Action": [
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBClusters"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "Lambda",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:ListFunctions",
+                "lambda:GetFunctionConfiguration",
+                "lambda:ListEventSourceMappings"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "EventBridgeManagedRule",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule",
+                "events:PutTargets",
+                "events:RemoveTargets",
+                "events:DeleteRule"
+              ],
+              "Resource": [
+                "arn:aws:events:*:*:rule/AmazonCloudWatch-ApplicationInsights-*"
+              ]
+            },
+            {
+              "Sid": "XRay",
+              "Effect": "Allow",
+              "Action": [
+                "xray:GetServiceGraph",
+                "xray:GetTraceSummaries",
+                "xray:GetTimeSeriesServiceStatistics",
+                "xray:GetTraceGraph"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "DynamoDB",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:ListTables",
+                "dynamodb:DescribeTable",
+                "dynamodb:DescribeContributorInsights",
+                "dynamodb:DescribeTimeToLive"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "ApplicationAutoscaling",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalableTargets"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "S3",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets",
+                "s3:GetMetricsConfiguration",
+                "s3:GetReplicationConfiguration"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "States",
+              "Effect": "Allow",
+              "Action": [
+                "states:ListStateMachines",
+                "states:DescribeExecution",
+                "states:DescribeStateMachine",
+                "states:GetExecutionHistory"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "APIGateway",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:GET"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "ECS",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:DescribeClusters",
+                "ecs:DescribeContainerInstances",
+                "ecs:DescribeServices",
+                "ecs:DescribeTaskDefinition",
+                "ecs:DescribeTasks",
+                "ecs:DescribeTaskSets",
+                "ecs:ListClusters",
+                "ecs:ListContainerInstances",
+                "ecs:ListServices",
+                "ecs:ListTasks"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "ECSCluster",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:UpdateClusterSettings"
+              ],
+              "Resource": [
+                "arn:aws:ecs:*:*:cluster/*"
+              ]
+            },
+            {
+              "Sid": "EKS",
+              "Effect": "Allow",
+              "Action": [
+                "eks:DescribeCluster",
+                "eks:DescribeFargateProfile",
+                "eks:DescribeNodegroup",
+                "eks:ListClusters",
+                "eks:ListFargateProfiles",
+                "eks:ListNodegroups",
+                "fsx:DescribeFileSystems",
+                "fsx:DescribeVolumes"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "SNS",
+              "Effect": "Allow",
+              "Action": [
+                "sns:GetSubscriptionAttributes",
+                "sns:GetTopicAttributes",
+                "sns:GetSMSAttributes",
+                "sns:ListSubscriptionsByTopic",
+                "sns:ListTopics"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "SQS",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:ListQueues"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchLogsDeleteSubscriptionFilter",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DeleteSubscriptionFilter"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:*"
+              ]
+            },
+            {
+              "Sid": "CloudWatchLogsCreateSubscriptionFilter",
+              "Effect": "Allow",
+              "Action": [
+                "logs:PutSubscriptionFilter"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:*",
+                "arn:aws:logs:*:*:destination:AmazonCloudWatch-ApplicationInsights-LogIngestionDestination*"
+              ]
+            },
+            {
+              "Sid": "EFS",
+              "Effect": "Allow",
+              "Action": [
+                "elasticfilesystem:DescribeFileSystems"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "Route53",
+              "Effect": "Allow",
+              "Action": [
+                "route53:GetHostedZone",
+                "route53:GetHealthCheck",
+                "route53:ListHostedZones",
+                "route53:ListHealthChecks",
+                "route53:ListQueryLoggingConfigs"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "Route53Resolver",
+              "Effect": "Allow",
+              "Action": [
+                "route53resolver:ListFirewallRuleGroupAssociations",
+                "route53resolver:GetFirewallRuleGroup",
+                "route53resolver:ListFirewallRuleGroups",
+                "route53resolver:ListResolverEndpoints",
+                "route53resolver:GetResolverQueryLogConfig",
+                "route53resolver:ListResolverQueryLogConfigs",
+                "route53resolver:ListResolverQueryLogConfigAssociations",
+                "route53resolver:GetResolverEndpoint",
+                "route53resolver:GetFirewallRuleGroupAssociation"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-12-01T16:22:12.000Z",
-    "lastUpdatedDate": "2023-05-11T16:34:40.000Z"
+    "lastUpdatedDate": "2024-07-25T16:24:03.000Z"
   },
   "AWSIoTSiteWiseFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSIoTSiteWiseFullAccess",
@@ -281620,8 +282103,8 @@
   },
   "AWSMarketplaceSellerFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceSellerFullAccess",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2019-07-02T20:40:09.000Z",
@@ -282552,10 +283035,155 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2019-07-02T20:40:09.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "MarketplaceManagement",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace-management:viewReports",
+                "aws-marketplace-management:viewSupport",
+                "aws-marketplace:ListChangeSets",
+                "aws-marketplace:DescribeChangeSet",
+                "aws-marketplace:StartChangeSet",
+                "aws-marketplace:CancelChangeSet",
+                "aws-marketplace:ListEntities",
+                "aws-marketplace:DescribeEntity",
+                "aws-marketplace:ListTasks",
+                "aws-marketplace:DescribeTask",
+                "aws-marketplace:UpdateTask",
+                "aws-marketplace:CompleteTask",
+                "aws-marketplace:GetSellerDashboard",
+                "ec2:DescribeImages",
+                "ec2:DescribeSnapshots",
+                "ec2:ModifyImageAttribute",
+                "ec2:ModifySnapshotAttribute"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AgreementAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:SearchAgreements",
+                "aws-marketplace:DescribeAgreement",
+                "aws-marketplace:GetAgreementTerms"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws-marketplace:PartyType": "Proposer"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws-marketplace:AgreementType": [
+                    "PurchaseAgreement"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMGetRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*"
+            },
+            {
+              "Sid": "AssetScanning",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "assets.marketplace.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "VendorInsights",
+              "Effect": "Allow",
+              "Action": [
+                "vendor-insights:GetDataSource",
+                "vendor-insights:ListDataSources",
+                "vendor-insights:ListSecurityProfiles",
+                "vendor-insights:GetSecurityProfile",
+                "vendor-insights:GetSecurityProfileSnapshot",
+                "vendor-insights:ListSecurityProfileSnapshots"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TagManagement",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:TagResource",
+                "aws-marketplace:UntagResource",
+                "aws-marketplace:ListTagsForResource"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/*"
+            },
+            {
+              "Sid": "SellerSettings",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace-management:GetSellerVerificationDetails",
+                "aws-marketplace-management:PutSellerVerificationDetails",
+                "aws-marketplace-management:GetBankAccountVerificationDetails",
+                "aws-marketplace-management:PutBankAccountVerificationDetails",
+                "aws-marketplace-management:GetSecondaryUserVerificationDetails",
+                "aws-marketplace-management:PutSecondaryUserVerificationDetails",
+                "aws-marketplace-management:GetAdditionalSellerNotificationRecipients",
+                "aws-marketplace-management:PutAdditionalSellerNotificationRecipients",
+                "payments:GetPaymentInstrument",
+                "payments:CreatePaymentInstrument",
+                "tax:GetTaxInterview",
+                "tax:PutTaxInterview",
+                "tax:GetTaxInfoReportingDocument"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Support",
+              "Effect": "Allow",
+              "Action": [
+                "support:CreateCase"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ResourcePolicyManagement",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetResourcePolicy",
+                "aws-marketplace:PutResourcePolicy",
+                "aws-marketplace:DeleteResourcePolicy"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/*"
+            },
+            {
+              "Sid": "CreateServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "resale-authorization.marketplace.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-07-02T20:40:09.000Z",
-    "lastUpdatedDate": "2024-03-15T16:09:02.000Z"
+    "lastUpdatedDate": "2024-07-25T16:06:22.000Z"
   },
   "AWSMarketplaceSellerProductsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceSellerProductsFullAccess",
@@ -526498,8 +527126,8 @@
   },
   "AmazonOpenSearchServerlessServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonOpenSearchServerlessServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-11-24T19:50:12.000Z",
@@ -526518,10 +527146,29 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-11-24T19:50:12.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowAOSSCloudwatchMetrics",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/AOSS"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-11-24T19:50:12.000Z",
-    "lastUpdatedDate": "2022-11-24T19:50:12.000Z"
+    "lastUpdatedDate": "2024-07-25T21:19:30.000Z"
   },
   "AWSApplicationMigrationSSMAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSApplicationMigrationSSMAccess",
@@ -541314,8 +541961,8 @@
   },
   "AWSResilienceHubAsssessmentExecutionPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSResilienceHubAsssessmentExecutionPolicy",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2023-06-27T12:32:15.000Z",
@@ -541983,10 +542630,212 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2023-06-27T12:32:15.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSResilienceHubFullResourceStatement",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalableTargets",
+                "autoscaling:DescribeAutoScalingGroups",
+                "backup:DescribeBackupVault",
+                "backup:GetBackupPlan",
+                "backup:GetBackupSelection",
+                "backup:ListBackupPlans",
+                "backup:ListBackupSelections",
+                "cloudformation:DescribeStacks",
+                "cloudformation:ListStackResources",
+                "cloudformation:ValidateTemplate",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData",
+                "cloudwatch:GetMetricStatistics",
+                "datasync:DescribeTask",
+                "datasync:ListLocations",
+                "datasync:ListTasks",
+                "devops-guru:ListMonitoredResources",
+                "dlm:GetLifecyclePolicies",
+                "dlm:GetLifecyclePolicy",
+                "docdb-elastic:GetCluster",
+                "docdb-elastic:GetClusterSnapshot",
+                "docdb-elastic:ListClusterSnapshots",
+                "docdb-elastic:ListTagsForResource",
+                "drs:DescribeJobs",
+                "drs:DescribeSourceServers",
+                "drs:GetReplicationConfiguration",
+                "ds:DescribeDirectories",
+                "dynamodb:DescribeContinuousBackups",
+                "dynamodb:DescribeGlobalTable",
+                "dynamodb:DescribeLimits",
+                "dynamodb:DescribeTable",
+                "dynamodb:ListGlobalTables",
+                "dynamodb:ListTagsOfResource",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeFastSnapshotRestores",
+                "ec2:DescribeFleets",
+                "ec2:DescribeHosts",
+                "ec2:DescribeInstances",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribeRegions",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTags",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVpcEndpoints",
+                "ecr:DescribeRegistry",
+                "ecs:DescribeCapacityProviders",
+                "ecs:DescribeClusters",
+                "ecs:DescribeContainerInstances",
+                "ecs:DescribeServices",
+                "ecs:DescribeTaskDefinition",
+                "ecs:ListContainerInstances",
+                "ecs:ListServices",
+                "eks:DescribeCluster",
+                "eks:DescribeFargateProfile",
+                "eks:DescribeNodegroup",
+                "eks:ListFargateProfiles",
+                "eks:ListNodegroups",
+                "elasticache:DescribeCacheClusters",
+                "elasticache:DescribeGlobalReplicationGroups",
+                "elasticache:DescribeReplicationGroups",
+                "elasticache:DescribeSnapshots",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:DescribeLifecycleConfiguration",
+                "elasticfilesystem:DescribeMountTargets",
+                "elasticfilesystem:DescribeReplicationConfigurations",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "fis:GetExperimentTemplate",
+                "fis:ListExperimentTemplates",
+                "fis:ListExperiments",
+                "fsx:DescribeFileSystems",
+                "lambda:GetFunctionConcurrency",
+                "lambda:GetFunctionConfiguration",
+                "lambda:ListAliases",
+                "lambda:ListEventSourceMappings",
+                "lambda:ListFunctionEventInvokeConfigs",
+                "lambda:ListVersionsByFunction",
+                "rds:DescribeDBClusterSnapshots",
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBInstanceAutomatedBackups",
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBProxies",
+                "rds:DescribeDBProxyTargets",
+                "rds:DescribeDBSnapshots",
+                "rds:DescribeGlobalClusters",
+                "rds:ListTagsForResource",
+                "resource-groups:GetGroup",
+                "resource-groups:ListGroupResources",
+                "route53-recovery-control-config:ListClusters",
+                "route53-recovery-control-config:ListControlPanels",
+                "route53-recovery-control-config:ListRoutingControls",
+                "route53-recovery-readiness:GetReadinessCheckStatus",
+                "route53-recovery-readiness:GetResourceSet",
+                "route53-recovery-readiness:ListReadinessChecks",
+                "route53:GetHealthCheck",
+                "route53:ListHealthChecks",
+                "route53:ListHostedZones",
+                "route53:ListResourceRecordSets",
+                "route53resolver:ListResolverEndpoints",
+                "route53resolver:ListResolverEndpointIpAddresses",
+                "s3:ListBucket",
+                "servicecatalog:GetApplication",
+                "servicecatalog:ListAssociatedResources",
+                "sns:GetSubscriptionAttributes",
+                "sns:GetTopicAttributes",
+                "sns:ListSubscriptionsByTopic",
+                "sqs:GetQueueAttributes",
+                "sqs:GetQueueUrl",
+                "ssm:DescribeAutomationExecutions",
+                "states:DescribeStateMachine",
+                "states:ListStateMachineVersions",
+                "states:ListStateMachineAliases",
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSResilienceHubApiGatewayStatement",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:GET"
+              ],
+              "Resource": [
+                "arn:aws:apigateway:*::/apis/*",
+                "arn:aws:apigateway:*::/restapis/*",
+                "arn:aws:apigateway:*::/usageplans"
+              ]
+            },
+            {
+              "Sid": "AWSResilienceHubS3ArtifactStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:PutObject",
+                "s3:GetObject"
+              ],
+              "Resource": "arn:aws:s3:::aws-resilience-hub-artifacts-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AWSResilienceHubS3AccessStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation",
+                "s3:GetBucketLogging",
+                "s3:GetBucketObjectLockConfiguration",
+                "s3:GetBucketPolicyStatus",
+                "s3:GetBucketTagging",
+                "s3:GetBucketVersioning",
+                "s3:GetMultiRegionAccessPointRoutes",
+                "s3:GetReplicationConfiguration",
+                "s3:ListAllMyBuckets",
+                "s3:ListMultiRegionAccessPoints"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AWSResilienceHubCloudWatchStatement",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "ResilienceHub"
+                }
+              }
+            },
+            {
+              "Sid": "AWSResilienceHubSSMStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParametersByPath"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/ResilienceHub/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-06-27T12:32:15.000Z",
-    "lastUpdatedDate": "2024-03-24T18:05:06.000Z"
+    "lastUpdatedDate": "2024-07-25T10:13:03.000Z"
   },
   "AWSAppFabricFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSAppFabricFullAccess",
