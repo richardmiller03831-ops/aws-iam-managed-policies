@@ -570501,5 +570501,71 @@
     },
     "createdDate": "2024-07-19T08:50:52.000Z",
     "lastUpdatedDate": "2024-07-19T08:50:52.000Z"
+  },
+  "AmazonSageMakerCanvasEMRServerlessExecutionRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/AmazonSageMakerCanvasEMRServerlessExecutionRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-07-27T00:35:42.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "S3Operations",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject",
+                "s3:GetBucketCors",
+                "s3:GetBucketLocation",
+                "s3:AbortMultipartUpload"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*SageMaker*",
+                "arn:aws:s3:::*sagemaker*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "S3GetObjectOperation",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::*",
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "s3:ExistingObjectTag/SageMaker": "true"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "S3ListOperations",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-07-27T00:35:42.000Z",
+    "lastUpdatedDate": "2024-07-27T00:35:42.000Z"
   }
 }
