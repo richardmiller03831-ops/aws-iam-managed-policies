@@ -116024,8 +116024,8 @@
   },
   "AmazonElasticFileSystemReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonElasticFileSystemReadOnlyAccess",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2015-05-27T16:25:25.000Z",
@@ -116224,10 +116224,46 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2015-05-27T16:25:25.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ElasticFileSystemReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarmsForMetric",
+                "cloudwatch:GetMetricData",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcs",
+                "elasticfilesystem:DescribeAccountPreferences",
+                "elasticfilesystem:DescribeBackupPolicy",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:DescribeFileSystemPolicy",
+                "elasticfilesystem:DescribeLifecycleConfiguration",
+                "elasticfilesystem:DescribeMountTargets",
+                "elasticfilesystem:DescribeMountTargetSecurityGroups",
+                "elasticfilesystem:DescribeTags",
+                "elasticfilesystem:DescribeAccessPoints",
+                "elasticfilesystem:DescribeReplicationConfigurations",
+                "elasticfilesystem:ListTagsForResource",
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-05-27T16:25:25.000Z",
-    "lastUpdatedDate": "2022-01-10T18:53:37.000Z"
+    "lastUpdatedDate": "2024-08-07T16:59:47.000Z"
   },
   "AmazonSSMFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSSMFullAccess",
