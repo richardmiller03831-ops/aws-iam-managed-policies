@@ -549607,8 +549607,8 @@
   },
   "AmazonCognitoUnAuthedIdentitiesSessionPolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonCognitoUnAuthedIdentitiesSessionPolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-07-19T23:04:05.000Z",
@@ -549633,10 +549633,42 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-07-19T23:04:05.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CognitoUnAuthedIdentitiesSessionPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "rum:PutRumEvents",
+                "sagemaker:InvokeEndpoint",
+                "polly:*",
+                "comprehend:*",
+                "translate:*",
+                "transcribe:*",
+                "rekognition:*",
+                "mobiletargeting:*",
+                "firehose:*",
+                "personalize:*",
+                "geo:GetMap*",
+                "geo:SearchPlaceIndex*",
+                "geo:GetPlace",
+                "geo:CalculateRoute*",
+                "geo:*Geofence",
+                "geo:*Geofences",
+                "geo:*DevicePosition*"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-07-19T23:04:05.000Z",
-    "lastUpdatedDate": "2023-07-19T23:04:05.000Z"
+    "lastUpdatedDate": "2024-08-09T20:02:58.000Z"
   },
   "AmazonEFSCSIDriverPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonEFSCSIDriverPolicy",
@@ -578044,8 +578076,8 @@
   },
   "AmazonWorkSpacesThinClientReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonWorkSpacesThinClientReadOnlyAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-07-19T08:50:52.000Z",
@@ -578069,10 +578101,59 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-07-19T08:50:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowThinClientReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "thinclient:GetDevice",
+                "thinclient:GetEnvironment",
+                "thinclient:GetSoftwareSet",
+                "thinclient:ListDevices",
+                "thinclient:ListDeviceSessions",
+                "thinclient:ListEnvironments",
+                "thinclient:ListSoftwareSets",
+                "thinclient:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowWorkSpacesAccess",
+              "Effect": "Allow",
+              "Action": [
+                "workspaces:DescribeWorkspaceDirectories"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowWorkSpacesWebAccess",
+              "Effect": "Allow",
+              "Action": [
+                "workspaces-web:GetPortal",
+                "workspaces-web:GetUserSettings",
+                "workspaces-web:ListPortals"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowAppStreamAccess",
+              "Effect": "Allow",
+              "Action": [
+                "appstream:DescribeStacks"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-07-19T08:50:52.000Z",
-    "lastUpdatedDate": "2024-07-19T08:50:52.000Z"
+    "lastUpdatedDate": "2024-08-09T07:11:12.000Z"
   },
   "AmazonSageMakerCanvasEMRServerlessExecutionRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerCanvasEMRServerlessExecutionRolePolicy",
@@ -578324,5 +578405,56 @@
     },
     "createdDate": "2024-08-01T00:24:40.000Z",
     "lastUpdatedDate": "2024-08-01T00:24:40.000Z"
+  },
+  "AmazonWorkSpacesThinClientFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonWorkSpacesThinClientFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-08-09T07:25:24.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowThinClientFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "thinclient:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowWorkSpacesAccess",
+              "Effect": "Allow",
+              "Action": [
+                "workspaces:DescribeWorkspaceDirectories"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowWorkSpacesWebAccess",
+              "Effect": "Allow",
+              "Action": [
+                "workspaces-web:GetPortal",
+                "workspaces-web:GetUserSettings",
+                "workspaces-web:ListPortals"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowAppStreamAccess",
+              "Effect": "Allow",
+              "Action": [
+                "appstream:DescribeStacks"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-08-09T07:25:24.000Z",
+    "lastUpdatedDate": "2024-08-09T07:25:24.000Z"
   }
 }
