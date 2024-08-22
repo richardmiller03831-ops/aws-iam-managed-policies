@@ -295840,8 +295840,8 @@
   },
   "AWSServiceRoleForAmazonEKSNodegroup": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForAmazonEKSNodegroup",
-    "latestVersionId": "v8",
-    "versionsCount": 8,
+    "latestVersionId": "v9",
+    "versionsCount": 9,
     "versions": {
       "v1": {
         "createdDate": "2019-11-07T01:34:26.000Z",
@@ -297279,10 +297279,189 @@
             }
           ]
         }
+      },
+      "v9": {
+        "createdDate": "2019-11-07T01:34:26.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SharedSecurityGroupRelatedPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:DescribeInstances",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:DeleteSecurityGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/eks": "*"
+                }
+              }
+            },
+            {
+              "Sid": "EKSCreatedSecurityGroupRelatedPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:DescribeInstances",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:DeleteSecurityGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/eks:nodegroup-name": "*"
+                }
+              }
+            },
+            {
+              "Sid": "LaunchTemplateRelatedPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteLaunchTemplate",
+                "ec2:CreateLaunchTemplateVersion"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/eks:nodegroup-name": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AutoscalingRelatedPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:UpdateAutoScalingGroup",
+                "autoscaling:DeleteAutoScalingGroup",
+                "autoscaling:TerminateInstanceInAutoScalingGroup",
+                "autoscaling:CompleteLifecycleAction",
+                "autoscaling:PutLifecycleHook",
+                "autoscaling:PutNotificationConfiguration",
+                "autoscaling:EnableMetricsCollection",
+                "autoscaling:PutScheduledUpdateGroupAction",
+                "autoscaling:ResumeProcesses",
+                "autoscaling:SuspendProcesses"
+              ],
+              "Resource": "arn:aws:autoscaling:*:*:*:autoScalingGroupName/eks-*"
+            },
+            {
+              "Sid": "AllowAutoscalingToCreateSLR",
+              "Effect": "Allow",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "autoscaling.amazonaws.com"
+                }
+              },
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowASGCreationByEKS",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:CreateOrUpdateTags",
+                "autoscaling:CreateAutoScalingGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": [
+                    "eks",
+                    "eks:cluster-name",
+                    "eks:nodegroup-name"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleToAutoscaling",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "autoscaling.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleToEC2",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "PermissionsToManageResourcesForNodegroups",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "ec2:CreateLaunchTemplate",
+                "ec2:DescribeInstances",
+                "iam:GetInstanceProfile",
+                "ec2:DescribeLaunchTemplates",
+                "autoscaling:DescribeAutoScalingGroups",
+                "ec2:CreateSecurityGroup",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:RunInstances",
+                "ec2:DescribeSecurityGroups",
+                "ec2:GetConsoleOutput",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeCapacityReservations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PermissionsToCreateAndManageInstanceProfiles",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateInstanceProfile",
+                "iam:DeleteInstanceProfile",
+                "iam:RemoveRoleFromInstanceProfile",
+                "iam:AddRoleToInstanceProfile"
+              ],
+              "Resource": "arn:aws:iam::*:instance-profile/eks-*"
+            },
+            {
+              "Sid": "PermissionsToManageEKSAndKubernetesTags",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": [
+                    "eks",
+                    "eks:cluster-name",
+                    "eks:nodegroup-name",
+                    "kubernetes.io/cluster/*"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-11-07T01:34:26.000Z",
-    "lastUpdatedDate": "2024-06-27T21:03:09.000Z"
+    "lastUpdatedDate": "2024-08-21T15:51:37.000Z"
   },
   "AmazonEC2RolePolicyForLaunchWizard": {
     "arn": "arn:aws:iam::aws:policy/AmazonEC2RolePolicyForLaunchWizard",
@@ -571783,8 +571962,8 @@
   },
   "AmazonBedrockReadOnly": {
     "arn": "arn:aws:iam::aws:policy/AmazonBedrockReadOnly",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-12-06T15:48:19.000Z",
@@ -571811,10 +571990,42 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-12-06T15:48:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonBedrockReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetFoundationModel",
+                "bedrock:ListFoundationModels",
+                "bedrock:GetModelInvocationLoggingConfiguration",
+                "bedrock:GetProvisionedModelThroughput",
+                "bedrock:ListProvisionedModelThroughputs",
+                "bedrock:GetModelCustomizationJob",
+                "bedrock:ListModelCustomizationJobs",
+                "bedrock:ListCustomModels",
+                "bedrock:GetCustomModel",
+                "bedrock:ListTagsForResource",
+                "bedrock:GetFoundationModelAvailability",
+                "bedrock:GetGuardrail",
+                "bedrock:ListGuardrails",
+                "bedrock:GetEvaluationJob",
+                "bedrock:ListEvaluationJobs",
+                "bedrock:GetModelInvocationJob",
+                "bedrock:ListModelInvocationJobs"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-12-06T15:48:19.000Z",
-    "lastUpdatedDate": "2023-12-06T15:48:19.000Z"
+    "lastUpdatedDate": "2024-08-21T16:04:18.000Z"
   },
   "CostOptimizationHubReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/CostOptimizationHubReadOnlyAccess",
@@ -583594,5 +583805,90 @@
     },
     "createdDate": "2024-08-09T07:25:24.000Z",
     "lastUpdatedDate": "2024-08-09T07:25:24.000Z"
+  },
+  "AWSCompromisedKeyQuarantineV3": {
+    "arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV3",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-08-21T17:36:49.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Deny",
+              "Action": [
+                "cloudtrail:LookupEvents",
+                "ec2:RequestSpotInstances",
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "iam:AddUserToGroup",
+                "iam:AttachGroupPolicy",
+                "iam:AttachRolePolicy",
+                "iam:AttachUserPolicy",
+                "iam:ChangePassword",
+                "iam:CreateAccessKey",
+                "iam:CreateInstanceProfile",
+                "iam:CreateLoginProfile",
+                "iam:CreatePolicyVersion",
+                "iam:CreateRole",
+                "iam:CreateUser",
+                "iam:DetachUserPolicy",
+                "iam:PassRole",
+                "iam:PutGroupPolicy",
+                "iam:PutRolePolicy",
+                "iam:PutUserPermissionsBoundary",
+                "iam:PutUserPolicy",
+                "iam:SetDefaultPolicyVersion",
+                "iam:UpdateAccessKey",
+                "iam:UpdateAccountPasswordPolicy",
+                "iam:UpdateAssumeRolePolicy",
+                "iam:UpdateLoginProfile",
+                "iam:UpdateUser",
+                "lambda:AddLayerVersionPermission",
+                "lambda:AddPermission",
+                "lambda:CreateFunction",
+                "lambda:GetPolicy",
+                "lambda:ListTags",
+                "lambda:PutProvisionedConcurrencyConfig",
+                "lambda:TagResource",
+                "lambda:UntagResource",
+                "lambda:UpdateFunctionCode",
+                "lightsail:Create*",
+                "lightsail:Delete*",
+                "lightsail:DownloadDefaultKeyPair",
+                "lightsail:GetInstanceAccessDetails",
+                "lightsail:Start*",
+                "lightsail:Update*",
+                "organizations:CreateAccount",
+                "organizations:CreateOrganization",
+                "organizations:InviteAccountToOrganization",
+                "s3:DeleteBucket",
+                "s3:DeleteObject",
+                "s3:DeleteObjectVersion",
+                "s3:PutLifecycleConfiguration",
+                "s3:PutBucketAcl",
+                "s3:PutBucketOwnershipControls",
+                "s3:DeleteBucketPolicy",
+                "s3:ObjectOwnerOverrideToBucketOwner",
+                "s3:PutAccountPublicAccessBlock",
+                "s3:PutBucketPolicy",
+                "s3:ListAllMyBuckets",
+                "ec2:PurchaseReservedInstancesOffering",
+                "ec2:AcceptReservedInstancesExchangeQuote",
+                "ec2:CreateReservedInstancesListing",
+                "savingsplans:CreateSavingsPlan"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-08-21T17:36:49.000Z",
+    "lastUpdatedDate": "2024-08-21T17:36:49.000Z"
   }
 }
