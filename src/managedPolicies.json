@@ -586966,5 +586966,60 @@
     },
     "createdDate": "2024-08-27T16:01:15.000Z",
     "lastUpdatedDate": "2024-08-27T16:01:15.000Z"
+  },
+  "AmazonSageMakerHyperPodServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonSageMakerHyperPodServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-09-06T17:04:30.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "EKSClusterDescribePermissions",
+              "Effect": "Allow",
+              "Action": "eks:DescribeCluster",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CloudWatchLogGroupPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/sagemaker/Clusters/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CloudWatchLogStreamPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/sagemaker/Clusters/*:log-stream:*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-09-06T17:04:30.000Z",
+    "lastUpdatedDate": "2024-09-06T17:04:30.000Z"
   }
 }
