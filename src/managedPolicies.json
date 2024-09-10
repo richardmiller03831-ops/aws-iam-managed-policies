@@ -532233,8 +532233,8 @@
   },
   "AWSSupportPlansReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSSupportPlansReadOnlyAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-09-27T18:08:29.000Z",
@@ -532251,15 +532251,32 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-09-27T18:08:29.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "supportplans:GetSupportPlan",
+                "supportplans:GetSupportPlanUpdateStatus",
+                "supportplans:ListSupportPlanModifiers"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-09-27T18:08:29.000Z",
-    "lastUpdatedDate": "2022-09-27T18:08:29.000Z"
+    "lastUpdatedDate": "2024-09-09T21:21:02.000Z"
   },
   "AWSSupportPlansFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSSupportPlansFullAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2022-09-27T18:19:30.000Z",
@@ -532295,10 +532312,29 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2022-09-27T18:19:30.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "supportplans:GetSupportPlan",
+                "supportplans:GetSupportPlanUpdateStatus",
+                "supportplans:ListSupportPlanModifiers",
+                "supportplans:StartSupportPlanUpdate",
+                "supportplans:CreateSupportPlanSchedule"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-09-27T18:19:30.000Z",
-    "lastUpdatedDate": "2023-05-09T21:07:01.000Z"
+    "lastUpdatedDate": "2024-09-09T21:15:14.000Z"
   },
   "AppIntegrationsServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AppIntegrationsServiceLinkedRolePolicy",
