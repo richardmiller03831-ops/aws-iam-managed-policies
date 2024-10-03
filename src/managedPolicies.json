@@ -473642,8 +473642,8 @@
   },
   "AWSServiceRoleForMonitronPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForMonitronPolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v2": {
         "createdDate": "2022-09-29T20:38:15.000Z",
@@ -473687,10 +473687,34 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2020-12-02T19:06:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "sso:GetManagedApplicationInstance",
+                "sso:GetProfile",
+                "sso:ListProfiles",
+                "sso:ListProfileAssociations",
+                "sso:AssociateProfile",
+                "sso:ListDirectoryAssociations",
+                "sso-directory:DescribeUsers",
+                "sso-directory:SearchUsers",
+                "sso:CreateApplicationAssignment",
+                "sso:ListApplicationAssignments"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-12-02T19:06:08.000Z",
-    "lastUpdatedDate": "2022-09-29T20:38:15.000Z"
+    "lastUpdatedDate": "2024-10-02T10:06:59.000Z"
   },
   "AmazonMonitronFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonMonitronFullAccess",
@@ -490024,8 +490048,8 @@
   },
   "AWSCompromisedKeyQuarantineV2": {
     "arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV2",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2021-04-21T22:30:59.000Z",
@@ -490316,10 +490340,115 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2021-04-21T22:30:59.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Deny",
+              "Action": [
+                "cloudtrail:LookupEvents",
+                "ec2:RequestSpotInstances",
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "iam:AddUserToGroup",
+                "iam:AttachGroupPolicy",
+                "iam:AttachRolePolicy",
+                "iam:AttachUserPolicy",
+                "iam:ChangePassword",
+                "iam:CreateAccessKey",
+                "iam:CreateInstanceProfile",
+                "iam:CreateLoginProfile",
+                "iam:CreatePolicyVersion",
+                "iam:CreateRole",
+                "iam:CreateUser",
+                "iam:DetachUserPolicy",
+                "iam:PassRole",
+                "iam:PutGroupPolicy",
+                "iam:PutRolePolicy",
+                "iam:PutUserPermissionsBoundary",
+                "iam:PutUserPolicy",
+                "iam:SetDefaultPolicyVersion",
+                "iam:UpdateAccessKey",
+                "iam:UpdateAccountPasswordPolicy",
+                "iam:UpdateAssumeRolePolicy",
+                "iam:UpdateLoginProfile",
+                "iam:UpdateUser",
+                "lambda:AddLayerVersionPermission",
+                "lambda:AddPermission",
+                "lambda:CreateFunction",
+                "lambda:GetPolicy",
+                "lambda:ListTags",
+                "lambda:PutProvisionedConcurrencyConfig",
+                "lambda:TagResource",
+                "lambda:UntagResource",
+                "lambda:UpdateFunctionCode",
+                "lightsail:Create*",
+                "lightsail:Delete*",
+                "lightsail:DownloadDefaultKeyPair",
+                "lightsail:GetInstanceAccessDetails",
+                "lightsail:Start*",
+                "lightsail:Update*",
+                "organizations:CreateAccount",
+                "organizations:CreateOrganization",
+                "organizations:InviteAccountToOrganization",
+                "s3:DeleteBucket",
+                "s3:DeleteObject",
+                "s3:DeleteObjectVersion",
+                "s3:PutLifecycleConfiguration",
+                "s3:PutBucketAcl",
+                "s3:PutBucketOwnershipControls",
+                "s3:DeleteBucketPolicy",
+                "s3:ObjectOwnerOverrideToBucketOwner",
+                "s3:PutAccountPublicAccessBlock",
+                "s3:PutBucketPolicy",
+                "s3:ListAllMyBuckets",
+                "ec2:PurchaseReservedInstancesOffering",
+                "ec2:AcceptReservedInstancesExchangeQuote",
+                "ec2:CreateReservedInstancesListing",
+                "savingsplans:CreateSavingsPlan",
+                "ecs:CreateService",
+                "ecs:CreateCluster",
+                "ecs:RegisterTaskDefinition",
+                "ecr:GetAuthorizationToken",
+                "bedrock:CreateModelInvocationJob",
+                "bedrock:InvokeModelWithResponseStream",
+                "bedrock:CreateFoundationModelAgreement",
+                "bedrock:PutFoundationModelEntitlement",
+                "bedrock:InvokeModel",
+                "s3:CreateBucket",
+                "s3:PutBucketCors",
+                "s3:GetObject",
+                "s3:ListBucket",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateProcessingJob",
+                "ses:GetSendQuota",
+                "ses:ListIdentities",
+                "sts:GetSessionToken",
+                "sts:GetFederationToken",
+                "amplify:CreateDeployment",
+                "amplify:CreateBackendEnvironment",
+                "codebuild:CreateProject",
+                "glue:CreateJob",
+                "iam:DeleteRole",
+                "iam:DeleteAccessKey",
+                "iam:ListUsers",
+                "lambda:GetEventSourceMapping",
+                "sns:GetSMSAttributes",
+                "mediapackagev2:CreateChannel"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-04-21T22:30:59.000Z",
-    "lastUpdatedDate": "2023-03-16T00:20:25.000Z"
+    "lastUpdatedDate": "2024-10-02T16:41:39.000Z"
   },
   "AWSSystemsManagerOpsDataSyncServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSSystemsManagerOpsDataSyncServiceRolePolicy",
@@ -594195,8 +594324,8 @@
   },
   "AWSCompromisedKeyQuarantineV3": {
     "arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV3",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-08-21T17:36:49.000Z",
@@ -594273,10 +594402,115 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-08-21T17:36:49.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Deny",
+              "Action": [
+                "cloudtrail:LookupEvents",
+                "ec2:RequestSpotInstances",
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "iam:AddUserToGroup",
+                "iam:AttachGroupPolicy",
+                "iam:AttachRolePolicy",
+                "iam:AttachUserPolicy",
+                "iam:ChangePassword",
+                "iam:CreateAccessKey",
+                "iam:CreateInstanceProfile",
+                "iam:CreateLoginProfile",
+                "iam:CreatePolicyVersion",
+                "iam:CreateRole",
+                "iam:CreateUser",
+                "iam:DetachUserPolicy",
+                "iam:PassRole",
+                "iam:PutGroupPolicy",
+                "iam:PutRolePolicy",
+                "iam:PutUserPermissionsBoundary",
+                "iam:PutUserPolicy",
+                "iam:SetDefaultPolicyVersion",
+                "iam:UpdateAccessKey",
+                "iam:UpdateAccountPasswordPolicy",
+                "iam:UpdateAssumeRolePolicy",
+                "iam:UpdateLoginProfile",
+                "iam:UpdateUser",
+                "lambda:AddLayerVersionPermission",
+                "lambda:AddPermission",
+                "lambda:CreateFunction",
+                "lambda:GetPolicy",
+                "lambda:ListTags",
+                "lambda:PutProvisionedConcurrencyConfig",
+                "lambda:TagResource",
+                "lambda:UntagResource",
+                "lambda:UpdateFunctionCode",
+                "lightsail:Create*",
+                "lightsail:Delete*",
+                "lightsail:DownloadDefaultKeyPair",
+                "lightsail:GetInstanceAccessDetails",
+                "lightsail:Start*",
+                "lightsail:Update*",
+                "organizations:CreateAccount",
+                "organizations:CreateOrganization",
+                "organizations:InviteAccountToOrganization",
+                "s3:DeleteBucket",
+                "s3:DeleteObject",
+                "s3:DeleteObjectVersion",
+                "s3:PutLifecycleConfiguration",
+                "s3:PutBucketAcl",
+                "s3:PutBucketOwnershipControls",
+                "s3:DeleteBucketPolicy",
+                "s3:ObjectOwnerOverrideToBucketOwner",
+                "s3:PutAccountPublicAccessBlock",
+                "s3:PutBucketPolicy",
+                "s3:ListAllMyBuckets",
+                "ec2:PurchaseReservedInstancesOffering",
+                "ec2:AcceptReservedInstancesExchangeQuote",
+                "ec2:CreateReservedInstancesListing",
+                "savingsplans:CreateSavingsPlan",
+                "ecs:CreateService",
+                "ecs:CreateCluster",
+                "ecs:RegisterTaskDefinition",
+                "ecr:GetAuthorizationToken",
+                "bedrock:CreateModelInvocationJob",
+                "bedrock:InvokeModelWithResponseStream",
+                "bedrock:CreateFoundationModelAgreement",
+                "bedrock:PutFoundationModelEntitlement",
+                "bedrock:InvokeModel",
+                "s3:CreateBucket",
+                "s3:PutBucketCors",
+                "s3:GetObject",
+                "s3:ListBucket",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateProcessingJob",
+                "ses:GetSendQuota",
+                "ses:ListIdentities",
+                "sts:GetSessionToken",
+                "sts:GetFederationToken",
+                "amplify:CreateDeployment",
+                "amplify:CreateBackendEnvironment",
+                "codebuild:CreateProject",
+                "glue:CreateJob",
+                "iam:DeleteRole",
+                "iam:DeleteAccessKey",
+                "iam:ListUsers",
+                "lambda:GetEventSourceMapping",
+                "sns:GetSMSAttributes",
+                "mediapackagev2:CreateChannel"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-08-21T17:36:49.000Z",
-    "lastUpdatedDate": "2024-08-21T17:36:49.000Z"
+    "lastUpdatedDate": "2024-10-02T16:52:27.000Z"
   },
   "AWSPCSServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSPCSServiceRolePolicy",
@@ -594663,5 +594897,30 @@
     },
     "createdDate": "2024-09-26T19:22:22.000Z",
     "lastUpdatedDate": "2024-09-26T19:22:22.000Z"
+  },
+  "AmazonEKSWorkerNodeMinimalPolicy": {
+    "arn": "arn:aws:iam::aws:policy/AmazonEKSWorkerNodeMinimalPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-10-02T20:03:51.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "WorkerNodePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "eks-auth:AssumeRoleForPodIdentity"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-10-02T20:03:51.000Z",
+    "lastUpdatedDate": "2024-10-02T20:03:51.000Z"
   }
 }
