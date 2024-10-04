@@ -496080,8 +496080,8 @@
   },
   "AmazonConnectCampaignsServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonConnectCampaignsServiceLinkedRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2021-09-23T20:54:26.000Z",
@@ -496120,10 +496120,94 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2021-09-23T20:54:26.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ConnectCampaignAccess",
+              "Effect": "Allow",
+              "Action": [
+                "connect-campaigns:ListCampaigns"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConnectAccess",
+              "Effect": "Allow",
+              "Action": [
+                "connect:BatchPutContact",
+                "connect:StopContact",
+                "connect:DescribeContactFlow",
+                "connect:SendOutboundEmail"
+              ],
+              "Resource": "arn:aws:connect:*:*:instance/*"
+            },
+            {
+              "Sid": "EventBridgeListRuleAccess",
+              "Effect": "Allow",
+              "Action": [
+                "events:ListRules"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "EventBridgeManagedResourceAccess",
+              "Effect": "Allow",
+              "Action": [
+                "events:DeleteRule",
+                "events:PutRule",
+                "events:PutTargets",
+                "events:RemoveTargets"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/ConnectCampaignsRule*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "events:ManagedBy": "connect-campaigns.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "EventBridgeListTargetsByRuleAccess",
+              "Effect": "Allow",
+              "Action": [
+                "events:ListTargetsByRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/ConnectCampaignsRule*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowWisdomForConnectCampaignsEnabledTaggedResources",
+              "Effect": "Allow",
+              "Action": [
+                "wisdom:GetMessageTemplate",
+                "wisdom:RenderMessageTemplate"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonConnectCampaignsEnabled": "True"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-09-23T20:54:26.000Z",
-    "lastUpdatedDate": "2023-11-08T16:16:16.000Z"
+    "lastUpdatedDate": "2024-10-03T20:20:01.000Z"
   },
   "AmazonRedshiftQueryEditorV2FullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonRedshiftQueryEditorV2FullAccess",
@@ -594922,5 +595006,34 @@
     },
     "createdDate": "2024-10-02T20:03:51.000Z",
     "lastUpdatedDate": "2024-10-02T20:03:51.000Z"
+  },
+  "AWSServiceRoleForProcurementInsightsPolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForProcurementInsightsPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-10-03T14:26:03.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ProcurementInsightsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-10-03T14:26:03.000Z",
+    "lastUpdatedDate": "2024-10-03T14:26:03.000Z"
   }
 }
