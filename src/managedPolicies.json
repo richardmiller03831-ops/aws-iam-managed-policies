@@ -595035,5 +595035,32 @@
     },
     "createdDate": "2024-10-03T14:26:03.000Z",
     "lastUpdatedDate": "2024-10-03T14:26:03.000Z"
+  },
+  "AmazonEC2ContainerRegistryPullOnly": {
+    "arn": "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-10-04T16:58:49.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ecr:GetAuthorizationToken",
+                "ecr:BatchGetImage",
+                "ecr:GetDownloadUrlForLayer",
+                "ecr:BatchImportUpstreamImage"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-10-04T16:58:49.000Z",
+    "lastUpdatedDate": "2024-10-04T16:58:49.000Z"
   }
 }
