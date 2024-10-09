@@ -584864,8 +584864,8 @@
   },
   "AmazonTimestreamInfluxDBFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonTimestreamInfluxDBFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-03-14T22:53:22.000Z",
@@ -584945,10 +584945,90 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-03-14T22:53:22.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TimestreamInfluxDBStatement",
+              "Effect": "Allow",
+              "Action": [
+                "timestream-influxdb:CreateDbParameterGroup",
+                "timestream-influxdb:GetDbParameterGroup",
+                "timestream-influxdb:ListDbParameterGroups",
+                "timestream-influxdb:CreateDbInstance",
+                "timestream-influxdb:DeleteDbInstance",
+                "timestream-influxdb:GetDbInstance",
+                "timestream-influxdb:ListDbInstances",
+                "timestream-influxdb:TagResource",
+                "timestream-influxdb:UntagResource",
+                "timestream-influxdb:ListTagsForResource",
+                "timestream-influxdb:UpdateDbInstance"
+              ],
+              "Resource": [
+                "arn:aws:timestream-influxdb:*:*:*"
+              ]
+            },
+            {
+              "Sid": "ServiceLinkedRoleStatement",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/timestream-influxdb.amazonaws.com/AWSServiceRoleForTimestreamInfluxDB",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "timestream-influxdb.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "NetworkValidationStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "CreateEniInSubnetStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BucketValidationStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketPolicy"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-03-14T22:53:22.000Z",
-    "lastUpdatedDate": "2024-03-14T22:53:22.000Z"
+    "lastUpdatedDate": "2024-10-08T20:31:28.000Z"
   },
   "AWSEC2VssSnapshotPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSEC2VssSnapshotPolicy",
