@@ -596506,5 +596506,43 @@
     },
     "createdDate": "2024-10-04T16:58:49.000Z",
     "lastUpdatedDate": "2024-10-04T16:58:49.000Z"
+  },
+  "AWSDataSyncServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSDataSyncServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-10-09T17:45:40.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DataSyncCloudWatchLogCreateAccess",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream"
+              ],
+              "Resource": [
+                "arn:*:logs:*:*:log-group:/aws/datasync*"
+              ]
+            },
+            {
+              "Sid": "DataSyncCloudWatchLogStreamUpdateAccess",
+              "Effect": "Allow",
+              "Action": [
+                "logs:PutLogEvents"
+              ],
+              "Resource": [
+                "arn:*:logs:*:*:log-group:/aws/datasync*:log-stream:*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-10-09T17:45:40.000Z",
+    "lastUpdatedDate": "2024-10-09T17:45:40.000Z"
   }
 }
