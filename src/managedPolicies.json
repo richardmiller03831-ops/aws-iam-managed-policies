@@ -604082,5 +604082,52 @@
     },
     "createdDate": "2024-10-11T18:25:51.000Z",
     "lastUpdatedDate": "2024-10-11T18:25:51.000Z"
+  },
+  "CloudWatchLambdaApplicationSignalsExecutionRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/CloudWatchLambdaApplicationSignalsExecutionRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-10-16T19:09:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatchApplicationSignalsXrayWritePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "xray:PutTraceSegments"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsLogGroupWritePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/application-signals/data:*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-10-16T19:09:17.000Z",
+    "lastUpdatedDate": "2024-10-16T19:09:17.000Z"
   }
 }
