@@ -292879,8 +292879,8 @@
   },
   "AWSDataSyncFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSDataSyncFullAccess",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v2": {
         "createdDate": "2020-01-24T17:59:16.000Z",
@@ -293182,10 +293182,78 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2019-01-18T19:40:36.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DataSyncFullAccessPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "datasync:*",
+                "ec2:CreateNetworkInterface",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeRegions",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "fsx:DescribeFileSystems",
+                "fsx:DescribeStorageVirtualMachines",
+                "elasticfilesystem:DescribeAccessPoints",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:DescribeMountTargets",
+                "iam:GetRole",
+                "iam:ListRoles",
+                "logs:CreateLogGroup",
+                "logs:DescribeLogGroups",
+                "logs:DescribeResourcePolicies",
+                "outposts:ListOutposts",
+                "s3:GetBucketLocation",
+                "s3:ListAllMyBuckets",
+                "s3:ListBucket",
+                "s3:ListBucketVersions",
+                "s3-outposts:ListAccessPoints",
+                "s3-outposts:ListRegionalBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DataSyncPassRolePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "datasync.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DataSyncCreateSLRPermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/datasync.amazonaws.com/AWSServiceRoleForDataSync",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "datasync.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-01-18T19:40:36.000Z",
-    "lastUpdatedDate": "2024-07-22T16:13:41.000Z"
+    "lastUpdatedDate": "2024-10-18T20:07:03.000Z"
   },
   "WorkLinkServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/WorkLinkServiceRolePolicy",
@@ -590917,8 +590985,8 @@
   },
   "AmazonBedrockReadOnly": {
     "arn": "arn:aws:iam::aws:policy/AmazonBedrockReadOnly",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2023-12-06T15:48:19.000Z",
@@ -591011,10 +591079,48 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2023-12-06T15:48:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonBedrockReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetFoundationModel",
+                "bedrock:ListFoundationModels",
+                "bedrock:GetModelInvocationLoggingConfiguration",
+                "bedrock:GetProvisionedModelThroughput",
+                "bedrock:ListProvisionedModelThroughputs",
+                "bedrock:GetModelCustomizationJob",
+                "bedrock:ListModelCustomizationJobs",
+                "bedrock:ListCustomModels",
+                "bedrock:GetCustomModel",
+                "bedrock:ListTagsForResource",
+                "bedrock:GetFoundationModelAvailability",
+                "bedrock:GetGuardrail",
+                "bedrock:ListGuardrails",
+                "bedrock:GetEvaluationJob",
+                "bedrock:ListEvaluationJobs",
+                "bedrock:GetModelInvocationJob",
+                "bedrock:ListModelInvocationJobs",
+                "bedrock:GetInferenceProfile",
+                "bedrock:ListInferenceProfiles",
+                "bedrock:ListImportedModels",
+                "bedrock:GetImportedModel",
+                "bedrock:ListModelImportJobs",
+                "bedrock:GetModelImportJob"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-12-06T15:48:19.000Z",
-    "lastUpdatedDate": "2024-08-28T01:58:53.000Z"
+    "lastUpdatedDate": "2024-10-18T18:16:43.000Z"
   },
   "CostOptimizationHubReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/CostOptimizationHubReadOnlyAccess",
