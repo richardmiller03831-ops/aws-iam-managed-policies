@@ -594091,8 +594091,8 @@
   },
   "AmazonQFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonQFullAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2023-11-28T16:00:24.000Z",
@@ -594177,10 +594177,55 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2023-11-28T16:00:24.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowAmazonQFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "q:StartConversation",
+                "q:SendMessage",
+                "q:GetConversation",
+                "q:ListConversations",
+                "q:PassRequest",
+                "q:StartTroubleshootingAnalysis",
+                "q:GetTroubleshootingResults",
+                "q:StartTroubleshootingResolutionExplanation",
+                "q:UpdateTroubleshootingCommandResult",
+                "q:GetIdentityMetadata",
+                "q:CreateAssignment",
+                "q:DeleteAssignment",
+                "q:GenerateCodeFromCommands"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowCloudControlReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:GetResource",
+                "cloudformation:ListResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSetTrustedIdentity",
+              "Effect": "Allow",
+              "Action": [
+                "sts:SetContext"
+              ],
+              "Resource": "arn:aws:sts::*:self"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-28T16:00:24.000Z",
-    "lastUpdatedDate": "2024-07-09T08:35:50.000Z"
+    "lastUpdatedDate": "2024-10-28T20:01:31.000Z"
   },
   "AWSServiceRoleForNeptuneGraphPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForNeptuneGraphPolicy",
@@ -607214,8 +607259,8 @@
   },
   "AmazonQDeveloperAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonQDeveloperAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-07-09T08:35:15.000Z",
@@ -607258,10 +607303,53 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-07-09T08:35:15.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowAmazonQDeveloperAccess",
+              "Effect": "Allow",
+              "Action": [
+                "q:StartConversation",
+                "q:SendMessage",
+                "q:GetConversation",
+                "q:ListConversations",
+                "q:PassRequest",
+                "q:StartTroubleshootingAnalysis",
+                "q:StartTroubleshootingResolutionExplanation",
+                "q:GetTroubleshootingResults",
+                "q:UpdateTroubleshootingCommandResult",
+                "q:GetIdentityMetaData",
+                "q:GenerateCodeFromCommands"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowCloudControlReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:GetResource",
+                "cloudformation:ListResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSetTrustedIdentity",
+              "Effect": "Allow",
+              "Action": [
+                "sts:SetContext"
+              ],
+              "Resource": "arn:aws:sts::*:self"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-07-09T08:35:15.000Z",
-    "lastUpdatedDate": "2024-07-09T08:35:15.000Z"
+    "lastUpdatedDate": "2024-10-28T20:02:12.000Z"
   },
   "AppStudioServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AppStudioServiceRolePolicy",
@@ -609332,5 +609420,76 @@
     },
     "createdDate": "2024-10-24T17:45:25.000Z",
     "lastUpdatedDate": "2024-10-24T17:45:25.000Z"
+  },
+  "AmazonEKSNetworkingPolicy": {
+    "arn": "arn:aws:iam::aws:policy/AmazonEKSNetworkingPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-10-28T22:34:33.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                },
+                "StringLike": {
+                  "aws:RequestTag/eks:kubernetes-cni-node-name": "*"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "eks:eks-cluster-name",
+                    "eks:kubernetes-cni-node-name"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:subnet/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateNetworkInterface"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachNetworkInterface",
+                "ec2:DetachNetworkInterface",
+                "ec2:UnassignPrivateIpAddresses",
+                "ec2:UnassignIpv6Addresses",
+                "ec2:AssignPrivateIpAddresses",
+                "ec2:AssignIpv6Addresses"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-10-28T22:34:33.000Z",
+    "lastUpdatedDate": "2024-10-28T22:34:33.000Z"
   }
 }
