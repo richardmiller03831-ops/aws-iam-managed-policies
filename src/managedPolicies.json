@@ -129452,8 +129452,8 @@
   },
   "AmazonElasticFileSystemFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonElasticFileSystemFullAccess",
-    "latestVersionId": "v9",
-    "versionsCount": 9,
+    "latestVersionId": "v10",
+    "versionsCount": 10,
     "versions": {
       "v1": {
         "createdDate": "2015-05-27T16:22:28.000Z",
@@ -129915,15 +129915,103 @@
             }
           ]
         }
+      },
+      "v10": {
+        "createdDate": "2015-05-27T16:22:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ElasticFileSystemFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarmsForMetric",
+                "cloudwatch:GetMetricData",
+                "ec2:CreateNetworkInterface",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcs",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "elasticfilesystem:CreateFileSystem",
+                "elasticfilesystem:CreateMountTarget",
+                "elasticfilesystem:CreateTags",
+                "elasticfilesystem:CreateAccessPoint",
+                "elasticfilesystem:CreateReplicationConfiguration",
+                "elasticfilesystem:DeleteFileSystem",
+                "elasticfilesystem:DeleteMountTarget",
+                "elasticfilesystem:DeleteTags",
+                "elasticfilesystem:DeleteAccessPoint",
+                "elasticfilesystem:DeleteFileSystemPolicy",
+                "elasticfilesystem:DeleteReplicationConfiguration",
+                "elasticfilesystem:DescribeAccountPreferences",
+                "elasticfilesystem:DescribeBackupPolicy",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:DescribeFileSystemPolicy",
+                "elasticfilesystem:DescribeLifecycleConfiguration",
+                "elasticfilesystem:DescribeMountTargets",
+                "elasticfilesystem:DescribeMountTargetSecurityGroups",
+                "elasticfilesystem:DescribeTags",
+                "elasticfilesystem:DescribeAccessPoints",
+                "elasticfilesystem:DescribeReplicationConfigurations",
+                "elasticfilesystem:ModifyMountTargetSecurityGroups",
+                "elasticfilesystem:PutAccountPreferences",
+                "elasticfilesystem:PutBackupPolicy",
+                "elasticfilesystem:PutLifecycleConfiguration",
+                "elasticfilesystem:PutFileSystemPolicy",
+                "elasticfilesystem:UpdateFileSystem",
+                "elasticfilesystem:UpdateFileSystemProtection",
+                "elasticfilesystem:TagResource",
+                "elasticfilesystem:UntagResource",
+                "elasticfilesystem:ListTagsForResource",
+                "elasticfilesystem:Backup",
+                "elasticfilesystem:Restore",
+                "elasticfilesystem:ReplicationRead",
+                "elasticfilesystem:ReplicationWrite",
+                "kms:DescribeKey",
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateServiceLinkedRoleForEFS",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "elasticfilesystem.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMPassRoleAccessForEFS",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "elasticfilesystem.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-05-27T16:22:28.000Z",
-    "lastUpdatedDate": "2023-11-28T16:53:28.000Z"
+    "lastUpdatedDate": "2024-11-07T19:34:20.000Z"
   },
   "AmazonElasticFileSystemReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonElasticFileSystemReadOnlyAccess",
-    "latestVersionId": "v8",
-    "versionsCount": 8,
+    "latestVersionId": "v9",
+    "versionsCount": 9,
     "versions": {
       "v1": {
         "createdDate": "2015-05-27T16:25:25.000Z",
@@ -130158,10 +130246,47 @@
             }
           ]
         }
+      },
+      "v9": {
+        "createdDate": "2015-05-27T16:25:25.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ElasticFileSystemReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarmsForMetric",
+                "cloudwatch:GetMetricData",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcs",
+                "elasticfilesystem:DescribeAccountPreferences",
+                "elasticfilesystem:DescribeBackupPolicy",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:DescribeFileSystemPolicy",
+                "elasticfilesystem:DescribeLifecycleConfiguration",
+                "elasticfilesystem:DescribeMountTargets",
+                "elasticfilesystem:DescribeMountTargetSecurityGroups",
+                "elasticfilesystem:DescribeTags",
+                "elasticfilesystem:DescribeAccessPoints",
+                "elasticfilesystem:DescribeReplicationConfigurations",
+                "elasticfilesystem:ListTagsForResource",
+                "elasticfilesystem:ReplicationRead",
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-05-27T16:25:25.000Z",
-    "lastUpdatedDate": "2024-08-07T16:59:47.000Z"
+    "lastUpdatedDate": "2024-11-07T19:39:56.000Z"
   },
   "AmazonSSMFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSSMFullAccess",
@@ -313221,8 +313346,8 @@
   },
   "AmazonElasticFileSystemServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonElasticFileSystemServiceRolePolicy",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v2": {
         "createdDate": "2020-07-16T16:48:14.000Z",
@@ -313484,10 +313609,99 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2019-11-05T16:52:41.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "backup-storage:MountCapsule",
+                "ec2:CreateNetworkInterface",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "backup:CreateBackupVault",
+                "backup:PutBackupVaultAccessPolicy"
+              ],
+              "Resource": [
+                "arn:aws:backup:*:*:backup-vault:aws/efs/automatic-backup-vault"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "backup:CreateBackupPlan",
+                "backup:CreateBackupSelection"
+              ],
+              "Resource": [
+                "arn:aws:backup:*:*:backup-plan:*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "backup.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/backup.amazonaws.com/AWSServiceRoleForBackup"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "backup.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:CreateReplicationConfiguration",
+                "elasticfilesystem:DescribeReplicationConfigurations",
+                "elasticfilesystem:DeleteReplicationConfiguration",
+                "elasticfilesystem:ReplicationRead",
+                "elasticfilesystem:ReplicationWrite"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-11-05T16:52:41.000Z",
-    "lastUpdatedDate": "2022-01-10T19:27:33.000Z"
+    "lastUpdatedDate": "2024-11-07T19:19:50.000Z"
   },
   "AWSSavingsPlansReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSSavingsPlansReadOnlyAccess",
@@ -550710,8 +550924,8 @@
   },
   "AWSLicenseManagerUserSubscriptionsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSLicenseManagerUserSubscriptionsServiceRolePolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2022-07-30T01:17:18.000Z",
@@ -550955,10 +551169,137 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2022-07-30T01:17:18.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DSReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ds:DescribeDirectories",
+                "ds:GetAuthorizedApplicationDetails"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SSMReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetInventory",
+                "ssm:GetCommandInvocation",
+                "ssm:ListCommandInvocations",
+                "ssm:DescribeInstanceInformation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2ReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeVpcPeeringConnections"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EC2WritePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:TerminateInstances",
+                "ec2:CreateTags"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:productCode": [
+                    "bz0vcy31ooqlzk5tsash4r1ik",
+                    "d44g89hc0gp9jdzm99rznthpw",
+                    "77yzkpa7kvee1y1tt7wnsdwoc",
+                    "a8jthu9h8pjsn4b8ylvfl6sfr",
+                    "7at6der8hnlov1g347e6tdkde",
+                    "3t0v0vuhvxjzm6m462f9v8iz4",
+                    "4gs2prcp03ojilgkjx8m3ifh7"
+                  ]
+                }
+              },
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ]
+            },
+            {
+              "Sid": "SSMDocumentExecutionPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*::document/AWS-RunPowerShellScript"
+              ]
+            },
+            {
+              "Sid": "SSMInstanceExecutionPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AWSLicenseManager": "UserSubscriptions"
+                }
+              }
+            },
+            {
+              "Sid": "ReadHostedZonePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "route53:GetHostedZone",
+                "route53:ListResourceRecordSets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ReadSecurityGroupRulePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSecurityGroupRules"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Sid": "DescribeSubnetsPermissions",
+              "Action": [
+                "ec2:DescribeSubnets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DescribeNetworkInterfacePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ReadSecretPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:GetSecretValue"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:license-manager-user-*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-07-30T01:17:18.000Z",
-    "lastUpdatedDate": "2022-11-21T19:51:42.000Z"
+    "lastUpdatedDate": "2024-11-08T02:54:26.000Z"
   },
   "AWSTrustedAdvisorPriorityFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSTrustedAdvisorPriorityFullAccess",
@@ -614641,8 +614982,8 @@
   },
   "AmazonEKSComputePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonEKSComputePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-01T21:46:52.000Z",
@@ -614734,9 +615075,100 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-01T21:46:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateFleet",
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*::image/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:subnet/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateFleet",
+                "ec2:RunInstances"
+              ],
+              "Resource": "arn:aws:ec2:*:*:launch-template/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateFleet",
+                "ec2:RunInstances",
+                "ec2:CreateLaunchTemplate"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                },
+                "StringLike": {
+                  "aws:RequestTag/eks:kubernetes-node-class-name": "*",
+                  "aws:RequestTag/eks:kubernetes-node-pool-name": "*"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "eks:eks-cluster-name",
+                    "eks:kubernetes-node-class-name",
+                    "eks:kubernetes-node-pool-name",
+                    "kubernetes.io/cluster/*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateFleet",
+                    "RunInstances",
+                    "CreateLaunchTemplate"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "iam:AddRoleToInstanceProfile",
+              "Resource": "arn:aws:iam::*:instance-profile/eks*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com",
+                    "ec2.amazonaws.com.cn"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-01T21:46:52.000Z",
-    "lastUpdatedDate": "2024-11-01T21:46:52.000Z"
+    "lastUpdatedDate": "2024-11-07T21:21:18.000Z"
   }
 }
