@@ -541886,8 +541886,8 @@
   },
   "AWSIPAMServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSIPAMServiceRolePolicy",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2021-11-30T19:08:11.000Z",
@@ -542049,10 +542049,59 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2021-11-30T19:08:11.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "IPAMDiscoveryDescribeActions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeByoipCidrs",
+                "ec2:DescribeIpv6Pools",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePublicIpv4Pools",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSecurityGroupRules",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpnConnections",
+                "ec2:GetIpamDiscoveredAccounts",
+                "ec2:GetIpamDiscoveredPublicAddresses",
+                "ec2:GetIpamDiscoveredResourceCidrs",
+                "globalaccelerator:ListAccelerators",
+                "globalaccelerator:ListByoipCidrs",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListDelegatedAdministrators",
+                "organizations:ListChildren",
+                "organizations:ListParents",
+                "organizations:DescribeOrganizationalUnit"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchMetricsPublishActions",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/IPAM"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-11-30T19:08:11.000Z",
-    "lastUpdatedDate": "2023-11-08T19:05:45.000Z"
+    "lastUpdatedDate": "2024-11-08T16:29:09.000Z"
   },
   "AWSPrivateNetworksServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSPrivateNetworksServiceRolePolicy",
