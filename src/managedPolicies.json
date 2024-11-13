@@ -157336,8 +157336,8 @@
   },
   "Billing": {
     "arn": "arn:aws:iam::aws:policy/job-function/Billing",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2016-11-10T17:33:18.000Z",
@@ -158077,10 +158077,143 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2016-11-10T17:33:18.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "VisualEditor0",
+              "Effect": "Allow",
+              "Action": [
+                "account:GetAccountInformation",
+                "aws-portal:*Billing",
+                "aws-portal:*PaymentMethods",
+                "aws-portal:*Usage",
+                "billing:GetBillingData",
+                "billing:GetBillingDetails",
+                "billing:GetBillingNotifications",
+                "billing:GetBillingPreferences",
+                "billing:GetContractInformation",
+                "billing:GetCredits",
+                "billing:GetIAMAccessPreference",
+                "billing:GetSellerOfRecord",
+                "billing:ListBillingViews",
+                "billing:PutContractInformation",
+                "billing:RedeemCredits",
+                "billing:UpdateBillingPreferences",
+                "billing:UpdateIAMAccessPreference",
+                "budgets:CreateBudgetAction",
+                "budgets:DeleteBudgetAction",
+                "budgets:DescribeBudgetActionsForBudget",
+                "budgets:DescribeBudgetAction",
+                "budgets:DescribeBudgetActionsForAccount",
+                "budgets:DescribeBudgetActionHistories",
+                "budgets:ExecuteBudgetAction",
+                "budgets:ModifyBudget",
+                "budgets:UpdateBudgetAction",
+                "budgets:ViewBudget",
+                "ce:CreateCostCategoryDefinition",
+                "ce:CreateNotificationSubscription",
+                "ce:CreateReport",
+                "ce:DeleteCostCategoryDefinition",
+                "ce:DeleteNotificationSubscription",
+                "ce:DeleteReport",
+                "ce:DescribeCostCategoryDefinition",
+                "ce:GetCostAndUsage",
+                "ce:ListCostAllocationTags",
+                "ce:ListCostCategoryDefinitions",
+                "ce:ListTagsForResource",
+                "ce:TagResource",
+                "ce:UpdateCostAllocationTagsStatus",
+                "ce:UpdateNotificationSubscription",
+                "ce:UpdatePreferences",
+                "ce:UpdateReport",
+                "ce:UpdateCostCategoryDefinition",
+                "ce:UntagResource",
+                "ce:StartCostAllocationTagBackfill",
+                "ce:ListCostAllocationTagBackfillHistory",
+                "ce:GetTags",
+                "ce:GetDimensionValues",
+                "consolidatedbilling:GetAccountBillingRole",
+                "consolidatedbilling:ListLinkedAccounts",
+                "cur:DeleteReportDefinition",
+                "cur:DescribeReportDefinitions",
+                "cur:GetClassicReport",
+                "cur:GetClassicReportPreferences",
+                "cur:GetUsageReport",
+                "cur:ModifyReportDefinition",
+                "cur:PutClassicReportPreferences",
+                "cur:PutReportDefinition",
+                "cur:ValidateReportDestination",
+                "freetier:GetFreeTierAlertPreference",
+                "freetier:GetFreeTierUsage",
+                "freetier:PutFreeTierAlertPreference",
+                "invoicing:GetInvoiceEmailDeliveryPreferences",
+                "invoicing:GetInvoicePDF",
+                "invoicing:ListInvoiceSummaries",
+                "invoicing:PutInvoiceEmailDeliveryPreferences",
+                "payments:CreateFinancingApplication",
+                "payments:CreatePaymentInstrument",
+                "payments:DeletePaymentInstrument",
+                "payments:GetFinancingApplication",
+                "payments:GetFinancingLine",
+                "payments:GetFinancingLineWithdrawal",
+                "payments:GetFinancingOption",
+                "payments:GetPaymentInstrument",
+                "payments:GetPaymentStatus",
+                "payments:ListFinancingApplications",
+                "payments:ListFinancingLines",
+                "payments:ListFinancingLineWithdrawals",
+                "payments:ListPaymentPreferences",
+                "payments:ListPaymentProgramOptions",
+                "payments:ListPaymentProgramStatus",
+                "payments:ListTagsForResource",
+                "payments:ListPaymentInstruments",
+                "payments:MakePayment",
+                "payments:TagResource",
+                "payments:UntagResource",
+                "payments:UpdateFinancingApplication",
+                "payments:UpdatePaymentInstrument",
+                "payments:UpdatePaymentPreferences",
+                "pricing:DescribeServices",
+                "purchase-orders:AddPurchaseOrder",
+                "purchase-orders:DeletePurchaseOrder",
+                "purchase-orders:GetPurchaseOrder",
+                "purchase-orders:ListPurchaseOrderInvoices",
+                "purchase-orders:ListPurchaseOrders",
+                "purchase-orders:ListTagsForResource",
+                "purchase-orders:ModifyPurchaseOrders",
+                "purchase-orders:TagResource",
+                "purchase-orders:UntagResource",
+                "purchase-orders:UpdatePurchaseOrder",
+                "purchase-orders:UpdatePurchaseOrderStatus",
+                "purchase-orders:ViewPurchaseOrders",
+                "support:CreateCase",
+                "support:AddAttachmentsToSet",
+                "sustainability:GetCarbonFootprintSummary",
+                "tax:BatchPutTaxRegistration",
+                "tax:DeleteTaxRegistration",
+                "tax:GetExemptions",
+                "tax:GetTaxInheritance",
+                "tax:GetTaxInterview",
+                "tax:GetTaxRegistration",
+                "tax:GetTaxRegistrationDocument",
+                "tax:ListTaxRegistrations",
+                "tax:PutTaxInheritance",
+                "tax:PutTaxInterview",
+                "tax:PutTaxRegistration",
+                "tax:UpdateExemptions"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2016-11-10T17:33:18.000Z",
-    "lastUpdatedDate": "2024-05-23T23:26:02.000Z"
+    "lastUpdatedDate": "2024-11-12T18:12:19.000Z"
   },
   "IAMUserChangePassword": {
     "arn": "arn:aws:iam::aws:policy/IAMUserChangePassword",
@@ -346897,8 +347030,8 @@
   },
   "AWSThinkboxDeadlineResourceTrackerAdminPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSThinkboxDeadlineResourceTrackerAdminPolicy",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2020-05-27T19:29:09.000Z",
@@ -348542,10 +348675,264 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2020-05-27T19:29:09.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker1",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DeleteScalingPolicy",
+                "application-autoscaling:DeregisterScalableTarget",
+                "application-autoscaling:DescribeScalableTargets",
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-autoscaling:PutScalingPolicy",
+                "application-autoscaling:RegisterScalableTarget"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker2",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:ListStacks"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker3",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:DeleteStack",
+                "cloudformation:UpdateStack",
+                "cloudformation:DescribeStacks",
+                "cloudformation:UpdateTerminationProtection",
+                "cloudformation:TagResource",
+                "cloudformation:UntagResource"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/DeadlineResourceTracker*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker4",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:CreateTable",
+                "dynamodb:DeleteTable",
+                "dynamodb:DescribeTable",
+                "dynamodb:ListTagsOfResource",
+                "dynamodb:TagResource",
+                "dynamodb:UntagResource"
+              ],
+              "Resource": [
+                "arn:aws:dynamodb:*:*:table/DeadlineEC2ComputeNodeHealth*",
+                "arn:aws:dynamodb:*:*:table/DeadlineEC2ComputeNodeInfo*",
+                "arn:aws:dynamodb:*:*:table/DeadlineFleetHealth*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker5",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:BatchWriteItem",
+                "dynamodb:Scan"
+              ],
+              "Resource": [
+                "arn:aws:dynamodb:*:*:table/DeadlineFleetHealth*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker6",
+              "Effect": "Allow",
+              "Action": [
+                "events:DeleteRule",
+                "events:DescribeRule",
+                "events:PutRule",
+                "events:PutTargets",
+                "events:RemoveTargets"
+              ],
+              "Resource": [
+                "arn:aws:events:*:*:rule/DeadlineResourceTracker*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker7",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:ListAttachedRolePolicies"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/DeadlineResourceTracker*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker8",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetUser"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker9",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "dynamodb.application-autoscaling.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker10",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/DeadlineResourceTrackerAccess*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "lambda.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker11",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/dynamodb.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_DynamoDBTable"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "application-autoscaling.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker12",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:GetEventSourceMapping"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker13",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:CreateEventSourceMapping",
+                "lambda:DeleteEventSourceMapping"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ArnLike": {
+                  "lambda:FunctionArn": [
+                    "arn:aws:lambda:*:*:function:DeadlineResourceTracker*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker14",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:AddPermission",
+                "lambda:RemovePermission"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:DeadlineResourceTracker*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "lambda:Principal": "events.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker15",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:CreateFunction",
+                "lambda:DeleteFunction",
+                "lambda:DeleteFunctionConcurrency",
+                "lambda:GetFunction",
+                "lambda:GetFunctionConfiguration",
+                "lambda:ListTags",
+                "lambda:PutFunctionConcurrency",
+                "lambda:TagResource",
+                "lambda:UntagResource",
+                "lambda:UpdateFunctionCode",
+                "lambda:UpdateFunctionConfiguration"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:DeadlineResourceTracker*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker16",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*/deadline_aws_resource_tracker-*.zip",
+                "arn:aws:s3:::*/DeadlineAWSResourceTrackerTemplate-*.yaml"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxDeadlineResourceTracker17",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:CreateQueue",
+                "sqs:DeleteQueue",
+                "sqs:GetQueueAttributes",
+                "sqs:ListQueueTags",
+                "sqs:TagQueue",
+                "sqs:UntagQueue"
+              ],
+              "Resource": [
+                "arn:aws:sqs:*:*:DeadlineAWSComputeNodeState*",
+                "arn:aws:sqs:*:*:DeadlineResourceTracker*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-05-27T19:29:09.000Z",
-    "lastUpdatedDate": "2024-04-12T20:55:58.000Z"
+    "lastUpdatedDate": "2024-11-12T19:29:09.000Z"
   },
   "AWSThinkboxDeadlineSpotEventPluginWorkerPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSThinkboxDeadlineSpotEventPluginWorkerPolicy",
@@ -348783,8 +349170,8 @@
   },
   "AWSThinkboxAWSPortalAdminPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSThinkboxAWSPortalAdminPolicy",
-    "latestVersionId": "v8",
-    "versionsCount": 8,
+    "latestVersionId": "v9",
+    "versionsCount": 9,
     "versions": {
       "v1": {
         "createdDate": "2020-05-27T19:41:02.000Z",
@@ -351924,10 +352311,438 @@
             }
           ]
         }
+      },
+      "v9": {
+        "createdDate": "2020-05-27T19:41:02.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSThinkboxAWSPortal1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachInternetGateway",
+                "ec2:AssociateAddress",
+                "ec2:AssociateRouteTable",
+                "ec2:AllocateAddress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:CreateFleet",
+                "ec2:CreateLaunchTemplate",
+                "ec2:CreateInternetGateway",
+                "ec2:CreateNatGateway",
+                "ec2:CreatePlacementGroup",
+                "ec2:CreateRoute",
+                "ec2:CreateRouteTable",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateSubnet",
+                "ec2:CreateVpc",
+                "ec2:CreateVpcEndpoint",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeFleets",
+                "ec2:DescribeFleetHistory",
+                "ec2:DescribeFleetInstances",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeTags",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeRegions",
+                "ec2:DescribeSpotFleetRequestHistory",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSpotFleetInstances",
+                "ec2:DescribeSpotFleetRequests",
+                "ec2:DescribeSpotPriceHistory",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:GetConsoleOutput",
+                "ec2:ImportKeyPair",
+                "ec2:ReleaseAddress",
+                "ec2:RequestSpotFleet",
+                "ec2:CancelSpotFleetRequests",
+                "ec2:DisassociateAddress",
+                "ec2:DeleteFleets",
+                "ec2:DeleteLaunchTemplate",
+                "ec2:DeleteVpc",
+                "ec2:DeletePlacementGroup",
+                "ec2:DeleteVpcEndpoints",
+                "ec2:DeleteInternetGateway",
+                "ec2:DeleteSecurityGroup",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:DeleteRoute",
+                "ec2:DeleteRouteTable",
+                "ec2:DisassociateRouteTable",
+                "ec2:DeleteSubnet",
+                "ec2:DeleteNatGateway",
+                "ec2:DetachInternetGateway",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:ModifyFleet",
+                "ec2:ModifySpotFleetRequest",
+                "ec2:ModifyVpcAttribute"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal2",
+              "Effect": "Allow",
+              "Action": "ec2:RunInstances",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:key-pair/*",
+                "arn:aws:ec2:*::snapshot/*",
+                "arn:aws:ec2:*:*:launch-template/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:placement-group/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*::image/*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal3",
+              "Effect": "Allow",
+              "Action": "ec2:RunInstances",
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "ArnLike": {
+                  "ec2:InstanceProfile": "arn:aws:iam::*:instance-profile/AWSPortal*"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal4",
+              "Effect": "Allow",
+              "Action": "ec2:TerminateInstances",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/aws:cloudformation:logical-id": "ReverseForwarder"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal5",
+              "Effect": "Allow",
+              "Action": "ec2:TerminateInstances",
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "ec2:ResourceTag/aws:ec2spot:fleet-request-id": false
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal6",
+              "Effect": "Allow",
+              "Action": "ec2:TerminateInstances",
+              "Resource": "*",
+              "Condition": {
+                "ArnLike": {
+                  "ec2:PlacementGroup": "arn:aws:ec2:*:*:placement-group/*DeadlinePlacementGroup*"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal7",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "ArnLike": {
+                  "ec2:PlacementGroup": "arn:aws:ec2:*:*:placement-group/*DeadlinePlacementGroup*"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal8",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:CreateAction": "RunInstances"
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal9",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:internet-gateway/*",
+                "arn:aws:ec2:*:*:route-table/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:natgateway/*",
+                "arn:aws:ec2:*:*:elastic-ip/*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal10",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetUser"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal11",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetInstanceProfile"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:instance-profile/AWSPortal*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal12",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetPolicy",
+                "iam:ListEntitiesForPolicy",
+                "iam:ListPolicyVersions"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:policy/AWSPortal*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal13",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:GetRolePolicy"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/AWSPortal*",
+                "arn:aws:iam::*:role/DeadlineSpot*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal14",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/AWSPortal*",
+                "arn:aws:iam::*:role/DeadlineSpot*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com",
+                    "ec2fleet.amazonaws.com",
+                    "spot.amazonaws.com",
+                    "spotfleet.amazonaws.com",
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal15",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "ec2fleet.amazonaws.com",
+                    "spot.amazonaws.com",
+                    "spotfleet.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal16",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:GetBucketLocation",
+                "s3:GetBucketLogging",
+                "s3:GetBucketVersioning",
+                "s3:PutBucketAcl",
+                "s3:PutBucketCORS",
+                "s3:PutBucketVersioning",
+                "s3:GetBucketAcl",
+                "s3:GetObject",
+                "s3:PutBucketLogging",
+                "s3:PutBucketTagging",
+                "s3:PutObject",
+                "s3:ListBucket",
+                "s3:ListBucketVersions",
+                "s3:PutEncryptionConfiguration",
+                "s3:PutLifecycleConfiguration",
+                "s3:DeleteBucket",
+                "s3:DeleteObject",
+                "s3:DeleteBucketPolicy",
+                "s3:DeleteObjectVersion"
+              ],
+              "Resource": [
+                "arn:aws:s3::*:awsportal*",
+                "arn:aws:s3::*:stack*",
+                "arn:aws:s3::*:aws-portal-cache*",
+                "arn:aws:s3::*:logs-for-aws-portal-cache*",
+                "arn:aws:s3::*:logs-for-stack*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal17",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutBucketPolicy"
+              ],
+              "Resource": [
+                "arn:aws:s3::*:logs-for-aws-portal-cache*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal18",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutBucketOwnershipControls"
+              ],
+              "Resource": [
+                "arn:aws:s3::*:logs-for-stack*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal19",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal20",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:Scan"
+              ],
+              "Resource": "arn:aws:dynamodb:*:*:table/DeadlineFleetHealth*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal21",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:DescribeStackEvents",
+                "cloudformation:DescribeStackResources",
+                "cloudformation:DeleteStack",
+                "cloudformation:DeleteChangeSet",
+                "cloudformation:ListStackResources",
+                "cloudformation:CreateChangeSet",
+                "cloudformation:DescribeChangeSet",
+                "cloudformation:ExecuteChangeSet",
+                "cloudformation:UpdateTerminationProtection",
+                "cloudformation:TagResource",
+                "cloudformation:UntagResource"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/stack*/*",
+                "arn:aws:cloudformation:*:*:stack/Deadline*/*"
+              ]
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal22",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:EstimateTemplateCost",
+                "cloudformation:DescribeStacks",
+                "cloudformation:ListStacks"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal23",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogStreams",
+                "logs:GetLogEvents",
+                "logs:PutRetentionPolicy",
+                "logs:DeleteRetentionPolicy"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/thinkbox*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal24",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogGroups",
+                "logs:CreateLogGroup"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal25",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Encrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "s3.*.amazonaws.com",
+                    "secretsmanager.*.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal26",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "secretsmanager:Name": [
+                    "rcs-tls-pw*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSThinkboxAWSPortal27",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:UpdateSecret",
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:rcs-tls-pw*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-05-27T19:41:02.000Z",
-    "lastUpdatedDate": "2024-04-12T20:07:12.000Z"
+    "lastUpdatedDate": "2024-11-12T19:22:36.000Z"
   },
   "AWSBackupServiceLinkedRolePolicyForBackup": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSBackupServiceLinkedRolePolicyForBackup",
@@ -368271,8 +369086,8 @@
   },
   "AWSBillingReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2020-08-27T20:08:51.000Z",
@@ -368614,10 +369429,83 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2020-08-27T20:08:51.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "VisualEditor0",
+              "Effect": "Allow",
+              "Action": [
+                "account:GetAccountInformation",
+                "aws-portal:ViewBilling",
+                "billing:GetBillingData",
+                "billing:GetBillingDetails",
+                "billing:GetBillingNotifications",
+                "billing:GetBillingPreferences",
+                "billing:GetCredits",
+                "billing:GetContractInformation",
+                "billing:GetIAMAccessPreference",
+                "billing:GetSellerOfRecord",
+                "billing:ListBillingViews",
+                "budgets:ViewBudget",
+                "budgets:DescribeBudgetActionsForBudget",
+                "budgets:DescribeBudgetAction",
+                "budgets:DescribeBudgetActionsForAccount",
+                "budgets:DescribeBudgetActionHistories",
+                "ce:DescribeCostCategoryDefinition",
+                "ce:GetCostAndUsage",
+                "ce:ListCostCategoryDefinitions",
+                "ce:ListTagsForResource",
+                "ce:ListCostAllocationTags",
+                "ce:ListCostAllocationTagBackfillHistory",
+                "ce:GetTags",
+                "ce:GetDimensionValues",
+                "consolidatedbilling:ListLinkedAccounts",
+                "consolidatedbilling:GetAccountBillingRole",
+                "cur:GetClassicReport",
+                "cur:GetClassicReportPreferences",
+                "cur:GetUsageReport",
+                "cur:DescribeReportDefinitions",
+                "freetier:GetFreeTierAlertPreference",
+                "freetier:GetFreeTierUsage",
+                "invoicing:GetInvoiceEmailDeliveryPreferences",
+                "invoicing:GetInvoicePDF",
+                "invoicing:ListInvoiceSummaries",
+                "payments:GetFinancingApplication",
+                "payments:GetFinancingLine",
+                "payments:GetFinancingLineWithdrawal",
+                "payments:GetFinancingOption",
+                "payments:GetPaymentInstrument",
+                "payments:GetPaymentStatus",
+                "payments:ListFinancingApplications",
+                "payments:ListFinancingLines",
+                "payments:ListFinancingLineWithdrawals",
+                "payments:ListPaymentInstruments",
+                "payments:ListPaymentPreferences",
+                "payments:ListPaymentProgramOptions",
+                "payments:ListPaymentProgramStatus",
+                "payments:ListTagsForResource",
+                "purchase-orders:GetPurchaseOrder",
+                "purchase-orders:ViewPurchaseOrders",
+                "purchase-orders:ListPurchaseOrderInvoices",
+                "purchase-orders:ListPurchaseOrders",
+                "purchase-orders:ListTagsForResource",
+                "sustainability:GetCarbonFootprintSummary",
+                "tax:GetTaxRegistrationDocument",
+                "tax:GetTaxInheritance",
+                "tax:ListTaxRegistrations"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-08-27T20:08:51.000Z",
-    "lastUpdatedDate": "2024-05-23T23:23:30.000Z"
+    "lastUpdatedDate": "2024-11-12T18:16:52.000Z"
   },
   "ElementalActivationsReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/ElementalActivationsReadOnlyAccess",
@@ -592820,8 +593708,8 @@
   },
   "AmazonConnectSynchronizationServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonConnectSynchronizationServiceRolePolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2023-10-27T22:38:25.000Z",
@@ -593105,10 +593993,86 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2023-10-27T22:38:25.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowConnectActions",
+              "Effect": "Allow",
+              "Action": [
+                "connect:Create*",
+                "connect:Update*",
+                "connect:Delete*",
+                "connect:Describe*",
+                "connect:List*",
+                "connect:Search*",
+                "connect:Associate*",
+                "connect:Disassociate*",
+                "connect:Get*",
+                "connect:BatchGet*",
+                "connect:TagResource",
+                "connect:UntagResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DisallowedConnectActions",
+              "Effect": "Deny",
+              "Action": [
+                "connect:Start*",
+                "connect:Stop*",
+                "connect:Resume*",
+                "connect:Suspend*",
+                "connect:*Contact",
+                "connect:SearchContacts",
+                "connect:*ContactAttributes*",
+                "connect:*RealtimeContact*",
+                "connect:*AnalyticsData*",
+                "connect:*MetricData*",
+                "connect:*UserData*",
+                "connect:*ContactEvaluation",
+                "connect:*AttachedFile*",
+                "connect:UpdateContactSchedule",
+                "connect:UpdateContactRoutingData",
+                "connect:ListContactReferences",
+                "connect:CreateParticipant",
+                "connect:CreatePersistentContactAssociation",
+                "connect:CreateInstance",
+                "connect:DeleteInstance",
+                "connect:ListInstances",
+                "connect:ReplicateInstance",
+                "connect:GetFederationToken",
+                "connect:ClaimPhoneNumber",
+                "connect:ImportPhoneNumber",
+                "connect:ReleasePhoneNumber",
+                "connect:SearchAvailablePhoneNumbers",
+                "connect:CreateTrafficDistributionGroup",
+                "connect:DeleteTrafficDistributionGroup",
+                "connect:GetTrafficDistribution",
+                "connect:UpdateTrafficDistribution"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowPutMetricsForConnectNamespace",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/Connect"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-10-27T22:38:25.000Z",
-    "lastUpdatedDate": "2024-09-25T16:49:38.000Z"
+    "lastUpdatedDate": "2024-11-12T22:22:17.000Z"
   },
   "AmazonSageMakerCanvasDataPrepFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerCanvasDataPrepFullAccess",
@@ -615219,5 +616183,223 @@
     },
     "createdDate": "2024-11-01T21:46:52.000Z",
     "lastUpdatedDate": "2024-11-07T21:21:18.000Z"
+  },
+  "GameLiftContainerFleetPolicy": {
+    "arn": "arn:aws:iam::aws:policy/GameLiftContainerFleetPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-11-12T19:28:49.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "WriteGameSessionLogsToLogStream",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:PutRetentionPolicy"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:gamelift-*:log-stream:*"
+            },
+            {
+              "Sid": "CreateLogGroupToStoreGameSessionLogs",
+              "Effect": "Allow",
+              "Action": "logs:CreateLogGroup",
+              "Resource": "arn:aws:logs:*:*:log-group:gamelift-*"
+            },
+            {
+              "Sid": "WriteGameSessionLogsToS3Bucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::gamelift-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "s3:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RetrieveComputeAuthToken",
+              "Effect": "Allow",
+              "Action": [
+                "gamelift:GetComputeAuthToken"
+              ],
+              "Resource": [
+                "arn:aws:gamelift:*:*:containerfleet/*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-11-12T19:28:49.000Z",
+    "lastUpdatedDate": "2024-11-12T19:28:49.000Z"
+  },
+  "AmazonDataZoneBedrockModelManagementPolicy": {
+    "arn": "arn:aws:iam::aws:policy/service-role/AmazonDataZoneBedrockModelManagementPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-11-12T22:14:20.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ManageApplicationInferenceProfile",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:CreateInferenceProfile",
+                "bedrock:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonDataZoneProject"
+                  ]
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:RequestTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "DeleteApplicationInferenceProfile",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:DeleteInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "CreateApplicationInferenceProfileUsingFoundationModels",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:CreateInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*::foundation-model/*"
+              ]
+            },
+            {
+              "Sid": "CreateApplicationInferenceProfileUsingBedrockModels",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:CreateInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:inference-profile/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-11-12T22:14:20.000Z",
+    "lastUpdatedDate": "2024-11-12T22:14:20.000Z"
+  },
+  "AmazonDataZoneBedrockModelConsumptionPolicy": {
+    "arn": "arn:aws:iam::aws:policy/service-role/AmazonDataZoneBedrockModelConsumptionPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-11-12T22:15:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "InvokeDomainInferenceProfiles",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+              ],
+              "Resource": "arn:aws:bedrock:*:*:application-inference-profile/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneDomain": "${datazone:domainId}",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "true"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-11-12T22:15:08.000Z",
+    "lastUpdatedDate": "2024-11-12T22:15:08.000Z"
+  },
+  "CloudWatchInternetMonitorReadOnlyAccess": {
+    "arn": "arn:aws:iam::aws:policy/CloudWatchInternetMonitorReadOnlyAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-11-12T23:11:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReadOnlyActions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData",
+                "internetmonitor:GetHealthEvent",
+                "internetmonitor:GetInternetEvent",
+                "internetmonitor:GetMonitor",
+                "internetmonitor:GetQueryResults",
+                "internetmonitor:GetQueryStatus",
+                "internetmonitor:ListHealthEvents",
+                "internetmonitor:ListInternetEvents",
+                "internetmonitor:ListMonitors",
+                "internetmonitor:ListTagsForResource",
+                "internetmonitor:StartQuery",
+                "internetmonitor:StopQuery",
+                "logs:DescribeLogGroups",
+                "logs:GetQueryResults",
+                "logs:StartQuery",
+                "logs:StopQuery"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-11-12T23:11:17.000Z",
+    "lastUpdatedDate": "2024-11-12T23:11:17.000Z"
   }
 }
