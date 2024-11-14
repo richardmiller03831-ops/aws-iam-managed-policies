@@ -509972,8 +509972,8 @@
   },
   "AWSKeyManagementServiceMultiRegionKeysServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSKeyManagementServiceMultiRegionKeysServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2021-06-16T15:37:37.000Z",
@@ -509989,10 +509989,26 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2021-06-16T15:37:37.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "KMSSynchronizeMultiRegionKey",
+              "Effect": "Allow",
+              "Action": [
+                "kms:SynchronizeMultiRegionKey"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-06-16T15:37:37.000Z",
-    "lastUpdatedDate": "2021-06-16T15:37:37.000Z"
+    "lastUpdatedDate": "2024-11-13T22:53:54.000Z"
   },
   "AWSSSMOpsInsightsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSSSMOpsInsightsServiceRolePolicy",
@@ -600246,8 +600262,8 @@
   },
   "AmazonQFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonQFullAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2023-11-28T16:00:24.000Z",
@@ -600377,10 +600393,79 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2023-11-28T16:00:24.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowAmazonQFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "q:StartConversation",
+                "q:SendMessage",
+                "q:GetConversation",
+                "q:ListConversations",
+                "q:PassRequest",
+                "q:StartTroubleshootingAnalysis",
+                "q:GetTroubleshootingResults",
+                "q:StartTroubleshootingResolutionExplanation",
+                "q:UpdateTroubleshootingCommandResult",
+                "q:GetIdentityMetadata",
+                "q:CreateAssignment",
+                "q:DeleteAssignment",
+                "q:GenerateCodeFromCommands",
+                "q:CreatePlugin",
+                "q:DeletePlugin",
+                "q:GetPlugin",
+                "q:UsePlugin",
+                "q:ListPlugins",
+                "q:ListPluginProviders",
+                "q:ListTagsForResource",
+                "q:UntagResource",
+                "q:TagResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowCloudControlReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:GetResource",
+                "cloudformation:ListResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSetTrustedIdentity",
+              "Effect": "Allow",
+              "Action": [
+                "sts:SetContext"
+              ],
+              "Resource": "arn:aws:sts::*:self"
+            },
+            {
+              "Sid": "AllowPassRoleToAmazonQ",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "q.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-28T16:00:24.000Z",
-    "lastUpdatedDate": "2024-10-28T20:01:31.000Z"
+    "lastUpdatedDate": "2024-11-13T21:51:39.000Z"
   },
   "AWSServiceRoleForNeptuneGraphPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForNeptuneGraphPolicy",
@@ -613414,8 +613499,8 @@
   },
   "AmazonQDeveloperAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonQDeveloperAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2024-07-09T08:35:15.000Z",
@@ -613501,10 +613586,54 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2024-07-09T08:35:15.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowAmazonQDeveloperAccess",
+              "Effect": "Allow",
+              "Action": [
+                "q:StartConversation",
+                "q:SendMessage",
+                "q:GetConversation",
+                "q:ListConversations",
+                "q:PassRequest",
+                "q:StartTroubleshootingAnalysis",
+                "q:StartTroubleshootingResolutionExplanation",
+                "q:GetTroubleshootingResults",
+                "q:UpdateTroubleshootingCommandResult",
+                "q:GetIdentityMetaData",
+                "q:GenerateCodeFromCommands",
+                "q:UsePlugin"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowCloudControlReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:GetResource",
+                "cloudformation:ListResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSetTrustedIdentity",
+              "Effect": "Allow",
+              "Action": [
+                "sts:SetContext"
+              ],
+              "Resource": "arn:aws:sts::*:self"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-07-09T08:35:15.000Z",
-    "lastUpdatedDate": "2024-10-28T20:02:12.000Z"
+    "lastUpdatedDate": "2024-11-13T21:30:27.000Z"
   },
   "AppStudioServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AppStudioServiceRolePolicy",
@@ -616401,5 +616530,45 @@
     },
     "createdDate": "2024-11-12T23:11:17.000Z",
     "lastUpdatedDate": "2024-11-12T23:11:17.000Z"
+  },
+  "AmazonODBServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonODBServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-11-13T18:21:41.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatch",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/ODB"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "EC2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAvailabilityZones"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-11-13T18:21:41.000Z",
+    "lastUpdatedDate": "2024-11-13T18:21:41.000Z"
   }
 }
