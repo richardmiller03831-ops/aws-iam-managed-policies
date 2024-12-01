@@ -671827,5 +671827,38 @@
     },
     "createdDate": "2024-11-28T00:06:07.000Z",
     "lastUpdatedDate": "2024-11-28T00:06:07.000Z"
+  },
+  "DeclarativePoliciesEC2Report": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/DeclarativePoliciesEC2Report",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-11-30T13:21:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DeclarativePoliciesEC2Report",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeRegions",
+                "ec2:GetSerialConsoleAccessStatus",
+                "ec2:GetInstanceMetadataDefaults",
+                "ec2:GetImageBlockPublicAccessState",
+                "ec2:GetSnapshotBlockPublicAccessState",
+                "ec2:GetAllowedImagesSettings",
+                "ec2:DescribeVpcBlockPublicAccessOptions"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-11-30T13:21:06.000Z",
+    "lastUpdatedDate": "2024-11-30T13:21:06.000Z"
   }
 }
