@@ -319297,8 +319297,8 @@
   },
   "AWSLakeFormationDataAdmin": {
     "arn": "arn:aws:iam::aws:policy/AWSLakeFormationDataAdmin",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2019-08-08T17:33:44.000Z",
@@ -319460,10 +319460,69 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2019-08-08T17:33:44.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSLakeFormationDataAdminAllow",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:*",
+                "cloudtrail:DescribeTrails",
+                "cloudtrail:LookupEvents",
+                "glue:CreateCatalog",
+                "glue:UpdateCatalog",
+                "glue:DeleteCatalog",
+                "glue:GetCatalog",
+                "glue:GetCatalogs",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:CreateDatabase",
+                "glue:UpdateDatabase",
+                "glue:DeleteDatabase",
+                "glue:GetConnections",
+                "glue:SearchTables",
+                "glue:GetTable",
+                "glue:CreateTable",
+                "glue:UpdateTable",
+                "glue:DeleteTable",
+                "glue:GetTableVersions",
+                "glue:GetPartitions",
+                "glue:GetTables",
+                "glue:ListWorkflows",
+                "glue:BatchGetWorkflows",
+                "glue:DeleteWorkflow",
+                "glue:GetWorkflowRuns",
+                "glue:StartWorkflowRun",
+                "glue:GetWorkflow",
+                "s3:ListBucket",
+                "s3:GetBucketLocation",
+                "s3:ListAllMyBuckets",
+                "s3:GetBucketAcl",
+                "iam:ListUsers",
+                "iam:ListRoles",
+                "iam:GetRole",
+                "iam:GetRolePolicy"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSLakeFormationDataAdminDeny",
+              "Effect": "Deny",
+              "Action": [
+                "lakeformation:PutDataLakeSettings"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-08-08T17:33:44.000Z",
-    "lastUpdatedDate": "2024-03-22T18:27:42.000Z"
+    "lastUpdatedDate": "2024-12-03T15:06:06.000Z"
   },
   "AWSIQContractServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSIQContractServiceRolePolicy",
@@ -603113,8 +603172,8 @@
   },
   "AmazonDataZoneDomainExecutionRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonDataZoneDomainExecutionRolePolicy",
-    "latestVersionId": "v9",
-    "versionsCount": 9,
+    "latestVersionId": "v10",
+    "versionsCount": 10,
     "versions": {
       "v1": {
         "createdDate": "2023-09-27T21:55:08.000Z",
@@ -604253,10 +604312,163 @@
             }
           ]
         }
+      },
+      "v10": {
+        "createdDate": "2023-09-27T21:55:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DomainExecutionRoleStatement",
+              "Effect": "Allow",
+              "Action": [
+                "datazone:AcceptPredictions",
+                "datazone:AcceptSubscriptionRequest",
+                "datazone:AddEntityOwner",
+                "datazone:AddPolicyGrant",
+                "datazone:CancelMetadataGenerationRun",
+                "datazone:CancelSubscription",
+                "datazone:CreateAsset",
+                "datazone:CreateAssetFilter",
+                "datazone:CreateAssetRevision",
+                "datazone:CreateAssetType",
+                "datazone:CreateDataProduct",
+                "datazone:CreateDataProductRevision",
+                "datazone:CreateDataSource",
+                "datazone:CreateDomainUnit",
+                "datazone:CreateEnvironment",
+                "datazone:CreateEnvironmentBlueprint",
+                "datazone:CreateEnvironmentProfile",
+                "datazone:CreateFormType",
+                "datazone:CreateGlossary",
+                "datazone:CreateGlossaryTerm",
+                "datazone:CreateListingChangeSet",
+                "datazone:CreateProject",
+                "datazone:CreateProjectMembership",
+                "datazone:CreateRule",
+                "datazone:CreateSubscriptionGrant",
+                "datazone:CreateSubscriptionRequest",
+                "datazone:DeleteAsset",
+                "datazone:DeleteAssetFilter",
+                "datazone:DeleteAssetType",
+                "datazone:DeleteDataProduct",
+                "datazone:DeleteDataSource",
+                "datazone:DeleteDomainUnit",
+                "datazone:DeleteEnvironment",
+                "datazone:DeleteEnvironmentBlueprint",
+                "datazone:DeleteEnvironmentProfile",
+                "datazone:DeleteFormType",
+                "datazone:DeleteGlossary",
+                "datazone:DeleteGlossaryTerm",
+                "datazone:DeleteListing",
+                "datazone:DeleteProject",
+                "datazone:DeleteProjectMembership",
+                "datazone:DeleteRule",
+                "datazone:DeleteSubscriptionGrant",
+                "datazone:DeleteSubscriptionRequest",
+                "datazone:DeleteSubscriptionTarget",
+                "datazone:DeleteTimeSeriesDataPoints",
+                "datazone:GetAsset",
+                "datazone:GetAssetFilter",
+                "datazone:GetAssetType",
+                "datazone:GetDataProduct",
+                "datazone:GetDataSource",
+                "datazone:GetDataSourceRun",
+                "datazone:GetDomain",
+                "datazone:GetDomainUnit",
+                "datazone:GetEnvironment",
+                "datazone:GetEnvironmentAction",
+                "datazone:GetEnvironmentActionLink",
+                "datazone:GetEnvironmentBlueprint",
+                "datazone:GetEnvironmentBlueprintConfiguration",
+                "datazone:GetEnvironmentCredentials",
+                "datazone:GetEnvironmentProfile",
+                "datazone:GetFormType",
+                "datazone:GetGlossary",
+                "datazone:GetGlossaryTerm",
+                "datazone:GetGroupProfile",
+                "datazone:GetLineageNode",
+                "datazone:GetListing",
+                "datazone:GetMetadataGenerationRun",
+                "datazone:GetProject",
+                "datazone:GetRule",
+                "datazone:GetSubscription",
+                "datazone:GetSubscriptionEligibility",
+                "datazone:GetSubscriptionGrant",
+                "datazone:GetSubscriptionRequestDetails",
+                "datazone:GetSubscriptionTarget",
+                "datazone:GetTimeSeriesDataPoint",
+                "datazone:GetUserProfile",
+                "datazone:ListAccountEnvironments",
+                "datazone:ListAssetFilters",
+                "datazone:ListAssetRevisions",
+                "datazone:ListDataProductRevisions",
+                "datazone:ListDataSourceRunActivities",
+                "datazone:ListDataSourceRuns",
+                "datazone:ListDataSources",
+                "datazone:ListDomainUnitsForParent",
+                "datazone:ListEntityOwners",
+                "datazone:ListEnvironmentActions",
+                "datazone:ListEnvironmentBlueprintConfigurationSummaries",
+                "datazone:ListEnvironmentBlueprintConfigurations",
+                "datazone:ListEnvironmentBlueprints",
+                "datazone:ListEnvironmentProfiles",
+                "datazone:ListEnvironments",
+                "datazone:ListGroupsForUser",
+                "datazone:ListLineageNodeHistory",
+                "datazone:ListMetadataGenerationRuns",
+                "datazone:ListNotifications",
+                "datazone:ListPolicyGrants",
+                "datazone:ListProjectMemberships",
+                "datazone:ListProjects",
+                "datazone:ListRules",
+                "datazone:ListSubscriptionGrants",
+                "datazone:ListSubscriptionRequests",
+                "datazone:ListSubscriptionTargets",
+                "datazone:ListSubscriptions",
+                "datazone:ListTimeSeriesDataPoints",
+                "datazone:ListWarehouseMetadata",
+                "datazone:RejectPredictions",
+                "datazone:RejectSubscriptionRequest",
+                "datazone:RemoveEntityOwner",
+                "datazone:RemovePolicyGrant",
+                "datazone:RevokeSubscription",
+                "datazone:Search",
+                "datazone:SearchGroupProfiles",
+                "datazone:SearchListings",
+                "datazone:SearchRules",
+                "datazone:SearchTypes",
+                "datazone:SearchUserProfiles",
+                "datazone:StartDataSourceRun",
+                "datazone:StartMetadataGenerationRun",
+                "datazone:UpdateAssetFilter",
+                "datazone:UpdateDataSource",
+                "datazone:UpdateDomainUnit",
+                "datazone:UpdateEnvironment",
+                "datazone:UpdateEnvironmentBlueprint",
+                "datazone:UpdateEnvironmentDeploymentStatus",
+                "datazone:UpdateEnvironmentProfile",
+                "datazone:UpdateGlossary",
+                "datazone:UpdateGlossaryTerm",
+                "datazone:UpdateProject",
+                "datazone:UpdateRule",
+                "datazone:UpdateSubscriptionGrantStatus",
+                "datazone:UpdateSubscriptionRequest"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RAMResourceShareStatement",
+              "Effect": "Allow",
+              "Action": "ram:GetResourceShareAssociations",
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-09-27T21:55:08.000Z",
-    "lastUpdatedDate": "2024-11-19T18:51:47.000Z"
+    "lastUpdatedDate": "2024-12-03T14:06:07.000Z"
   },
   "AWSS3OnOutpostsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSS3OnOutpostsServiceRolePolicy",
@@ -674634,5 +674846,259 @@
     },
     "createdDate": "2024-12-02T23:51:07.000Z",
     "lastUpdatedDate": "2024-12-02T23:51:07.000Z"
+  },
+  "AuroraDsqlServiceLinkedRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AuroraDsqlServiceLinkedRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-12-03T15:06:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/AuroraDSQL",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-12-03T15:06:07.000Z",
+    "lastUpdatedDate": "2024-12-03T15:06:07.000Z"
+  },
+  "AmazonS3TablesReadOnlyAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonS3TablesReadOnlyAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-12-03T15:21:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3tables:Get*",
+                "s3tables:List*"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-12-03T15:21:06.000Z",
+    "lastUpdatedDate": "2024-12-03T15:21:06.000Z"
+  },
+  "AmazonAuroraDSQLReadOnlyAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonAuroraDSQLReadOnlyAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-12-03T15:21:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DsqlReadOnlyPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "dsql:GetCluster",
+                "dsql:ListClusters",
+                "dsql:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RelatedServicesPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-12-03T15:21:07.000Z",
+    "lastUpdatedDate": "2024-12-03T15:21:07.000Z"
+  },
+  "AmazonS3TablesFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonS3TablesFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-12-03T15:21:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3tables:*"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-12-03T15:21:07.000Z",
+    "lastUpdatedDate": "2024-12-03T15:21:07.000Z"
+  },
+  "QBusinessQuicksightPluginPolicy": {
+    "arn": "arn:aws:iam::aws:policy/QBusinessQuicksightPluginPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-12-03T15:36:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "QBusinessToQuickSightPredictQAResultsInvocation",
+              "Effect": "Allow",
+              "Action": [
+                "quicksight:PredictQAResults"
+              ],
+              "Resource": [
+                "arn:aws:quicksight:*:*:topic/*",
+                "arn:aws:quicksight:*:*:dashboard/*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-12-03T15:36:06.000Z",
+    "lastUpdatedDate": "2024-12-03T15:36:06.000Z"
+  },
+  "AmazonAuroraDSQLConsoleFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonAuroraDSQLConsoleFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-12-03T15:36:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DsqlAllPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "dsql:CreateCluster",
+                "dsql:GetCluster",
+                "dsql:UpdateCluster",
+                "dsql:DeleteCluster",
+                "dsql:ListClusters",
+                "dsql:CreateMultiRegionClusters",
+                "dsql:DeleteMultiRegionClusters",
+                "dsql:TagResource",
+                "dsql:UntagResource",
+                "dsql:ListTagsForResource",
+                "dsql:DbConnectAdmin",
+                "dsql:DbConnect"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DsqlConsolePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetTagKeys",
+                "tag:GetTagValues",
+                "cloudwatch:GetMetricData"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateDsqlServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "dsql.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-12-03T15:36:07.000Z",
+    "lastUpdatedDate": "2024-12-03T15:36:07.000Z"
+  },
+  "AmazonAuroraDSQLFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonAuroraDSQLFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-12-03T15:36:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DsqlAllPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "dsql:CreateCluster",
+                "dsql:GetCluster",
+                "dsql:UpdateCluster",
+                "dsql:DeleteCluster",
+                "dsql:ListClusters",
+                "dsql:CreateMultiRegionClusters",
+                "dsql:DeleteMultiRegionClusters",
+                "dsql:TagResource",
+                "dsql:UntagResource",
+                "dsql:ListTagsForResource",
+                "dsql:DbConnectAdmin",
+                "dsql:DbConnect"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RelatedServicesPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateDsqlServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "dsql.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-12-03T15:36:07.000Z",
+    "lastUpdatedDate": "2024-12-03T15:36:07.000Z"
   }
 }
