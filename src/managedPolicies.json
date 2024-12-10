@@ -130496,8 +130496,8 @@
   },
   "AmazonVPCFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonVPCFullAccess",
-    "latestVersionId": "v10",
-    "versionsCount": 10,
+    "latestVersionId": "v11",
+    "versionsCount": 11,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:41:16.000Z",
@@ -131781,15 +131781,184 @@
             }
           ]
         }
+      },
+      "v11": {
+        "createdDate": "2015-02-06T18:41:16.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonVPCFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AcceptVpcPeeringConnection",
+                "ec2:AcceptVpcEndpointConnections",
+                "ec2:AllocateAddress",
+                "ec2:AssignIpv6Addresses",
+                "ec2:AssignPrivateIpAddresses",
+                "ec2:AssociateAddress",
+                "ec2:AssociateDhcpOptions",
+                "ec2:AssociateRouteTable",
+                "ec2:AssociateSecurityGroupVpc",
+                "ec2:AssociateSubnetCidrBlock",
+                "ec2:AssociateVpcCidrBlock",
+                "ec2:AttachClassicLinkVpc",
+                "ec2:AttachInternetGateway",
+                "ec2:AttachNetworkInterface",
+                "ec2:AttachVpnGateway",
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:CreateCarrierGateway",
+                "ec2:CreateCustomerGateway",
+                "ec2:CreateDefaultSubnet",
+                "ec2:CreateDefaultVpc",
+                "ec2:CreateDhcpOptions",
+                "ec2:CreateEgressOnlyInternetGateway",
+                "ec2:CreateFlowLogs",
+                "ec2:CreateInternetGateway",
+                "ec2:CreateLocalGatewayRouteTableVpcAssociation",
+                "ec2:CreateNatGateway",
+                "ec2:CreateNetworkAcl",
+                "ec2:CreateNetworkAclEntry",
+                "ec2:CreateNetworkInterface",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:CreateRoute",
+                "ec2:CreateRouteTable",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateSubnet",
+                "ec2:CreateTags",
+                "ec2:CreateVpc",
+                "ec2:CreateVpcEndpoint",
+                "ec2:CreateVpcEndpointConnectionNotification",
+                "ec2:CreateVpcEndpointServiceConfiguration",
+                "ec2:CreateVpcPeeringConnection",
+                "ec2:CreateVpnConnection",
+                "ec2:CreateVpnConnectionRoute",
+                "ec2:CreateVpnGateway",
+                "ec2:DeleteCarrierGateway",
+                "ec2:DeleteCustomerGateway",
+                "ec2:DeleteDhcpOptions",
+                "ec2:DeleteEgressOnlyInternetGateway",
+                "ec2:DeleteFlowLogs",
+                "ec2:DeleteInternetGateway",
+                "ec2:DeleteLocalGatewayRouteTableVpcAssociation",
+                "ec2:DeleteNatGateway",
+                "ec2:DeleteNetworkAcl",
+                "ec2:DeleteNetworkAclEntry",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DeleteNetworkInterfacePermission",
+                "ec2:DeleteRoute",
+                "ec2:DeleteRouteTable",
+                "ec2:DeleteSecurityGroup",
+                "ec2:DeleteSubnet",
+                "ec2:DeleteTags",
+                "ec2:DeleteVpc",
+                "ec2:DeleteVpcEndpoints",
+                "ec2:DeleteVpcEndpointConnectionNotifications",
+                "ec2:DeleteVpcEndpointServiceConfigurations",
+                "ec2:DeleteVpcPeeringConnection",
+                "ec2:DeleteVpnConnection",
+                "ec2:DeleteVpnConnectionRoute",
+                "ec2:DeleteVpnGateway",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeCarrierGateways",
+                "ec2:DescribeClassicLinkInstances",
+                "ec2:DescribeCustomerGateways",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeEgressOnlyInternetGateways",
+                "ec2:DescribeFlowLogs",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeIpv6Pools",
+                "ec2:DescribeLocalGatewayRouteTables",
+                "ec2:DescribeLocalGatewayRouteTableVpcAssociations",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeMovingAddresses",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeNetworkInterfacePermissions",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePrefixLists",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroupReferences",
+                "ec2:DescribeSecurityGroupRules",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSecurityGroupVpcAssociations",
+                "ec2:DescribeStaleSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTags",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcClassicLink",
+                "ec2:DescribeVpcClassicLinkDnsSupport",
+                "ec2:DescribeVpcEndpointConnectionNotifications",
+                "ec2:DescribeVpcEndpointConnections",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcEndpointServiceConfigurations",
+                "ec2:DescribeVpcEndpointServicePermissions",
+                "ec2:DescribeVpcEndpointServices",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpnConnections",
+                "ec2:DescribeVpnGateways",
+                "ec2:DetachClassicLinkVpc",
+                "ec2:DetachInternetGateway",
+                "ec2:DetachNetworkInterface",
+                "ec2:DetachVpnGateway",
+                "ec2:DisableVgwRoutePropagation",
+                "ec2:DisableVpcClassicLink",
+                "ec2:DisableVpcClassicLinkDnsSupport",
+                "ec2:DisassociateAddress",
+                "ec2:DisassociateRouteTable",
+                "ec2:DisassociateSecurityGroupVpc",
+                "ec2:DisassociateSubnetCidrBlock",
+                "ec2:DisassociateVpcCidrBlock",
+                "ec2:EnableVgwRoutePropagation",
+                "ec2:EnableVpcClassicLink",
+                "ec2:EnableVpcClassicLinkDnsSupport",
+                "ec2:GetSecurityGroupsForVpc",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:ModifySecurityGroupRules",
+                "ec2:ModifySubnetAttribute",
+                "ec2:ModifyVpcAttribute",
+                "ec2:ModifyVpcEndpoint",
+                "ec2:ModifyVpcEndpointConnectionNotification",
+                "ec2:ModifyVpcEndpointServiceConfiguration",
+                "ec2:ModifyVpcEndpointServicePermissions",
+                "ec2:ModifyVpcPeeringConnectionOptions",
+                "ec2:ModifyVpcTenancy",
+                "ec2:MoveAddressToVpc",
+                "ec2:RejectVpcEndpointConnections",
+                "ec2:RejectVpcPeeringConnection",
+                "ec2:ReleaseAddress",
+                "ec2:ReplaceNetworkAclAssociation",
+                "ec2:ReplaceNetworkAclEntry",
+                "ec2:ReplaceRoute",
+                "ec2:ReplaceRouteTableAssociation",
+                "ec2:ResetNetworkInterfaceAttribute",
+                "ec2:RestoreAddressToClassic",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:UnassignIpv6Addresses",
+                "ec2:UnassignPrivateIpAddresses",
+                "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
+                "ec2:UpdateSecurityGroupRuleDescriptionsIngress"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:41:16.000Z",
-    "lastUpdatedDate": "2024-02-08T16:03:24.000Z"
+    "lastUpdatedDate": "2024-12-09T17:21:07.000Z"
   },
   "AmazonVPCReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonVPCReadOnlyAccess",
-    "latestVersionId": "v9",
-    "versionsCount": 9,
+    "latestVersionId": "v10",
+    "versionsCount": 10,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:41:17.000Z",
@@ -132173,10 +132342,65 @@
             }
           ]
         }
+      },
+      "v10": {
+        "createdDate": "2015-02-06T18:41:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonVPCReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeCarrierGateways",
+                "ec2:DescribeClassicLinkInstances",
+                "ec2:DescribeCustomerGateways",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeEgressOnlyInternetGateways",
+                "ec2:DescribeFlowLogs",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeLocalGatewayRouteTables",
+                "ec2:DescribeLocalGatewayRouteTableVpcAssociations",
+                "ec2:DescribeMovingAddresses",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeNetworkInterfacePermissions",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePrefixLists",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroupReferences",
+                "ec2:DescribeSecurityGroupRules",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSecurityGroupVpcAssociations",
+                "ec2:DescribeStaleSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTags",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcClassicLink",
+                "ec2:DescribeVpcClassicLinkDnsSupport",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcEndpointConnectionNotifications",
+                "ec2:DescribeVpcEndpointConnections",
+                "ec2:DescribeVpcEndpointServiceConfigurations",
+                "ec2:DescribeVpcEndpointServicePermissions",
+                "ec2:DescribeVpcEndpointServices",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpnConnections",
+                "ec2:DescribeVpnGateways",
+                "ec2:GetSecurityGroupsForVpc"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:41:17.000Z",
-    "lastUpdatedDate": "2024-02-08T17:08:19.000Z"
+    "lastUpdatedDate": "2024-12-09T15:06:07.000Z"
   },
   "AWSAccountActivityAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSAccountActivityAccess",
@@ -296068,8 +296292,8 @@
   },
   "AmazonDocDBConsoleFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonDocDBConsoleFullAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2019-01-09T20:37:28.000Z",
@@ -296707,10 +296931,196 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2019-01-09T20:37:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DocdbSids",
+              "Effect": "Allow",
+              "Action": [
+                "docdb-elastic:CreateCluster",
+                "docdb-elastic:UpdateCluster",
+                "docdb-elastic:GetCluster",
+                "docdb-elastic:DeleteCluster",
+                "docdb-elastic:ListClusters",
+                "docdb-elastic:CreateClusterSnapshot",
+                "docdb-elastic:GetClusterSnapshot",
+                "docdb-elastic:DeleteClusterSnapshot",
+                "docdb-elastic:ListClusterSnapshots",
+                "docdb-elastic:RestoreClusterFromSnapshot",
+                "docdb-elastic:TagResource",
+                "docdb-elastic:UntagResource",
+                "docdb-elastic:ListTagsForResource",
+                "docdb-elastic:CopyClusterSnapshot",
+                "docdb-elastic:StartCluster",
+                "docdb-elastic:StopCluster",
+                "rds:AddRoleToDBCluster",
+                "rds:AddSourceIdentifierToSubscription",
+                "rds:AddTagsToResource",
+                "rds:ApplyPendingMaintenanceAction",
+                "rds:CopyDBClusterParameterGroup",
+                "rds:CopyDBClusterSnapshot",
+                "rds:CopyDBParameterGroup",
+                "rds:CreateDBCluster",
+                "rds:CreateDBClusterParameterGroup",
+                "rds:CreateDBClusterSnapshot",
+                "rds:CreateDBInstance",
+                "rds:CreateDBParameterGroup",
+                "rds:CreateDBSubnetGroup",
+                "rds:CreateEventSubscription",
+                "rds:CreateGlobalCluster",
+                "rds:DeleteDBCluster",
+                "rds:DeleteDBClusterParameterGroup",
+                "rds:DeleteDBClusterSnapshot",
+                "rds:DeleteDBInstance",
+                "rds:DeleteDBParameterGroup",
+                "rds:DeleteDBSubnetGroup",
+                "rds:DeleteEventSubscription",
+                "rds:DeleteGlobalCluster",
+                "rds:DescribeAccountAttributes",
+                "rds:DescribeCertificates",
+                "rds:DescribeDBClusterParameterGroups",
+                "rds:DescribeDBClusterParameters",
+                "rds:DescribeDBClusterSnapshotAttributes",
+                "rds:DescribeDBClusterSnapshots",
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBEngineVersions",
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBLogFiles",
+                "rds:DescribeDBParameterGroups",
+                "rds:DescribeDBParameters",
+                "rds:DescribeDBSecurityGroups",
+                "rds:DescribeDBSubnetGroups",
+                "rds:DescribeEngineDefaultClusterParameters",
+                "rds:DescribeEngineDefaultParameters",
+                "rds:DescribeEventCategories",
+                "rds:DescribeEventSubscriptions",
+                "rds:DescribeEvents",
+                "rds:DescribeGlobalClusters",
+                "rds:DescribeOptionGroups",
+                "rds:DescribeOrderableDBInstanceOptions",
+                "rds:DescribePendingMaintenanceActions",
+                "rds:DescribeValidDBInstanceModifications",
+                "rds:DownloadDBLogFilePortion",
+                "rds:FailoverDBCluster",
+                "rds:ListTagsForResource",
+                "rds:ModifyDBCluster",
+                "rds:ModifyDBClusterParameterGroup",
+                "rds:ModifyDBClusterSnapshotAttribute",
+                "rds:ModifyDBInstance",
+                "rds:ModifyDBParameterGroup",
+                "rds:ModifyDBSubnetGroup",
+                "rds:ModifyEventSubscription",
+                "rds:ModifyGlobalCluster",
+                "rds:PromoteReadReplicaDBCluster",
+                "rds:RebootDBInstance",
+                "rds:RemoveFromGlobalCluster",
+                "rds:RemoveRoleFromDBCluster",
+                "rds:RemoveSourceIdentifierFromSubscription",
+                "rds:RemoveTagsFromResource",
+                "rds:ResetDBClusterParameterGroup",
+                "rds:ResetDBParameterGroup",
+                "rds:RestoreDBClusterFromSnapshot",
+                "rds:RestoreDBClusterToPointInTime"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "DependencySids",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "cloudwatch:GetMetricData",
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:ListMetrics",
+                "ec2:AllocateAddress",
+                "ec2:AssignIpv6Addresses",
+                "ec2:AssignPrivateIpAddresses",
+                "ec2:AssociateAddress",
+                "ec2:AssociateRouteTable",
+                "ec2:AssociateSubnetCidrBlock",
+                "ec2:AssociateVpcCidrBlock",
+                "ec2:AttachInternetGateway",
+                "ec2:AttachNetworkInterface",
+                "ec2:CreateCustomerGateway",
+                "ec2:CreateDefaultSubnet",
+                "ec2:CreateDefaultVpc",
+                "ec2:CreateInternetGateway",
+                "ec2:CreateNatGateway",
+                "ec2:CreateNetworkInterface",
+                "ec2:CreateRoute",
+                "ec2:CreateRouteTable",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateSubnet",
+                "ec2:CreateVpc",
+                "ec2:CreateVpcEndpoint",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeCustomerGateways",
+                "ec2:DescribeInstances",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePrefixLists",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroupReferences",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcs",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:ModifySubnetAttribute",
+                "ec2:ModifyVpcAttribute",
+                "ec2:ModifyVpcEndpoint",
+                "kms:DescribeKey",
+                "kms:ListAliases",
+                "kms:ListKeyPolicies",
+                "kms:ListKeys",
+                "kms:ListRetirableGrants",
+                "logs:DescribeLogStreams",
+                "logs:GetLogEvents",
+                "sns:ListSubscriptions",
+                "sns:ListTopics",
+                "sns:Publish"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "DocdbSLRSid",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/rds.amazonaws.com/AWSServiceRoleForRDS",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "rds.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "DocdbElasticSLRSid",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/docdb-elastic.amazonaws.com/AWSServiceRoleForDocDB-Elastic",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "docdb-elastic.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-01-09T20:37:28.000Z",
-    "lastUpdatedDate": "2022-11-30T15:23:27.000Z"
+    "lastUpdatedDate": "2024-12-09T16:51:06.000Z"
   },
   "AWSBackupServiceRolePolicyForBackup": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackup",
@@ -314585,8 +314995,8 @@
   },
   "AWSMarketplaceSellerFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceSellerFullAccess",
-    "latestVersionId": "v14",
-    "versionsCount": 14,
+    "latestVersionId": "v15",
+    "versionsCount": 15,
     "versions": {
       "v1": {
         "createdDate": "2019-07-02T20:40:09.000Z",
@@ -315957,10 +316367,154 @@
             }
           ]
         }
+      },
+      "v15": {
+        "createdDate": "2019-07-02T20:40:09.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "MarketplaceManagement",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace-management:uploadFiles",
+                "aws-marketplace-management:viewReports",
+                "aws-marketplace-management:viewSupport",
+                "aws-marketplace:ListChangeSets",
+                "aws-marketplace:DescribeChangeSet",
+                "aws-marketplace:StartChangeSet",
+                "aws-marketplace:CancelChangeSet",
+                "aws-marketplace:ListEntities",
+                "aws-marketplace:DescribeEntity",
+                "aws-marketplace:GetSellerDashboard",
+                "aws-marketplace:ListAssessments",
+                "aws-marketplace:DescribeAssessment",
+                "ec2:DescribeImages",
+                "ec2:DescribeSnapshots",
+                "ec2:ModifyImageAttribute",
+                "ec2:ModifySnapshotAttribute"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AgreementAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:SearchAgreements",
+                "aws-marketplace:DescribeAgreement",
+                "aws-marketplace:GetAgreementTerms"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws-marketplace:PartyType": "Proposer"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws-marketplace:AgreementType": [
+                    "PurchaseAgreement"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMGetRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*"
+            },
+            {
+              "Sid": "AssetScanning",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "assets.marketplace.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "VendorInsights",
+              "Effect": "Allow",
+              "Action": [
+                "vendor-insights:GetDataSource",
+                "vendor-insights:ListDataSources",
+                "vendor-insights:ListSecurityProfiles",
+                "vendor-insights:GetSecurityProfile",
+                "vendor-insights:GetSecurityProfileSnapshot",
+                "vendor-insights:ListSecurityProfileSnapshots"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TagManagement",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:TagResource",
+                "aws-marketplace:UntagResource",
+                "aws-marketplace:ListTagsForResource"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/*"
+            },
+            {
+              "Sid": "SellerSettings",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace-management:GetSellerVerificationDetails",
+                "aws-marketplace-management:PutSellerVerificationDetails",
+                "aws-marketplace-management:GetBankAccountVerificationDetails",
+                "aws-marketplace-management:PutBankAccountVerificationDetails",
+                "aws-marketplace-management:GetSecondaryUserVerificationDetails",
+                "aws-marketplace-management:PutSecondaryUserVerificationDetails",
+                "aws-marketplace-management:GetAdditionalSellerNotificationRecipients",
+                "aws-marketplace-management:PutAdditionalSellerNotificationRecipients",
+                "payments:GetPaymentInstrument",
+                "payments:CreatePaymentInstrument",
+                "tax:GetTaxInterview",
+                "tax:PutTaxInterview",
+                "tax:GetTaxInfoReportingDocument"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Support",
+              "Effect": "Allow",
+              "Action": [
+                "support:CreateCase"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ResourcePolicyManagement",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetResourcePolicy",
+                "aws-marketplace:PutResourcePolicy",
+                "aws-marketplace:DeleteResourcePolicy"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/*"
+            },
+            {
+              "Sid": "CreateServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "resale-authorization.marketplace.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-07-02T20:40:09.000Z",
-    "lastUpdatedDate": "2024-11-06T17:19:32.000Z"
+    "lastUpdatedDate": "2024-12-10T00:21:20.000Z"
   },
   "AWSMarketplaceSellerProductsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceSellerProductsFullAccess",
@@ -589989,8 +590543,8 @@
   },
   "AmazonDocDBElasticFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonDocDBElasticFullAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v2": {
         "createdDate": "2023-06-21T18:05:47.000Z",
@@ -590242,10 +590796,146 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2023-06-05T13:51:04.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DocdbElasticSid",
+              "Effect": "Allow",
+              "Action": [
+                "docdb-elastic:CreateCluster",
+                "docdb-elastic:UpdateCluster",
+                "docdb-elastic:GetCluster",
+                "docdb-elastic:DeleteCluster",
+                "docdb-elastic:ListClusters",
+                "docdb-elastic:CreateClusterSnapshot",
+                "docdb-elastic:GetClusterSnapshot",
+                "docdb-elastic:DeleteClusterSnapshot",
+                "docdb-elastic:ListClusterSnapshots",
+                "docdb-elastic:RestoreClusterFromSnapshot",
+                "docdb-elastic:TagResource",
+                "docdb-elastic:UntagResource",
+                "docdb-elastic:ListTagsForResource",
+                "docdb-elastic:CopyClusterSnapshot",
+                "docdb-elastic:StartCluster",
+                "docdb-elastic:StopCluster"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "EC2Sid",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DeleteVpcEndpoints",
+                "ec2:ModifyVpcEndpoint",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeAvailabilityZones",
+                "secretsmanager:ListSecrets"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "docdb-elastic.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "KMSSid",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:DescribeKey",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "docdb-elastic.*.amazonaws.com"
+                  ],
+                  "aws:ResourceTag/DocDBElasticFullAccess": "*"
+                }
+              }
+            },
+            {
+              "Sid": "KMSGrantSid",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/DocDBElasticFullAccess": "*",
+                  "kms:ViaService": [
+                    "docdb-elastic.*.amazonaws.com"
+                  ]
+                },
+                "Bool": {
+                  "kms:GrantIsForAWSResource": true
+                }
+              }
+            },
+            {
+              "Sid": "SecretManagerSid",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:ListSecretVersionIds",
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:GetResourcePolicy"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "secretsmanager:ResourceTag/DocDBElasticFullAccess": "*"
+                },
+                "StringEquals": {
+                  "aws:CalledViaFirst": "docdb-elastic.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CloudwatchSid",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData",
+                "cloudwatch:ListMetrics",
+                "cloudwatch:GetMetricStatistics"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "SLRSid",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/docdb-elastic.amazonaws.com/AWSServiceRoleForDocDB-Elastic",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "docdb-elastic.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-06-05T13:51:04.000Z",
-    "lastUpdatedDate": "2023-06-21T18:05:47.000Z"
+    "lastUpdatedDate": "2024-12-09T16:51:07.000Z"
   },
   "AWSControlTowerAccountServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSControlTowerAccountServiceRolePolicy",
