@@ -316518,8 +316518,8 @@
   },
   "AWSMarketplaceSellerProductsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceSellerProductsFullAccess",
-    "latestVersionId": "v8",
-    "versionsCount": 8,
+    "latestVersionId": "v9",
+    "versionsCount": 9,
     "versions": {
       "v1": {
         "createdDate": "2019-07-02T21:06:25.000Z",
@@ -316943,15 +316943,90 @@
             }
           ]
         }
+      },
+      "v9": {
+        "createdDate": "2019-07-02T21:06:25.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListChangeSets",
+                "aws-marketplace:DescribeChangeSet",
+                "aws-marketplace:StartChangeSet",
+                "aws-marketplace:CancelChangeSet",
+                "aws-marketplace:ListEntities",
+                "aws-marketplace:DescribeEntity",
+                "aws-marketplace:ListAssessments",
+                "aws-marketplace:DescribeAssessment",
+                "ec2:DescribeImages",
+                "ec2:DescribeSnapshots",
+                "ec2:ModifyImageAttribute",
+                "ec2:ModifySnapshotAttribute"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "assets.marketplace.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "vendor-insights:GetDataSource",
+                "vendor-insights:ListDataSources",
+                "vendor-insights:ListSecurityProfiles",
+                "vendor-insights:GetSecurityProfile",
+                "vendor-insights:GetSecurityProfileSnapshot",
+                "vendor-insights:ListSecurityProfileSnapshots"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:TagResource",
+                "aws-marketplace:UntagResource",
+                "aws-marketplace:ListTagsForResource"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetResourcePolicy",
+                "aws-marketplace:PutResourcePolicy",
+                "aws-marketplace:DeleteResourcePolicy"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-07-02T21:06:25.000Z",
-    "lastUpdatedDate": "2024-10-21T22:52:44.000Z"
+    "lastUpdatedDate": "2024-12-10T19:06:12.000Z"
   },
   "AWSMarketplaceSellerProductsReadOnly": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceSellerProductsReadOnly",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2019-07-02T21:40:47.000Z",
@@ -317061,10 +317136,46 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2019-07-02T21:40:47.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListChangeSets",
+                "aws-marketplace:DescribeChangeSet",
+                "aws-marketplace:ListEntities",
+                "aws-marketplace:DescribeEntity",
+                "aws-marketplace:ListAssessments",
+                "aws-marketplace:DescribeAssessment",
+                "ec2:DescribeImages",
+                "ec2:DescribeSnapshots"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListTagsForResource"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetResourcePolicy"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-07-02T21:40:47.000Z",
-    "lastUpdatedDate": "2024-10-21T19:52:20.000Z"
+    "lastUpdatedDate": "2024-12-10T18:51:14.000Z"
   },
   "AWSAppMeshEnvoyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSAppMeshEnvoyAccess",
@@ -348695,8 +348806,8 @@
   },
   "AccessAnalyzerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AccessAnalyzerServiceRolePolicy",
-    "latestVersionId": "v14",
-    "versionsCount": 14,
+    "latestVersionId": "v15",
+    "versionsCount": 15,
     "versions": {
       "v1": {
         "createdDate": "2019-12-02T17:13:10.000Z",
@@ -349753,10 +349864,116 @@
             }
           ]
         }
+      },
+      "v15": {
+        "createdDate": "2019-12-02T17:13:10.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AccessAnalyzerServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:GetResourcePolicy",
+                "dynamodb:ListStreams",
+                "dynamodb:ListTables",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeByoipCidrs",
+                "ec2:DescribeSnapshotAttribute",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcs",
+                "ec2:GetSnapshotBlockPublicAccessState",
+                "ecr:DescribeRepositories",
+                "ecr:GetAccountSetting",
+                "ecr:GetRegistryPolicy",
+                "ecr:GetRepositoryPolicy",
+                "elasticfilesystem:DescribeFileSystemPolicy",
+                "elasticfilesystem:DescribeFileSystems",
+                "iam:GetRole",
+                "iam:ListEntitiesForPolicy",
+                "iam:ListRoles",
+                "iam:ListUsers",
+                "iam:ListRoleTags",
+                "iam:ListUserTags",
+                "iam:GetUser",
+                "iam:GetGroup",
+                "iam:GenerateServiceLastAccessedDetails",
+                "iam:GetServiceLastAccessedDetails",
+                "iam:ListAccessKeys",
+                "iam:GetLoginProfile",
+                "iam:GetAccessKeyLastUsed",
+                "iam:ListRolePolicies",
+                "iam:GetRolePolicy",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListUserPolicies",
+                "iam:GetUserPolicy",
+                "iam:ListAttachedUserPolicies",
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion",
+                "iam:ListGroupsForUser",
+                "kms:DescribeKey",
+                "kms:GetKeyPolicy",
+                "kms:ListGrants",
+                "kms:ListKeyPolicies",
+                "kms:ListKeys",
+                "lambda:GetFunctionUrlConfig",
+                "lambda:GetLayerVersionPolicy",
+                "lambda:GetPolicy",
+                "lambda:ListAliases",
+                "lambda:ListFunctions",
+                "lambda:ListLayers",
+                "lambda:ListLayerVersions",
+                "lambda:ListVersionsByFunction",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeOrganizationalUnit",
+                "organizations:ListAccounts",
+                "organizations:ListAccountsForParent",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListChildren",
+                "organizations:ListDelegatedAdministrators",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListParents",
+                "organizations:ListRoots",
+                "rds:DescribeDBClusterSnapshotAttributes",
+                "rds:DescribeDBClusterSnapshots",
+                "rds:DescribeDBSnapshotAttributes",
+                "rds:DescribeDBSnapshots",
+                "s3:DescribeMultiRegionAccessPointOperation",
+                "s3:GetAccessPoint",
+                "s3:GetAccessPointPolicy",
+                "s3:GetAccessPointPolicyStatus",
+                "s3:GetAccountPublicAccessBlock",
+                "s3:GetBucketAcl",
+                "s3:GetBucketLocation",
+                "s3:GetBucketPolicyStatus",
+                "s3:GetBucketPolicy",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetMultiRegionAccessPoint",
+                "s3:GetMultiRegionAccessPointPolicy",
+                "s3:GetMultiRegionAccessPointPolicyStatus",
+                "s3:ListAccessPoints",
+                "s3:ListAllMyBuckets",
+                "s3:ListMultiRegionAccessPoints",
+                "s3express:GetBucketPolicy",
+                "s3express:ListAllMyDirectoryBuckets",
+                "sns:GetTopicAttributes",
+                "sns:ListTopics",
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:GetResourcePolicy",
+                "secretsmanager:ListSecrets",
+                "sqs:GetQueueAttributes",
+                "sqs:ListQueues"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-12-02T17:13:10.000Z",
-    "lastUpdatedDate": "2024-10-29T16:35:07.000Z"
+    "lastUpdatedDate": "2024-12-10T16:51:09.000Z"
   },
   "AmazonCodeGuruReviewerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonCodeGuruReviewerServiceRolePolicy",
@@ -496340,8 +496557,8 @@
   },
   "AWSPanoramaFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSPanoramaFullAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2020-12-01T13:12:47.000Z",
@@ -496657,10 +496874,116 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2020-12-01T13:12:47.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "panorama:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutObject",
+                "s3:PutObjectAcl",
+                "s3:DeleteObject",
+                "s3:GetObject",
+                "s3:ListBucket"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ArnLike": {
+                  "s3:DataAccessPointArn": "arn:aws:s3:*:*:accesspoint/panorama*"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:ListSecretVersionIds",
+                "secretsmanager:PutSecretValue",
+                "secretsmanager:UpdateSecret"
+              ],
+              "Resource": [
+                "arn:aws:secretsmanager:*:*:secret:panorama*",
+                "arn:aws:secretsmanager:*:*:secret:Panorama*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "panorama.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "logs:Describe*",
+                "logs:Get*",
+                "logs:List*",
+                "logs:StartQuery",
+                "logs:StopQuery",
+                "logs:TestMetricFilter",
+                "logs:FilterLogEvents"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/panorama_device*:log-stream:*",
+                "arn:aws:logs:*:*:log-group:/aws/panorama/devices/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogGroups"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:ListMetrics",
+                "cloudwatch:GetMetricData",
+                "cloudwatch:GetMetricStatistics"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "iam:ListRoles",
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "panorama.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-12-01T13:12:47.000Z",
-    "lastUpdatedDate": "2022-01-12T21:21:04.000Z"
+    "lastUpdatedDate": "2024-12-10T20:36:08.000Z"
   },
   "AWSPanoramaApplianceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSPanoramaApplianceRolePolicy",
@@ -541252,8 +541575,8 @@
   },
   "AWSPanoramaApplianceServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSPanoramaApplianceServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2021-10-20T12:14:03.000Z",
@@ -541369,10 +541692,70 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2021-10-20T12:14:03.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PanoramaDeviceCreateLogStream",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:DescribeLogStreams",
+                "logs:PutLogEvents"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/panorama_device*:log-stream:*",
+                "arn:aws:logs:*:*:log-group:/aws/panorama/devices/*"
+              ]
+            },
+            {
+              "Sid": "PanoramaDeviceCreateLogGroup",
+              "Effect": "Allow",
+              "Action": "logs:CreateLogGroup",
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/panorama_device*",
+                "arn:aws:logs:*:*:log-group:/aws/panorama/devices/*"
+              ]
+            },
+            {
+              "Sid": "PanoramaDevicePutMetric",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "PanoramaDeviceMetrics"
+                }
+              }
+            },
+            {
+              "Sid": "PanoramaDeviceS3Access",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:ListBucket",
+                "s3:GetObjectVersion"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*-nodepackage-store-*",
+                "arn:aws:s3:::*-application-payload-store-*",
+                "arn:aws:s3:*:*:accesspoint/panorama*"
+              ],
+              "Condition": {
+                "ArnLike": {
+                  "s3:DataAccessPointArn": "arn:aws:s3:*:*:accesspoint/panorama*"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-10-20T12:14:03.000Z",
-    "lastUpdatedDate": "2023-01-17T21:32:36.000Z"
+    "lastUpdatedDate": "2024-12-10T20:06:11.000Z"
   },
   "AWSMarketplacePurchaseOrdersServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSMarketplacePurchaseOrdersServiceRolePolicy",
@@ -632269,8 +632652,8 @@
   },
   "AWSPartnerCentralSandboxFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSPartnerCentralSandboxFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-14T19:10:37.000Z",
@@ -632292,10 +632675,46 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-14T19:10:37.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSPartnerCentralSandboxAccess",
+              "Effect": "Allow",
+              "Action": [
+                "partnercentral:*"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "partnercentral:Catalog": "Sandbox"
+                }
+              }
+            },
+            {
+              "Sid": "PassAWSPartnerCentralSnapshotJobRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "resource-snapshot-job.partnercentral-selling.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-14T19:10:37.000Z",
-    "lastUpdatedDate": "2024-11-14T19:10:37.000Z"
+    "lastUpdatedDate": "2024-12-10T18:21:19.000Z"
   },
   "SecurityLakeResourceManagementServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/SecurityLakeResourceManagementServiceRolePolicy",
@@ -634712,8 +635131,8 @@
   },
   "AWSPartnerCentralFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSPartnerCentralFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-18T23:33:28.000Z",
@@ -634761,10 +635180,72 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-18T23:33:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PassAWSPartnerCentralRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/PartnerCentralRoleFor*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "partnercentral-account-management.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "PartnerUserRoleAssociation",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListRoles",
+                "Partnercentral-account-management:AssociatePartnerUser",
+                "Partnercentral-account-management:DisassociatePartnerUser"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSPartnerCentralAccess",
+              "Effect": "Allow",
+              "Action": [
+                "partnercentral:*"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "partnercentral:Catalog": [
+                    "AWS",
+                    "Sandbox"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "PassAWSPartnerCentralSnapshotJobRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "resource-snapshot-job.partnercentral-selling.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-18T23:33:28.000Z",
-    "lastUpdatedDate": "2024-11-18T23:33:28.000Z"
+    "lastUpdatedDate": "2024-12-10T18:21:17.000Z"
   },
   "AWSMarketplaceSellerOfferManagement": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceSellerOfferManagement",
@@ -676934,5 +677415,42 @@
     },
     "createdDate": "2024-12-04T14:06:07.000Z",
     "lastUpdatedDate": "2024-12-04T14:06:07.000Z"
+  },
+  "AWSPartnerCentralSellingResourceSnapshotJobExecutionRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/AWSPartnerCentralSellingResourceSnapshotJobExecutionRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2024-12-10T18:21:15.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "partnercentral:CreateResourceSnapshot"
+              ],
+              "Resource": [
+                "arn:aws:partnercentral:*::catalog/AWS/engagement/*",
+                "arn:aws:partnercentral:*::catalog/Sandbox/engagement/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "partnercentral:GetOpportunity"
+              ],
+              "Resource": [
+                "arn:aws:partnercentral:*:*:catalog/AWS/opportunity/*",
+                "arn:aws:partnercentral:*:*:catalog/Sandbox/opportunity/*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2024-12-10T18:21:15.000Z",
+    "lastUpdatedDate": "2024-12-10T18:21:15.000Z"
   }
 }
