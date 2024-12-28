@@ -113027,8 +113027,8 @@
   },
   "AmazonEC2ReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonEC2ReadOnlyAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:17.000Z",
@@ -113061,10 +113061,45 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2015-02-06T18:40:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:Describe*",
+                "ec2:GetSecurityGroupsForVpc"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "elasticloadbalancing:Describe*",
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:ListMetrics",
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:Describe*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "autoscaling:Describe*",
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:17.000Z",
-    "lastUpdatedDate": "2015-02-06T18:40:17.000Z"
+    "lastUpdatedDate": "2024-12-27T10:07:06.000Z"
   },
   "AmazonElastiCacheFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonElastiCacheFullAccess",
