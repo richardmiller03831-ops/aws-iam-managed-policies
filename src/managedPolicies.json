@@ -359813,8 +359813,8 @@
   },
   "ComputeOptimizerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/ComputeOptimizerServiceRolePolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2019-12-03T08:45:19.000Z",
@@ -359951,10 +359951,68 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2019-12-03T08:45:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ComputeOptimizerFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "compute-optimizer:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AwsOrgsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListDelegatedAdministrators"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "CloudWatchAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData",
+                "cloudwatch:DescribeAlarms"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AutoScalingAccess",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:DescribeAutoScalingInstances",
+                "autoscaling:DescribeAutoScalingGroups",
+                "autoscaling:DescribePolicies",
+                "autoscaling:DescribeScheduledActions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Ec2Access",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeVolumes"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-12-03T08:45:19.000Z",
-    "lastUpdatedDate": "2022-06-13T19:05:04.000Z"
+    "lastUpdatedDate": "2025-01-03T21:37:06.000Z"
   },
   "AmazonCodeGuruReviewerReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonCodeGuruReviewerReadOnlyAccess",
