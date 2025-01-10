@@ -644350,8 +644350,8 @@
   },
   "AmazonDataZoneSageMakerProvisioningRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonDataZoneSageMakerProvisioningRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-04-23T23:32:28.000Z",
@@ -644552,10 +644552,211 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-04-23T23:32:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CreateSageMakerStudio",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateDomain"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonDataZoneEnvironment"
+                  ]
+                },
+                "Null": {
+                  "aws:TagKeys": "false",
+                  "aws:ResourceTag/AmazonDataZoneEnvironment": "false",
+                  "aws:RequestTag/AmazonDataZoneEnvironment": "false"
+                }
+              }
+            },
+            {
+              "Sid": "DeleteSageMakerStudio",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DeleteDomain"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                },
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZoneEnvironment"
+                  ]
+                },
+                "Null": {
+                  "aws:TagKeys": "false",
+                  "aws:ResourceTag/AmazonDataZoneEnvironment": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentSageMakerDescribePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeDomain"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IamPassRolePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/sm-provisioning/datazone_usr*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "glue.amazonaws.com",
+                    "lakeformation.amazonaws.com",
+                    "sagemaker.amazonaws.com"
+                  ],
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZonePermissionsToCreateEnvironmentRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateRole",
+                "iam:DetachRolePolicy",
+                "iam:DeleteRolePolicy",
+                "iam:AttachRolePolicy",
+                "iam:PutRolePolicy"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/sm-provisioning/datazone_usr*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ],
+                  "iam:PermissionsBoundary": "arn:aws:iam::aws:policy/AmazonDataZoneSageMakerEnvironmentRolePermissionsBoundary"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZonePermissionsToManageEnvironmentRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:GetRolePolicy",
+                "iam:DeleteRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/sm-provisioning/datazone_usr*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZonePermissionsToCreateSageMakerServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/sagemaker.amazonaws.com/AWSServiceRoleForAmazonSageMakerNotebooks"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentParameterValidation",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "sagemaker:ListDomains"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentKMSKeyValidation",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneEnvironment": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonDataZoneEnvironmentGluePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateConnection",
+                "glue:DeleteConnection",
+                "glue:GetConnection"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:connection/dz-sm-athena-glue-connection-*",
+                "arn:aws:glue:*:*:connection/dz-sm-redshift-cluster-connection-*",
+                "arn:aws:glue:*:*:connection/dz-sm-redshift-serverless-connection-*",
+                "arn:aws:glue:*:*:catalog"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-04-23T23:32:28.000Z",
-    "lastUpdatedDate": "2024-04-23T23:32:28.000Z"
+    "lastUpdatedDate": "2025-01-09T20:52:06.000Z"
   },
   "AmazonDataZoneSageMakerManageAccessRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonDataZoneSageMakerManageAccessRolePolicy",
@@ -648633,8 +648834,8 @@
   },
   "AmazonWorkSpacesThinClientReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonWorkSpacesThinClientReadOnlyAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2024-07-19T08:50:52.000Z",
@@ -648707,10 +648908,61 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2024-07-19T08:50:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowThinClientReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "thinclient:GetDevice",
+                "thinclient:GetDeviceDetails",
+                "thinclient:GetEnvironment",
+                "thinclient:GetSoftwareSet",
+                "thinclient:ListDevices",
+                "thinclient:ListDeviceSessions",
+                "thinclient:ListEnvironments",
+                "thinclient:ListSoftwareSets",
+                "thinclient:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowWorkSpacesAccess",
+              "Effect": "Allow",
+              "Action": [
+                "workspaces:DescribeConnectionAliases",
+                "workspaces:DescribeWorkspaceDirectories"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowWorkSpacesSecureBrowserAccess",
+              "Effect": "Allow",
+              "Action": [
+                "workspaces-web:GetPortal",
+                "workspaces-web:GetUserSettings",
+                "workspaces-web:ListPortals"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowAppStreamAccess",
+              "Effect": "Allow",
+              "Action": [
+                "appstream:DescribeStacks"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-07-19T08:50:52.000Z",
-    "lastUpdatedDate": "2024-08-09T07:11:12.000Z"
+    "lastUpdatedDate": "2025-01-09T16:52:05.000Z"
   },
   "AmazonSageMakerCanvasEMRServerlessExecutionRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerCanvasEMRServerlessExecutionRolePolicy",
@@ -648965,8 +649217,8 @@
   },
   "AmazonWorkSpacesThinClientFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonWorkSpacesThinClientFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-08-09T07:25:24.000Z",
@@ -649009,10 +649261,53 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-08-09T07:25:24.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowThinClientFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "thinclient:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowWorkSpacesAccess",
+              "Effect": "Allow",
+              "Action": [
+                "workspaces:DescribeConnectionAliases",
+                "workspaces:DescribeWorkspaceDirectories"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowWorkSpacesSecureBrowserAccess",
+              "Effect": "Allow",
+              "Action": [
+                "workspaces-web:GetPortal",
+                "workspaces-web:GetUserSettings",
+                "workspaces-web:ListPortals"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowAppStreamAccess",
+              "Effect": "Allow",
+              "Action": [
+                "appstream:DescribeStacks"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-08-09T07:25:24.000Z",
-    "lastUpdatedDate": "2024-08-09T07:25:24.000Z"
+    "lastUpdatedDate": "2025-01-09T16:52:06.000Z"
   },
   "AWSCompromisedKeyQuarantineV3": {
     "arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV3",
@@ -651059,8 +651354,8 @@
   },
   "AmazonEKSLoadBalancingPolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonEKSLoadBalancingPolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-10-30T20:18:06.000Z",
@@ -651295,10 +651590,265 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-10-30T20:18:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:CreateLoadBalancer",
+                "elasticloadbalancing:CreateTargetGroup",
+                "elasticloadbalancing:CreateListener",
+                "elasticloadbalancing:CreateRule",
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "eks:eks-cluster-name",
+                    "ingress.eks.amazonaws.com/stack",
+                    "ingress.eks.amazonaws.com/resource",
+                    "service.eks.amazonaws.com/stack",
+                    "service.eks.amazonaws.com/resource"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:RegisterTargets"
+              ],
+              "Resource": "arn:aws:elasticloadbalancing:*:*:targetgroup/*/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupIngress"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group-rule/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupIngress"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/Name": "eks-cluster-sg*"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupIngress"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:AddTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "elasticloadbalancing:CreateAction": [
+                    "CreateLoadBalancer",
+                    "CreateTargetGroup",
+                    "CreateListener",
+                    "CreateRule"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateSecurityGroup",
+                    "AuthorizeSecurityGroupIngress"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:ModifyLoadBalancerAttributes",
+                "elasticloadbalancing:SetIpAddressType",
+                "elasticloadbalancing:SetSecurityGroups",
+                "elasticloadbalancing:SetSubnets",
+                "elasticloadbalancing:ModifyTargetGroup",
+                "elasticloadbalancing:ModifyTargetGroupAttributes",
+                "elasticloadbalancing:ModifyListener",
+                "elasticloadbalancing:AddListenerCertificates",
+                "elasticloadbalancing:ModifyListenerAttributes",
+                "elasticloadbalancing:RemoveListenerCertificates",
+                "elasticloadbalancing:ModifyRule"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "wafv2:AssociateWebACL",
+                "wafv2:DisassociateWebACL"
+              ],
+              "Resource": [
+                "arn:aws:wafv2:*:*:*/webacl/*/*",
+                "arn:aws:elasticloadbalancing:*:*:loadbalancer/app/*/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "shield:CreateProtection"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "eks:eks-cluster-name",
+                    "ingress.eks.amazonaws.com/stack",
+                    "ingress.eks.amazonaws.com/resource",
+                    "service.eks.amazonaws.com/stack",
+                    "service.eks.amazonaws.com/resource"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "shield:DeleteProtection"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "shield:TagResource"
+              ],
+              "Resource": "arn:aws:shield::*:protection/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "eks:eks-cluster-name",
+                    "ingress.eks.amazonaws.com/stack",
+                    "ingress.eks.amazonaws.com/resource",
+                    "service.eks.amazonaws.com/stack",
+                    "service.eks.amazonaws.com/resource"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:DescribeUserPoolClient",
+                "acm:ListCertificates",
+                "acm:DescribeCertificate",
+                "wafv2:GetWebACL",
+                "wafv2:GetWebACLForResource",
+                "elasticloadbalancing:SetWebAcl",
+                "elasticloadbalancing:DescribeTargetGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpcClassicLink",
+                "ec2:DescribeInstances",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeClassicLinkInstances",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeCoipPools",
+                "ec2:GetCoipPoolUsage",
+                "ec2:GetSecurityGroupsForVpc",
+                "ec2:DescribeVpcPeeringConnections"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/elasticloadbalancing.amazonaws.com/AWSServiceRoleForElasticLoadBalancing",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "elasticloadbalancing.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-10-30T20:18:06.000Z",
-    "lastUpdatedDate": "2024-10-30T20:18:06.000Z"
+    "lastUpdatedDate": "2025-01-09T22:37:06.000Z"
   },
   "AmazonEKSBlockStoragePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonEKSBlockStoragePolicy",
