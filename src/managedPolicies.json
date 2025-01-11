@@ -146294,8 +146294,8 @@
   },
   "AWSCodeCommitFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSCodeCommitFullAccess",
-    "latestVersionId": "v10",
-    "versionsCount": 10,
+    "latestVersionId": "v11",
+    "versionsCount": 11,
     "versions": {
       "v1": {
         "createdDate": "2015-07-09T17:02:19.000Z",
@@ -147734,15 +147734,212 @@
             }
           ]
         }
+      },
+      "v11": {
+        "createdDate": "2015-07-09T17:02:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchEventsCodeCommitRulesAccess",
+              "Effect": "Allow",
+              "Action": [
+                "events:DeleteRule",
+                "events:DescribeRule",
+                "events:DisableRule",
+                "events:EnableRule",
+                "events:PutRule",
+                "events:PutTargets",
+                "events:RemoveTargets",
+                "events:ListTargetsByRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/codecommit*"
+            },
+            {
+              "Sid": "SNSTopicAndSubscriptionAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sns:CreateTopic",
+                "sns:DeleteTopic",
+                "sns:Subscribe",
+                "sns:Unsubscribe",
+                "sns:SetTopicAttributes"
+              ],
+              "Resource": "arn:aws:sns:*:*:codecommit*"
+            },
+            {
+              "Sid": "SNSTopicAndSubscriptionReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sns:ListTopics",
+                "sns:ListSubscriptionsByTopic",
+                "sns:GetTopicAttributes"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "LambdaReadOnlyListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:ListFunctions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMReadOnlyListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListUsers"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMReadOnlyConsoleAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListAccessKeys",
+                "iam:ListSSHPublicKeys",
+                "iam:ListServiceSpecificCredentials"
+              ],
+              "Resource": "arn:aws:iam::*:user/${aws:username}"
+            },
+            {
+              "Sid": "IAMUserSSHKeys",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteSSHPublicKey",
+                "iam:GetSSHPublicKey",
+                "iam:ListSSHPublicKeys",
+                "iam:UpdateSSHPublicKey",
+                "iam:UploadSSHPublicKey"
+              ],
+              "Resource": "arn:aws:iam::*:user/${aws:username}"
+            },
+            {
+              "Sid": "IAMSelfManageServiceSpecificCredentials",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceSpecificCredential",
+                "iam:UpdateServiceSpecificCredential",
+                "iam:DeleteServiceSpecificCredential",
+                "iam:ResetServiceSpecificCredential"
+              ],
+              "Resource": "arn:aws:iam::*:user/${aws:username}"
+            },
+            {
+              "Sid": "CodeStarNotificationsReadWriteAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-notifications:CreateNotificationRule",
+                "codestar-notifications:DescribeNotificationRule",
+                "codestar-notifications:UpdateNotificationRule",
+                "codestar-notifications:DeleteNotificationRule",
+                "codestar-notifications:Subscribe",
+                "codestar-notifications:Unsubscribe"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ArnLike": {
+                  "codestar-notifications:NotificationsForResource": "arn:aws:codecommit:*:*:*"
+                }
+              }
+            },
+            {
+              "Sid": "CodeStarNotificationsListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-notifications:ListNotificationRules",
+                "codestar-notifications:ListTargets",
+                "codestar-notifications:ListTagsforResource",
+                "codestar-notifications:ListEventTypes"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CodeStarNotificationsSNSTopicCreateAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sns:CreateTopic",
+                "sns:SetTopicAttributes"
+              ],
+              "Resource": "arn:aws:sns:*:*:codestar-notifications*"
+            },
+            {
+              "Sid": "AmazonCodeGuruReviewerFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codeguru-reviewer:AssociateRepository",
+                "codeguru-reviewer:DescribeRepositoryAssociation",
+                "codeguru-reviewer:ListRepositoryAssociations",
+                "codeguru-reviewer:DisassociateRepository",
+                "codeguru-reviewer:DescribeCodeReview",
+                "codeguru-reviewer:ListCodeReviews"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonCodeGuruReviewerSLRCreation",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Effect": "Allow",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/codeguru-reviewer.amazonaws.com/AWSServiceRoleForAmazonCodeGuruReviewer",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "codeguru-reviewer.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CloudWatchEventsManagedRules",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule",
+                "events:PutTargets",
+                "events:DeleteRule",
+                "events:RemoveTargets"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "events:ManagedBy": "codeguru-reviewer.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CodeStarNotificationsChatbotAccess",
+              "Effect": "Allow",
+              "Action": [
+                "chatbot:DescribeSlackChannelConfigurations",
+                "chatbot:ListMicrosoftTeamsChannelConfigurations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CodeStarConnectionsReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-connections:ListConnections",
+                "codestar-connections:GetConnection"
+              ],
+              "Resource": "arn:aws:codestar-connections:*:*:connection/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-07-09T17:02:19.000Z",
-    "lastUpdatedDate": "2023-07-17T21:50:11.000Z"
+    "lastUpdatedDate": "2025-01-10T20:07:06.000Z"
   },
   "AWSCodeCommitReadOnly": {
     "arn": "arn:aws:iam::aws:policy/AWSCodeCommitReadOnly",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2015-07-09T17:05:06.000Z",
@@ -148683,15 +148880,125 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2015-07-09T17:05:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:BatchGet*",
+                "codecommit:BatchDescribe*",
+                "codecommit:Describe*",
+                "codecommit:EvaluatePullRequestApprovalRules",
+                "codecommit:Get*",
+                "codecommit:List*",
+                "codecommit:GitPull"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchEventsCodeCommitRulesReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "events:DescribeRule",
+                "events:ListTargetsByRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/codecommit*"
+            },
+            {
+              "Sid": "SNSSubscriptionAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sns:ListTopics",
+                "sns:ListSubscriptionsByTopic",
+                "sns:GetTopicAttributes"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "LambdaReadOnlyListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:ListFunctions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMReadOnlyListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListUsers"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMReadOnlyConsoleAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListSSHPublicKeys",
+                "iam:ListServiceSpecificCredentials",
+                "iam:ListAccessKeys",
+                "iam:GetSSHPublicKey"
+              ],
+              "Resource": "arn:aws:iam::*:user/${aws:username}"
+            },
+            {
+              "Sid": "CodeStarConnectionsReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-connections:ListConnections",
+                "codestar-connections:GetConnection"
+              ],
+              "Resource": "arn:aws:codestar-connections:*:*:connection/*"
+            },
+            {
+              "Sid": "CodeStarNotificationsReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-notifications:DescribeNotificationRule"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ArnLike": {
+                  "codestar-notifications:NotificationsForResource": "arn:aws:codecommit:*:*:*"
+                }
+              }
+            },
+            {
+              "Sid": "CodeStarNotificationsListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-notifications:ListNotificationRules",
+                "codestar-notifications:ListEventTypes",
+                "codestar-notifications:ListTargets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonCodeGuruReviewerReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codeguru-reviewer:DescribeRepositoryAssociation",
+                "codeguru-reviewer:ListRepositoryAssociations",
+                "codeguru-reviewer:DescribeCodeReview",
+                "codeguru-reviewer:ListCodeReviews"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-07-09T17:05:06.000Z",
-    "lastUpdatedDate": "2021-08-18T18:18:01.000Z"
+    "lastUpdatedDate": "2025-01-10T20:07:07.000Z"
   },
   "AWSCodeCommitPowerUser": {
     "arn": "arn:aws:iam::aws:policy/AWSCodeCommitPowerUser",
-    "latestVersionId": "v15",
-    "versionsCount": 15,
+    "latestVersionId": "v16",
+    "versionsCount": 16,
     "versions": {
       "v1": {
         "createdDate": "2015-07-09T17:06:49.000Z",
@@ -150636,10 +150943,216 @@
             }
           ]
         }
+      },
+      "v16": {
+        "createdDate": "2015-07-09T17:06:49.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:AssociateApprovalRuleTemplateWithRepository",
+                "codecommit:BatchAssociateApprovalRuleTemplateWithRepositories",
+                "codecommit:BatchDisassociateApprovalRuleTemplateFromRepositories",
+                "codecommit:BatchGet*",
+                "codecommit:BatchDescribe*",
+                "codecommit:Create*",
+                "codecommit:DeleteBranch",
+                "codecommit:DeleteFile",
+                "codecommit:Describe*",
+                "codecommit:DisassociateApprovalRuleTemplateFromRepository",
+                "codecommit:EvaluatePullRequestApprovalRules",
+                "codecommit:Get*",
+                "codecommit:List*",
+                "codecommit:Merge*",
+                "codecommit:OverridePullRequestApprovalRules",
+                "codecommit:Put*",
+                "codecommit:Post*",
+                "codecommit:TagResource",
+                "codecommit:Test*",
+                "codecommit:UntagResource",
+                "codecommit:Update*",
+                "codecommit:GitPull",
+                "codecommit:GitPush"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchEventsCodeCommitRulesAccess",
+              "Effect": "Allow",
+              "Action": [
+                "events:DeleteRule",
+                "events:DescribeRule",
+                "events:DisableRule",
+                "events:EnableRule",
+                "events:PutRule",
+                "events:PutTargets",
+                "events:RemoveTargets",
+                "events:ListTargetsByRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/codecommit*"
+            },
+            {
+              "Sid": "SNSTopicAndSubscriptionAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sns:Subscribe",
+                "sns:Unsubscribe"
+              ],
+              "Resource": "arn:aws:sns:*:*:codecommit*"
+            },
+            {
+              "Sid": "SNSTopicAndSubscriptionReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sns:ListTopics",
+                "sns:ListSubscriptionsByTopic",
+                "sns:GetTopicAttributes"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "LambdaReadOnlyListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:ListFunctions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMReadOnlyListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListUsers"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMReadOnlyConsoleAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListAccessKeys",
+                "iam:ListSSHPublicKeys",
+                "iam:ListServiceSpecificCredentials"
+              ],
+              "Resource": "arn:aws:iam::*:user/${aws:username}"
+            },
+            {
+              "Sid": "IAMUserSSHKeys",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteSSHPublicKey",
+                "iam:GetSSHPublicKey",
+                "iam:ListSSHPublicKeys",
+                "iam:UpdateSSHPublicKey",
+                "iam:UploadSSHPublicKey"
+              ],
+              "Resource": "arn:aws:iam::*:user/${aws:username}"
+            },
+            {
+              "Sid": "IAMSelfManageServiceSpecificCredentials",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceSpecificCredential",
+                "iam:UpdateServiceSpecificCredential",
+                "iam:DeleteServiceSpecificCredential",
+                "iam:ResetServiceSpecificCredential"
+              ],
+              "Resource": "arn:aws:iam::*:user/${aws:username}"
+            },
+            {
+              "Sid": "CodeStarNotificationsReadWriteAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-notifications:CreateNotificationRule",
+                "codestar-notifications:DescribeNotificationRule",
+                "codestar-notifications:UpdateNotificationRule",
+                "codestar-notifications:Subscribe",
+                "codestar-notifications:Unsubscribe"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ArnLike": {
+                  "codestar-notifications:NotificationsForResource": "arn:aws:codecommit:*:*:*"
+                }
+              }
+            },
+            {
+              "Sid": "CodeStarNotificationsListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-notifications:ListNotificationRules",
+                "codestar-notifications:ListTargets",
+                "codestar-notifications:ListTagsforResource",
+                "codestar-notifications:ListEventTypes"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonCodeGuruReviewerFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codeguru-reviewer:AssociateRepository",
+                "codeguru-reviewer:DescribeRepositoryAssociation",
+                "codeguru-reviewer:ListRepositoryAssociations",
+                "codeguru-reviewer:DisassociateRepository",
+                "codeguru-reviewer:DescribeCodeReview",
+                "codeguru-reviewer:ListCodeReviews"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonCodeGuruReviewerSLRCreation",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Effect": "Allow",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/codeguru-reviewer.amazonaws.com/AWSServiceRoleForAmazonCodeGuruReviewer",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "codeguru-reviewer.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CloudWatchEventsManagedRules",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule",
+                "events:PutTargets",
+                "events:DeleteRule",
+                "events:RemoveTargets"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "events:ManagedBy": "codeguru-reviewer.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CodeStarNotificationsChatbotAccess",
+              "Effect": "Allow",
+              "Action": [
+                "chatbot:DescribeSlackChannelConfigurations",
+                "chatbot:ListMicrosoftTeamsChannelConfigurations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CodeStarConnectionsReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-connections:ListConnections",
+                "codestar-connections:GetConnection"
+              ],
+              "Resource": "arn:aws:codestar-connections:*:*:connection/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-07-09T17:06:49.000Z",
-    "lastUpdatedDate": "2023-07-17T21:49:06.000Z"
+    "lastUpdatedDate": "2025-01-10T20:07:07.000Z"
   },
   "IAMUserSSHKeys": {
     "arn": "arn:aws:iam::aws:policy/IAMUserSSHKeys",
@@ -633662,8 +634175,8 @@
   },
   "AWSCleanRoomsMLReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSCleanRoomsMLReadOnlyAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-11-29T20:55:31.000Z",
@@ -633702,15 +634215,62 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-11-29T20:55:31.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CleanRoomsConsoleNavigation",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:GetCollaboration",
+                "cleanrooms:GetConfiguredAudienceModelAssociation",
+                "cleanrooms:GetMembership",
+                "cleanrooms:ListAnalysisTemplates",
+                "cleanrooms:ListCollaborationAnalysisTemplates",
+                "cleanrooms:ListCollaborationConfiguredAudienceModelAssociations",
+                "cleanrooms:ListCollaborations",
+                "cleanrooms:ListConfiguredTableAssociations",
+                "cleanrooms:ListConfiguredTables",
+                "cleanrooms:ListMembers",
+                "cleanrooms:ListMemberships",
+                "cleanrooms:ListProtectedQueries",
+                "cleanrooms:ListSchemas",
+                "cleanrooms:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CleanRoomsMLRead",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms-ml:Get*",
+                "cleanrooms-ml:List*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PassCleanRoomsResources",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:PassMembership",
+                "cleanrooms:PassCollaboration"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-29T20:55:31.000Z",
-    "lastUpdatedDate": "2023-11-29T20:55:31.000Z"
+    "lastUpdatedDate": "2025-01-10T20:52:06.000Z"
   },
   "AWSCleanRoomsMLFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSCleanRoomsMLFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-11-29T21:02:06.000Z",
@@ -633865,10 +634425,183 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-11-29T21:02:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CleanRoomsMLFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms-ml:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PassServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/cleanrooms-ml*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "cleanrooms-ml.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CleanRoomsConsoleNavigation",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:GetCollaboration",
+                "cleanrooms:BatchGetSchema",
+                "cleanrooms:GetConfiguredAudienceModelAssociation",
+                "cleanrooms:GetMembership",
+                "cleanrooms:ListAnalysisTemplates",
+                "cleanrooms:ListCollaborationAnalysisTemplates",
+                "cleanrooms:ListCollaborationConfiguredAudienceModelAssociations",
+                "cleanrooms:ListCollaborations",
+                "cleanrooms:ListConfiguredTableAssociations",
+                "cleanrooms:ListConfiguredTables",
+                "cleanrooms:ListMembers",
+                "cleanrooms:ListMemberships",
+                "cleanrooms:ListProtectedQueries",
+                "cleanrooms:ListSchemas",
+                "cleanrooms:ListTagsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CollaborationMembershipCheck",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:ListMembers"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "cleanrooms-ml.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AssociateModels",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:CreateConfiguredAudienceModelAssociation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TagAssociations",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:TagResource"
+              ],
+              "Resource": "arn:aws:cleanrooms:*:*:membership/*/configuredaudiencemodelassociation/*"
+            },
+            {
+              "Sid": "ListRolesToPickServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListRoles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GetRoleAndListRolePoliciesToInspectServiceRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:ListRolePolicies",
+                "iam:ListAttachedRolePolicies"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/cleanrooms-ml*",
+                "arn:aws:iam::*:role/role/cleanrooms-ml*"
+              ]
+            },
+            {
+              "Sid": "ListPoliciesToInspectServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListPolicies"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GetPolicyToInspectServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion"
+              ],
+              "Resource": "arn:aws:iam::*:policy/*cleanroomsml*"
+            },
+            {
+              "Sid": "ConsoleDisplayTables",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetPartition",
+                "glue:GetPartitions",
+                "glue:GetSchema",
+                "glue:GetSchemaVersion",
+                "glue:BatchGetPartition"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsolePickOutputBucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsolePickS3Location",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "arn:aws:s3:::*cleanrooms-ml*"
+            },
+            {
+              "Sid": "ConsoleDescribeECRRepositories",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:DescribeRepositories",
+                "ecr:ListImages"
+              ],
+              "Resource": "arn:aws:ecr:*:*:repository/*"
+            },
+            {
+              "Sid": "PassCleanRoomsResources",
+              "Effect": "Allow",
+              "Action": [
+                "cleanrooms:PassMembership",
+                "cleanrooms:PassCollaboration"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-29T21:02:06.000Z",
-    "lastUpdatedDate": "2023-11-29T21:02:06.000Z"
+    "lastUpdatedDate": "2025-01-10T20:07:07.000Z"
   },
   "NeptuneGraphReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/NeptuneGraphReadOnlyAccess",
