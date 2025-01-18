@@ -174045,8 +174045,8 @@
   },
   "Billing": {
     "arn": "arn:aws:iam::aws:policy/job-function/Billing",
-    "latestVersionId": "v13",
-    "versionsCount": 13,
+    "latestVersionId": "v14",
+    "versionsCount": 14,
     "versions": {
       "v1": {
         "createdDate": "2016-11-10T17:33:18.000Z",
@@ -175061,10 +175061,161 @@
             }
           ]
         }
+      },
+      "v14": {
+        "createdDate": "2016-11-10T17:33:18.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "VisualEditor0",
+              "Effect": "Allow",
+              "Action": [
+                "account:GetAccountInformation",
+                "aws-portal:*Billing",
+                "aws-portal:*PaymentMethods",
+                "aws-portal:*Usage",
+                "billing:CreateBillingView",
+                "billing:DeleteBillingView",
+                "billing:GetBillingData",
+                "billing:GetBillingDetails",
+                "billing:GetBillingNotifications",
+                "billing:GetBillingPreferences",
+                "billing:GetBillingView",
+                "billing:GetContractInformation",
+                "billing:GetCredits",
+                "billing:GetIAMAccessPreference",
+                "billing:GetSellerOfRecord",
+                "billing:ListBillingViews",
+                "billing:PutContractInformation",
+                "billing:RedeemCredits",
+                "billing:GetResourcePolicy",
+                "billing:ListSourceViewsForBillingView",
+                "billing:ListTagsForResource",
+                "billing:TagResource",
+                "billing:UntagResource",
+                "billing:UpdateBillingPreferences",
+                "billing:UpdateBillingView",
+                "billing:UpdateIAMAccessPreference",
+                "budgets:CreateBudgetAction",
+                "budgets:DeleteBudgetAction",
+                "budgets:DescribeBudgetActionsForBudget",
+                "budgets:DescribeBudgetAction",
+                "budgets:DescribeBudgetActionsForAccount",
+                "budgets:DescribeBudgetActionHistories",
+                "budgets:ExecuteBudgetAction",
+                "budgets:ModifyBudget",
+                "budgets:UpdateBudgetAction",
+                "budgets:ViewBudget",
+                "ce:CreateCostCategoryDefinition",
+                "ce:CreateNotificationSubscription",
+                "ce:CreateReport",
+                "ce:DeleteCostCategoryDefinition",
+                "ce:DeleteNotificationSubscription",
+                "ce:DeleteReport",
+                "ce:DescribeCostCategoryDefinition",
+                "ce:GetCostAndUsage",
+                "ce:ListCostAllocationTags",
+                "ce:ListCostCategoryDefinitions",
+                "ce:ListTagsForResource",
+                "ce:TagResource",
+                "ce:UpdateCostAllocationTagsStatus",
+                "ce:UpdateNotificationSubscription",
+                "ce:UpdatePreferences",
+                "ce:UpdateReport",
+                "ce:UpdateCostCategoryDefinition",
+                "ce:UntagResource",
+                "ce:StartCostAllocationTagBackfill",
+                "ce:ListCostAllocationTagBackfillHistory",
+                "ce:GetTags",
+                "ce:GetDimensionValues",
+                "consolidatedbilling:GetAccountBillingRole",
+                "consolidatedbilling:ListLinkedAccounts",
+                "cur:DeleteReportDefinition",
+                "cur:DescribeReportDefinitions",
+                "cur:GetClassicReport",
+                "cur:GetClassicReportPreferences",
+                "cur:GetUsageReport",
+                "cur:ModifyReportDefinition",
+                "cur:PutClassicReportPreferences",
+                "cur:PutReportDefinition",
+                "cur:ValidateReportDestination",
+                "freetier:GetFreeTierAlertPreference",
+                "freetier:GetFreeTierUsage",
+                "freetier:PutFreeTierAlertPreference",
+                "invoicing:BatchGetInvoiceProfile",
+                "invoicing:CreateInvoiceUnit",
+                "invoicing:DeleteInvoiceUnit",
+                "invoicing:GetInvoiceEmailDeliveryPreferences",
+                "invoicing:GetInvoicePDF",
+                "invoicing:GetInvoiceUnit",
+                "invoicing:ListInvoiceSummaries",
+                "invoicing:ListInvoiceUnits",
+                "invoicing:ListTagsForResource",
+                "invoicing:PutInvoiceEmailDeliveryPreferences",
+                "invoicing:TagResource",
+                "invoicing:UntagResource",
+                "invoicing:UpdateInvoiceUnit",
+                "payments:CreateFinancingApplication",
+                "payments:CreatePaymentInstrument",
+                "payments:DeletePaymentInstrument",
+                "payments:GetFinancingApplication",
+                "payments:GetFinancingLine",
+                "payments:GetFinancingLineWithdrawal",
+                "payments:GetFinancingOption",
+                "payments:GetPaymentInstrument",
+                "payments:GetPaymentStatus",
+                "payments:ListFinancingApplications",
+                "payments:ListFinancingLines",
+                "payments:ListFinancingLineWithdrawals",
+                "payments:ListPaymentPreferences",
+                "payments:ListPaymentProgramOptions",
+                "payments:ListPaymentProgramStatus",
+                "payments:ListTagsForResource",
+                "payments:ListPaymentInstruments",
+                "payments:MakePayment",
+                "payments:TagResource",
+                "payments:UntagResource",
+                "payments:UpdateFinancingApplication",
+                "payments:UpdatePaymentInstrument",
+                "payments:UpdatePaymentPreferences",
+                "pricing:DescribeServices",
+                "purchase-orders:AddPurchaseOrder",
+                "purchase-orders:DeletePurchaseOrder",
+                "purchase-orders:GetPurchaseOrder",
+                "purchase-orders:ListPurchaseOrderInvoices",
+                "purchase-orders:ListPurchaseOrders",
+                "purchase-orders:ListTagsForResource",
+                "purchase-orders:ModifyPurchaseOrders",
+                "purchase-orders:TagResource",
+                "purchase-orders:UntagResource",
+                "purchase-orders:UpdatePurchaseOrder",
+                "purchase-orders:UpdatePurchaseOrderStatus",
+                "purchase-orders:ViewPurchaseOrders",
+                "support:CreateCase",
+                "support:AddAttachmentsToSet",
+                "sustainability:GetCarbonFootprintSummary",
+                "tax:BatchPutTaxRegistration",
+                "tax:DeleteTaxRegistration",
+                "tax:GetExemptions",
+                "tax:GetTaxInheritance",
+                "tax:GetTaxInterview",
+                "tax:GetTaxRegistration",
+                "tax:GetTaxRegistrationDocument",
+                "tax:ListTaxRegistrations",
+                "tax:PutTaxInheritance",
+                "tax:PutTaxInterview",
+                "tax:PutTaxRegistration",
+                "tax:UpdateExemptions"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2016-11-10T17:33:18.000Z",
-    "lastUpdatedDate": "2024-12-01T17:51:07.000Z"
+    "lastUpdatedDate": "2025-01-18T00:07:06.000Z"
   },
   "IAMUserChangePassword": {
     "arn": "arn:aws:iam::aws:policy/IAMUserChangePassword",
@@ -612956,8 +613107,8 @@
   },
   "AWSDMSServerlessServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSDMSServerlessServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-05-18T20:28:05.000Z",
@@ -613020,10 +613171,74 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-05-18T20:28:05.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "id0",
+              "Effect": "Allow",
+              "Action": [
+                "dms:CreateReplicationInstance",
+                "dms:CreateReplicationTask"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "dms:req-tag/ResourceCreatedBy": "DMSServerless"
+                }
+              }
+            },
+            {
+              "Sid": "id1",
+              "Effect": "Allow",
+              "Action": [
+                "dms:DescribeReplicationInstances",
+                "dms:DescribeReplicationTasks"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "id2",
+              "Effect": "Allow",
+              "Action": [
+                "dms:StartReplicationTask",
+                "dms:StopReplicationTask",
+                "dms:ModifyReplicationTask",
+                "dms:DeleteReplicationTask",
+                "dms:ModifyReplicationInstance",
+                "dms:DeleteReplicationInstance"
+              ],
+              "Resource": [
+                "arn:aws:dms:*:*:rep:*",
+                "arn:aws:dms:*:*:task:*"
+              ],
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "aws:ResourceTag/ResourceCreatedBy": "DMSServerless"
+                }
+              }
+            },
+            {
+              "Sid": "id3",
+              "Effect": "Allow",
+              "Action": [
+                "dms:TestConnection",
+                "dms:DeleteConnection"
+              ],
+              "Resource": [
+                "arn:aws:dms:*:*:rep:*",
+                "arn:aws:dms:*:*:endpoint:*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-05-18T20:28:05.000Z",
-    "lastUpdatedDate": "2023-05-18T20:28:05.000Z"
+    "lastUpdatedDate": "2025-01-17T08:37:06.000Z"
   },
   "AmazonSecurityLakeAdministrator": {
     "arn": "arn:aws:iam::aws:policy/AmazonSecurityLakeAdministrator",
@@ -710244,5 +710459,43 @@
     },
     "createdDate": "2025-01-08T21:22:06.000Z",
     "lastUpdatedDate": "2025-01-08T21:22:06.000Z"
+  },
+  "AmazonSageMakerPartnerAppsFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonSageMakerPartnerAppsFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-01-17T18:37:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonSageMakerPartnerListAppsPermission",
+              "Effect": "Allow",
+              "Action": "sagemaker:ListPartnerApps",
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonSageMakerPartnerAppsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreatePartnerAppPresignedUrl",
+                "sagemaker:DescribePartnerApp",
+                "sagemaker:CallPartnerAppApi"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": "arn:aws:sagemaker:*:*:partner-app/*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-01-17T18:37:06.000Z",
+    "lastUpdatedDate": "2025-01-17T18:37:06.000Z"
   }
 }
