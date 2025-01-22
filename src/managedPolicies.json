@@ -156283,8 +156283,8 @@
   },
   "CloudWatchEventsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchEventsFullAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2016-01-14T18:37:08.000Z",
@@ -156386,10 +156386,91 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2016-01-14T18:37:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "EventBridgeActions",
+              "Effect": "Allow",
+              "Action": [
+                "events:*",
+                "schemas:*",
+                "scheduler:*",
+                "pipes:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMCreateServiceLinkedRoleForApiDestinations",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/apidestinations.events.amazonaws.com/AWSServiceRoleForAmazonEventBridgeApiDestinations",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "apidestinations.events.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IAMCreateServiceLinkedRoleForAmazonEventBridgeSchemas",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/schemas.amazonaws.com/AWSServiceRoleForSchemas",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "schemas.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SecretsManagerAccessForApiDestinations",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret",
+                "secretsmanager:UpdateSecret",
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:PutSecretValue"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:events!*"
+            },
+            {
+              "Sid": "IAMPassRoleForCloudWatchEvents",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/AWS_Events_Invoke_Targets"
+            },
+            {
+              "Sid": "IAMPassRoleAccessForScheduler",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "scheduler.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IAMPassRoleAccessForPipes",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "pipes.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2016-01-14T18:37:08.000Z",
-    "lastUpdatedDate": "2022-12-01T17:05:05.000Z"
+    "lastUpdatedDate": "2025-01-22T02:07:06.000Z"
   },
   "AWSCertificateManagerFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSCertificateManagerFullAccess",
@@ -331980,8 +332061,8 @@
   },
   "AmazonEventBridgeFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonEventBridgeFullAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2019-07-11T14:08:55.000Z",
@@ -332209,10 +332290,96 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2019-07-11T14:08:55.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "EventBridgeActions",
+              "Effect": "Allow",
+              "Action": [
+                "events:*",
+                "schemas:*",
+                "scheduler:*",
+                "pipes:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMCreateServiceLinkedRoleForApiDestinations",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/apidestinations.events.amazonaws.com/AWSServiceRoleForAmazonEventBridgeApiDestinations",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "apidestinations.events.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IAMCreateServiceLinkedRoleForAmazonEventBridgeSchemas",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/schemas.amazonaws.com/AWSServiceRoleForSchemas",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "schemas.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SecretsManagerAccessForApiDestinations",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret",
+                "secretsmanager:UpdateSecret",
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:PutSecretValue"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:events!*"
+            },
+            {
+              "Sid": "IAMPassRoleAccessForEventBridge",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "events.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IAMPassRoleAccessForScheduler",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "scheduler.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IAMPassRoleAccessForPipes",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "pipes.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-07-11T14:08:55.000Z",
-    "lastUpdatedDate": "2022-12-01T17:00:46.000Z"
+    "lastUpdatedDate": "2025-01-22T01:37:06.000Z"
   },
   "CloudWatch-CrossAccountAccess": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudWatch-CrossAccountAccess",
@@ -611462,8 +611629,8 @@
   },
   "ROSAAmazonEBSCSIDriverOperatorPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/ROSAAmazonEBSCSIDriverOperatorPolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-04-20T22:36:00.000Z",
@@ -611590,10 +611757,146 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-04-20T22:36:00.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeTags",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVolumesModifications"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachVolume",
+                "ec2:DetachVolume"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteVolume",
+                "ec2:ModifyVolume"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVolume"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateVolumeFromSnapshot",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVolume"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:snapshot/*"
+              ]
+            },
+            {
+              "Sid": "CreateSnapshotResourceTag",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSnapshot"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Sid": "CreateSnapshotRequestTag",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSnapshot"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:snapshot/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteSnapshot"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:snapshot/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/red-hat-managed": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:snapshot/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateVolume",
+                    "CreateSnapshot"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-04-20T22:36:00.000Z",
-    "lastUpdatedDate": "2023-04-20T22:36:00.000Z"
+    "lastUpdatedDate": "2025-01-22T00:52:12.000Z"
   },
   "ROSAIngressOperatorPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/ROSAIngressOperatorPolicy",
@@ -707299,8 +707602,8 @@
   },
   "SageMakerStudioFullAccess": {
     "arn": "arn:aws:iam::aws:policy/SageMakerStudioFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-28T00:06:07.000Z",
@@ -707671,10 +707974,382 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-28T00:06:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonDataZoneStatement",
+              "Effect": "Allow",
+              "Action": [
+                "datazone:*"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "ReadOnlyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey",
+                "kms:ListAliases",
+                "iam:ListRoles",
+                "sso:DescribeRegisteredRegions",
+                "s3:ListAllMyBuckets",
+                "redshift:DescribeClusters",
+                "redshift-serverless:ListWorkgroups",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "secretsmanager:ListSecrets",
+                "iam:ListUsers",
+                "glue:GetDatabases",
+                "codeconnections:ListConnections",
+                "codeconnections:ListTagsForResource",
+                "codewhisperer:ListProfiles",
+                "bedrock:ListInferenceProfiles",
+                "bedrock:ListFoundationModels",
+                "bedrock:ListTagsForResource",
+                "aoss:ListSecurityPolicies"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "BucketReadOnlyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "arn:aws:s3:::*"
+            },
+            {
+              "Sid": "CreateBucketStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-datazone*",
+                "arn:aws:s3:::amazon-sagemaker*"
+              ]
+            },
+            {
+              "Sid": "ConfigureBucketStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutBucketCORS",
+                "s3:PutBucketPolicy",
+                "s3:PutBucketVersioning"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-sagemaker*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RamCreateResourceStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ram:CreateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "ram:RequestedResourceType": "datazone:Domain"
+                }
+              }
+            },
+            {
+              "Sid": "RamResourceStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ram:DeleteResourceShare",
+                "ram:AssociateResourceShare",
+                "ram:DisassociateResourceShare",
+                "ram:RejectResourceShareInvitation"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:ResourceShareName": [
+                    "DataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "RamResourceReadOnlyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ram:GetResourceShares",
+                "ram:GetResourceShareInvitations",
+                "ram:GetResourceShareAssociations",
+                "ram:ListResourceSharePermissions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMPassRoleStatement",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonSageMaker*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:passedToService": "datazone.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IAMGetPolicyStatement",
+              "Effect": "Allow",
+              "Action": "iam:GetPolicy",
+              "Resource": [
+                "arn:aws:iam::*:policy/service-role/AmazonDataZoneRedshiftAccessPolicy*"
+              ]
+            },
+            {
+              "Sid": "DataZoneTagOnCreateDomainProjectTags",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:AmazonDataZone-*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonDataZoneDomain",
+                    "AmazonDataZoneProject"
+                  ]
+                },
+                "StringLike": {
+                  "aws:RequestTag/AmazonDataZoneDomain": "dzd_*",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "dzd_*"
+                }
+              }
+            },
+            {
+              "Sid": "DataZoneTagOnCreate",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:AmazonDataZone-*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonDataZoneDomain"
+                  ]
+                },
+                "StringLike": {
+                  "aws:RequestTag/AmazonDataZoneDomain": "dzd_*",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "dzd_*"
+                }
+              }
+            },
+            {
+              "Sid": "CreateSecretStatement",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:AmazonDataZone-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AmazonDataZoneDomain": "dzd_*"
+                }
+              }
+            },
+            {
+              "Sid": "ConnectionStatement",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:GetConnection"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*"
+              ]
+            },
+            {
+              "Sid": "TagCodeConnectionsStatement",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:host/*"
+              ],
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "for-use-with-all-datazone-projects"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:RequestTag/for-use-with-all-datazone-projects": "true"
+                }
+              }
+            },
+            {
+              "Sid": "UntagCodeConnectionsStatement",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:UntagResource"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:host/*"
+              ],
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": "for-use-with-all-datazone-projects"
+                }
+              }
+            },
+            {
+              "Sid": "SSMParameterStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter",
+                "ssm:GetParametersByPath",
+                "ssm:PutParameter",
+                "ssm:DeleteParameter"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:parameter/amazon/datazone/q*",
+                "arn:aws:ssm:*:*:parameter/amazon/datazone/genAI*",
+                "arn:aws:ssm:*:*:parameter/amazon/datazone/profiles*"
+              ]
+            },
+            {
+              "Sid": "UseKMSKeyPermissionsStatement",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/EnableKeyForAmazonDataZone": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/EnableKeyForAmazonDataZone": "false"
+                },
+                "StringLike": {
+                  "kms:ViaService": "ssm.*.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SecurityPolicyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "aoss:GetSecurityPolicy",
+                "aoss:CreateSecurityPolicy"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aoss:collection": "bedrock-ide-*"
+                }
+              }
+            },
+            {
+              "Sid": "GetFoundationModelStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetFoundationModel",
+                "bedrock:GetFoundationModelAvailability"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*::foundation-model/*"
+              ]
+            },
+            {
+              "Sid": "GetInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:inference-profile/*",
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ]
+            },
+            {
+              "Sid": "ApplicationInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:CreateInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "true",
+                  "aws:RequestTag/AmazonDataZoneDomain": "false"
+                }
+              }
+            },
+            {
+              "Sid": "TagApplicationInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "true",
+                  "aws:RequestTag/AmazonDataZoneProject": "true",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "false",
+                  "aws:RequestTag/AmazonDataZoneDomain": "false"
+                }
+              }
+            },
+            {
+              "Sid": "DeleteApplicationInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:DeleteInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "true",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "false"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-28T00:06:07.000Z",
-    "lastUpdatedDate": "2024-11-28T00:06:07.000Z"
+    "lastUpdatedDate": "2025-01-21T22:52:06.000Z"
   },
   "DeclarativePoliciesEC2Report": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/DeclarativePoliciesEC2Report",
