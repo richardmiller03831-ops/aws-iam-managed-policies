@@ -230040,8 +230040,8 @@
   },
   "AWSCloud9User": {
     "arn": "arn:aws:iam::aws:policy/AWSCloud9User",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2017-11-30T16:16:17.000Z",
@@ -230507,10 +230507,110 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2017-11-30T16:16:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:UpdateUserSettings",
+                "cloud9:GetUserSettings",
+                "cloud9:GetMigrationExperiences",
+                "iam:GetUser",
+                "iam:ListUsers",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:CreateEnvironmentEC2",
+                "cloud9:CreateEnvironmentSSH"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "cloud9:OwnerArn": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:GetUserPublicKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "cloud9:UserArn": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:DescribeEnvironmentMemberships"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "Null": {
+                  "cloud9:UserArn": "true",
+                  "cloud9:EnvironmentId": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "cloud9.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession",
+                "ssm:GetConnectionStatus"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "ssm:resourceTag/aws:cloud9:environment": "*"
+                },
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloud9.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-11-30T16:16:17.000Z",
-    "lastUpdatedDate": "2023-10-11T13:24:10.000Z"
+    "lastUpdatedDate": "2025-01-27T10:07:06.000Z"
   },
   "AWSCloud9Administrator": {
     "arn": "arn:aws:iam::aws:policy/AWSCloud9Administrator",
@@ -230720,8 +230820,8 @@
   },
   "AWSCloud9EnvironmentMember": {
     "arn": "arn:aws:iam::aws:policy/AWSCloud9EnvironmentMember",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2017-11-30T16:18:28.000Z",
@@ -230868,10 +230968,69 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2017-11-30T16:18:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:GetUserSettings",
+                "cloud9:UpdateUserSettings",
+                "cloud9:GetMigrationExperiences",
+                "iam:GetUser",
+                "iam:ListUsers"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:DescribeEnvironmentMemberships"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "Null": {
+                  "cloud9:UserArn": "true",
+                  "cloud9:EnvironmentId": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession",
+                "ssm:GetConnectionStatus"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "ssm:resourceTag/aws:cloud9:environment": "*"
+                },
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloud9.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-11-30T16:18:28.000Z",
-    "lastUpdatedDate": "2023-10-11T12:13:40.000Z"
+    "lastUpdatedDate": "2025-01-27T10:07:07.000Z"
   },
   "AlexaForBusinessFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AlexaForBusinessFullAccess",
@@ -548415,8 +548574,8 @@
   },
   "AWSIncidentManagerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSIncidentManagerServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2021-05-10T03:34:45.000Z",
@@ -548494,10 +548653,58 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2021-05-10T03:34:45.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "UpdateIncidentRecordPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ssm-incidents:ListIncidentRecords",
+                "ssm-incidents:CreateTimelineEvent"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RelatedOpsItemPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CreateOpsItem",
+                "ssm:AssociateOpsItemRelatedItem"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IncidentEngagementPermissions",
+              "Effect": "Allow",
+              "Action": "ssm-contacts:StartEngagement",
+              "Resource": "*"
+            },
+            {
+              "Sid": "PutMetricDataPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/IncidentManager",
+                    "AWS/Usage"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-05-10T03:34:45.000Z",
-    "lastUpdatedDate": "2022-12-05T02:11:58.000Z"
+    "lastUpdatedDate": "2025-01-28T02:52:06.000Z"
   },
   "AWSIncidentManagerResolverAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSIncidentManagerResolverAccess",
