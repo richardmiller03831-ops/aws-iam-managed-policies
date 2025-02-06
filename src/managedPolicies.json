@@ -664563,8 +664563,8 @@
   },
   "GameLiftContainerFleetPolicy": {
     "arn": "arn:aws:iam::aws:policy/GameLiftContainerFleetPolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-12T19:28:49.000Z",
@@ -664614,10 +664614,60 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-12T19:28:49.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "WriteGameSessionLogsToLogStream",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:PutRetentionPolicy"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:gamelift-*:log-stream:*"
+            },
+            {
+              "Sid": "CreateLogGroupToStoreGameSessionLogs",
+              "Effect": "Allow",
+              "Action": "logs:CreateLogGroup",
+              "Resource": "arn:aws:logs:*:*:log-group:gamelift-*"
+            },
+            {
+              "Sid": "WriteGameSessionLogsToS3Bucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutObject",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": [
+                "arn:aws:s3:::gamelift-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "s3:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RetrieveComputeAuthToken",
+              "Effect": "Allow",
+              "Action": [
+                "gamelift:GetComputeAuthToken"
+              ],
+              "Resource": [
+                "arn:aws:gamelift:*:*:containerfleet/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-12T19:28:49.000Z",
-    "lastUpdatedDate": "2024-11-12T19:28:49.000Z"
+    "lastUpdatedDate": "2025-02-05T20:37:06.000Z"
   },
   "AmazonDataZoneBedrockModelManagementPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonDataZoneBedrockModelManagementPolicy",
