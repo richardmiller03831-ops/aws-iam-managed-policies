@@ -532727,8 +532727,8 @@
   },
   "AmazonEMRContainersServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonEMRContainersServiceRolePolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2020-12-09T00:38:19.000Z",
@@ -532843,10 +532843,61 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2020-12-09T00:38:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "eks:DescribeCluster",
+                "eks:ListNodeGroups",
+                "eks:DescribeNodeGroup",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups",
+                "elasticloadbalancing:DescribeInstanceHealth",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "eks:ListPodIdentityAssociations",
+                "eks:DescribePodIdentityAssociation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm:ImportCertificate",
+                "acm:AddTagsToCertificate"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/emr-container:endpoint:managed-certificate": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm:DeleteCertificate"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/emr-container:endpoint:managed-certificate": "true"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-12-09T00:38:19.000Z",
-    "lastUpdatedDate": "2023-03-10T22:58:13.000Z"
+    "lastUpdatedDate": "2025-02-06T21:07:07.000Z"
   },
   "EC2InstanceProfileForImageBuilderECRContainerBuilds": {
     "arn": "arn:aws:iam::aws:policy/EC2InstanceProfileForImageBuilderECRContainerBuilds",
