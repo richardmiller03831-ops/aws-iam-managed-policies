@@ -204892,8 +204892,8 @@
   },
   "AWSElasticLoadBalancingServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSElasticLoadBalancingServiceRolePolicy",
-    "latestVersionId": "v8",
-    "versionsCount": 8,
+    "latestVersionId": "v9",
+    "versionsCount": 9,
     "versions": {
       "v1": {
         "createdDate": "2017-09-19T22:19:04.000Z",
@@ -205240,10 +205240,59 @@
             }
           ]
         }
+      },
+      "v9": {
+        "createdDate": "2017-09-19T22:19:04.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAddresses",
+                "ec2:DescribeCoipPools",
+                "ec2:DescribeInstances",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeClassicLinkInstances",
+                "ec2:DescribeVpcClassicLink",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateNetworkInterface",
+                "ec2:DeleteNetworkInterface",
+                "ec2:GetCoipPoolUsage",
+                "ec2:GetSecurityGroupsForVpc",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:AllocateAddress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:AssociateAddress",
+                "ec2:DisassociateAddress",
+                "ec2:AttachNetworkInterface",
+                "ec2:DetachNetworkInterface",
+                "ec2:AssignPrivateIpAddresses",
+                "ec2:AssignIpv6Addresses",
+                "ec2:ReleaseAddress",
+                "ec2:UnassignIpv6Addresses",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:AllocateIpamPoolCidr",
+                "logs:CreateLogDelivery",
+                "logs:GetLogDelivery",
+                "logs:UpdateLogDelivery",
+                "logs:DeleteLogDelivery",
+                "logs:ListLogDeliveries",
+                "outposts:GetOutpostInstanceTypes"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-09-19T22:19:04.000Z",
-    "lastUpdatedDate": "2024-10-24T22:50:24.000Z"
+    "lastUpdatedDate": "2025-02-17T20:22:06.000Z"
   },
   "AWSElasticLoadBalancingClassicServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSElasticLoadBalancingClassicServiceRolePolicy",
@@ -650898,8 +650947,8 @@
   },
   "AmazonTimestreamInfluxDBFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonTimestreamInfluxDBFullAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2024-03-14T22:53:22.000Z",
@@ -651059,10 +651108,96 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2024-03-14T22:53:22.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TimestreamInfluxDBStatement",
+              "Effect": "Allow",
+              "Action": [
+                "timestream-influxdb:CreateDbParameterGroup",
+                "timestream-influxdb:GetDbParameterGroup",
+                "timestream-influxdb:ListDbParameterGroups",
+                "timestream-influxdb:CreateDbInstance",
+                "timestream-influxdb:DeleteDbInstance",
+                "timestream-influxdb:GetDbInstance",
+                "timestream-influxdb:ListDbInstances",
+                "timestream-influxdb:TagResource",
+                "timestream-influxdb:UntagResource",
+                "timestream-influxdb:ListTagsForResource",
+                "timestream-influxdb:UpdateDbInstance",
+                "timestream-influxdb:CreateDbCluster",
+                "timestream-influxdb:GetDbCluster",
+                "timestream-influxdb:UpdateDbCluster",
+                "timestream-influxdb:DeleteDbCluster",
+                "timestream-influxdb:ListDbClusters",
+                "timestream-influxdb:ListDbInstancesForCluster"
+              ],
+              "Resource": [
+                "arn:aws:timestream-influxdb:*:*:*"
+              ]
+            },
+            {
+              "Sid": "ServiceLinkedRoleStatement",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/timestream-influxdb.amazonaws.com/AWSServiceRoleForTimestreamInfluxDB",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "timestream-influxdb.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "NetworkValidationStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "CreateEniInSubnetStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BucketValidationStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketPolicy"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-03-14T22:53:22.000Z",
-    "lastUpdatedDate": "2024-10-08T20:31:28.000Z"
+    "lastUpdatedDate": "2025-02-17T20:37:06.000Z"
   },
   "AWSEC2VssSnapshotPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSEC2VssSnapshotPolicy",
