@@ -394481,8 +394481,8 @@
   },
   "AWSLakeFormationCrossAccountManager": {
     "arn": "arn:aws:iam::aws:policy/AWSLakeFormationCrossAccountManager",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2020-08-04T20:59:46.000Z",
@@ -394901,10 +394901,92 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2020-08-04T20:59:46.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowCreateResourceShare",
+              "Effect": "Allow",
+              "Action": [
+                "ram:CreateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLikeIfExists": {
+                  "ram:RequestedResourceType": [
+                    "glue:Table",
+                    "glue:Database",
+                    "glue:Catalog"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowManageResourceShare",
+              "Effect": "Allow",
+              "Action": [
+                "ram:UpdateResourceShare",
+                "ram:DeleteResourceShare",
+                "ram:AssociateResourceShare",
+                "ram:DisassociateResourceShare",
+                "ram:GetResourceShares"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:ResourceShareName": [
+                    "LakeFormation*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowManageResourceSharePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ram:AssociateResourceSharePermission"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ArnLike": {
+                  "ram:PermissionArn": [
+                    "arn:aws:ram::aws:permission/AWSRAMLFEnabled*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowXAcctManagerPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:PutResourcePolicy",
+                "glue:DeleteResourcePolicy",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeAccount",
+                "ram:Get*",
+                "ram:List*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowOrganizationsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListRoots",
+                "organizations:ListAccountsForParent",
+                "organizations:ListOrganizationalUnitsForParent"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-08-04T20:59:46.000Z",
-    "lastUpdatedDate": "2024-03-22T18:51:56.000Z"
+    "lastUpdatedDate": "2025-02-25T00:37:06.000Z"
   },
   "AmazonLaunchWizard_Fullaccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonLaunchWizard_Fullaccess",
@@ -728429,5 +728511,241 @@
     },
     "createdDate": "2025-02-14T00:37:06.000Z",
     "lastUpdatedDate": "2025-02-14T00:37:06.000Z"
+  },
+  "SageMakerStudioBedrockKnowledgeBaseServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockKnowledgeBaseServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-02-25T02:52:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "BedrockAppInferenceProfileInvocationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetInferenceProfile",
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+              ],
+              "Resource": "arn:aws:bedrock:*:*:application-inference-profile/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "BedrockModelInvocationPermission",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*::foundation-model/*",
+                "arn:aws:bedrock:*:*:custom-model/*",
+                "arn:aws:bedrock:*:*:provisioned-model/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "bedrock:InferenceProfileArn": "false"
+                }
+              }
+            },
+            {
+              "Sid": "OpenSearchServerlessPermissions",
+              "Effect": "Allow",
+              "Action": "aoss:APIAccessAll",
+              "Resource": "arn:aws:aoss:*:*:collection/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "aoss:collection": "bedrock*"
+                }
+              }
+            },
+            {
+              "Sid": "ListDomainS3BucketPermissions",
+              "Effect": "Allow",
+              "Action": "s3:ListBucket",
+              "Resource": "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "s3:prefix": [
+                    "${aws:PrincipalTag/AmazonDataZoneDomain}/${aws:PrincipalTag/AmazonDataZoneProject}",
+                    "${aws:PrincipalTag/AmazonDataZoneDomain}/${aws:PrincipalTag/AmazonDataZoneProject}/*"
+                  ]
+                },
+                "StringNotEquals": {
+                  "aws:PrincipalTag/DomainBucketName": "",
+                  "aws:PrincipalTag/AmazonDataZoneDomain": "",
+                  "aws:PrincipalTag/AmazonDataZoneProject": ""
+                }
+              }
+            },
+            {
+              "Sid": "AccessDomainS3BucketPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion"
+              ],
+              "Resource": "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}/${aws:PrincipalTag/AmazonDataZoneDomain}/${aws:PrincipalTag/AmazonDataZoneProject}/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringNotEquals": {
+                  "aws:PrincipalTag/DomainBucketName": "",
+                  "aws:PrincipalTag/AmazonDataZoneDomain": "",
+                  "aws:PrincipalTag/AmazonDataZoneProject": ""
+                }
+              }
+            },
+            {
+              "Sid": "BedrockKnowledgeBaseKmsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "kms:EncryptionContext:aws:bedrock:arn": "arn:aws:bedrock:*:${aws:PrincipalAccount}:knowledge-base/*"
+                }
+              }
+            },
+            {
+              "Sid": "S3KmsPermissions",
+              "Effect": "Allow",
+              "Action": "kms:Decrypt",
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "s3.*.amazonaws.com"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ArnLike": {
+                  "kms:EncryptionContext:aws:s3:arn": [
+                    "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}",
+                    "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}/*"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-02-25T02:52:07.000Z",
+    "lastUpdatedDate": "2025-02-25T02:52:07.000Z"
+  },
+  "SageMakerStudioBedrockKnowledgeBaseCustomResourcePolicy": {
+    "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockKnowledgeBaseCustomResourcePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-02-25T03:37:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "OpenSearchServerlessPermissions",
+              "Effect": "Allow",
+              "Action": "aoss:APIAccessAll",
+              "Resource": "arn:aws:aoss:*:*:collection/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "aoss:collection": "bedrock*"
+                }
+              }
+            },
+            {
+              "Sid": "BedrockKnowledgeBasePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetIngestionJob",
+                "bedrock:ListIngestionJobs",
+                "bedrock:StartIngestionJob"
+              ],
+              "Resource": "arn:aws:bedrock:*:*:knowledge-base/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-02-25T03:37:06.000Z",
+    "lastUpdatedDate": "2025-02-25T03:37:06.000Z"
+  },
+  "SageMakerStudioBedrockFunctionExecutionRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockFunctionExecutionRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-02-25T03:52:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SecretsManagerReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:GetSecretValue"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:amazon-bedrock*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "KMSSameAccountBedrockViaSecretsManagerPermissions",
+              "Effect": "Allow",
+              "Action": "kms:Decrypt",
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "secretsmanager.*.amazonaws.com",
+                  "kms:EncryptionContext:SecretARN": "arn:aws:secretsmanager:*:${aws:PrincipalAccount}:secret:amazon-bedrock*"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-02-25T03:52:07.000Z",
+    "lastUpdatedDate": "2025-02-25T03:52:07.000Z"
   }
 }
