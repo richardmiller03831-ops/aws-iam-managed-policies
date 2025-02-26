@@ -308246,8 +308246,8 @@
   },
   "AmazonFSxConsoleReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonFSxConsoleReadOnlyAccess",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2018-11-28T16:35:24.000Z",
@@ -308372,10 +308372,39 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2018-11-28T16:35:24.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "FSxReadOnlyPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData",
+                "ds:DescribeDirectories",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:GetSecurityGroupsForVpc",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "firehose:ListDeliveryStreams",
+                "fsx:Describe*",
+                "fsx:ListTagsForResource",
+                "kms:DescribeKey",
+                "logs:DescribeLogGroups"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-28T16:35:24.000Z",
-    "lastUpdatedDate": "2024-01-10T20:19:18.000Z"
+    "lastUpdatedDate": "2025-02-25T15:07:07.000Z"
   },
   "AmazonFSxConsoleFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonFSxConsoleFullAccess",
