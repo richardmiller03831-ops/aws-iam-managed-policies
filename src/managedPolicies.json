@@ -377884,8 +377884,8 @@
   },
   "AmazonEKSServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonEKSServiceRolePolicy",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2020-02-21T20:10:47.000Z",
@@ -378596,10 +378596,328 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2020-02-21T20:10:47.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DetachNetworkInterface",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateNetworkInterfacePermission"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeCoipPools",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeSpotPriceHistory",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTags",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVolumesModifications",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeVpcs",
+                "ec2:GetCoipPoolUsage",
+                "ec2:GetSecurityGroupsForVpc",
+                "eks:DescribeCluster",
+                "elasticloadbalancing:DescribeListenerAttributes",
+                "elasticloadbalancing:DescribeListenerCertificates",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeSSLPolicies",
+                "elasticloadbalancing:DescribeTags",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "elasticloadbalancing:DescribeTrustStores",
+                "iam:ListAttachedRolePolicies",
+                "pricing:GetProducts",
+                "shield:GetSubscriptionState",
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteSecurityGroup",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupIngress"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/Name": "eks-cluster-sg*"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": [
+                    "kubernetes.io/cluster/*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:network-interface/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/Name": "eks-cluster-*"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "route53:AssociateVPCWithHostedZone",
+              "Resource": "arn:aws:route53:::hostedzone/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "logs:CreateLogGroup",
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/eks/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:DescribeLogStreams"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/eks/*:*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "logs:PutLogEvents",
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/eks/*:*:*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "cloudwatch:namespace": "AWS/EKS"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "eks:CreateAccessEntry",
+                "eks:DeleteAccessEntry"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "eks:accessEntryType": "STANDARD"
+                },
+                "ArnLike": {
+                  "eks:principalArn": "arn:aws:iam::*:role/aws-service-role/eks.amazonaws.com/AWSServiceRoleForAmazonEKS"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "eks:ListAssociatedAccessPolicies"
+              ],
+              "Resource": "arn:aws:eks:*:*:access-entry/*/role/${aws:PrincipalAccount}/AWSServiceRoleForAmazonEKS/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "eks:AssociateAccessPolicy",
+                "eks:DisassociateAccessPolicy"
+              ],
+              "Resource": "arn:aws:eks:*:*:access-entry/*/role/${aws:PrincipalAccount}/AWSServiceRoleForAmazonEKS/*",
+              "Condition": {
+                "StringEquals": {
+                  "eks:policyArn": [
+                    "arn:aws:eks::aws:cluster-access-policy/AmazonEKSComputePolicy",
+                    "arn:aws:eks::aws:cluster-access-policy/AmazonEKSComputeClusterPolicy",
+                    "arn:aws:eks::aws:cluster-access-policy/AmazonEKSNetworkingPolicy",
+                    "arn:aws:eks::aws:cluster-access-policy/AmazonEKSNetworkingClusterPolicy",
+                    "arn:aws:eks::aws:cluster-access-policy/AmazonEKSLoadBalancingPolicy",
+                    "arn:aws:eks::aws:cluster-access-policy/AmazonEKSLoadBalancingClusterPolicy",
+                    "arn:aws:eks::aws:cluster-access-policy/AmazonEKSBlockStoragePolicy",
+                    "arn:aws:eks::aws:cluster-access-policy/AmazonEKSBlockStorageClusterPolicy",
+                    "arn:aws:eks::aws:cluster-access-policy/AmazonEKSHybridPolicy"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteNetworkInterface"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "*"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "eks:DescribeAccessEntry",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "eks:accessEntryType": "EC2"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "events:PutRule",
+              "Resource": "arn:aws:events:*:*:rule/EKS*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "events:source": [
+                    "aws.ec2",
+                    "aws.health"
+                  ]
+                },
+                "StringEquals": {
+                  "events:ManagedBy": [
+                    "eks.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "events:PutTargets",
+              "Resource": "arn:aws:events:*:*:rule/EKS*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetInstanceProfile",
+                "iam:CreateInstanceProfile",
+                "iam:DeleteInstanceProfile",
+                "iam:RemoveRoleFromInstanceProfile"
+              ],
+              "Resource": "arn:aws:iam::*:instance-profile/eks*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteLaunchTemplate",
+                "ec2:TerminateInstances"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "*"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteLaunchTemplate",
+                "ec2:TerminateInstances"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ManagedResourceOperator": [
+                    "eks.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteVolume"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "*"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteSnapshot"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "*"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DeleteListener",
+                "elasticloadbalancing:DeleteRule",
+                "elasticloadbalancing:DeregisterTargets",
+                "elasticloadbalancing:DeleteLoadBalancer",
+                "elasticloadbalancing:DeleteTargetGroup",
+                "ec2:DeleteSecurityGroup",
+                "shield:DescribeProtection"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "*"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-02-21T20:10:47.000Z",
-    "lastUpdatedDate": "2024-11-16T17:42:18.000Z"
+    "lastUpdatedDate": "2025-02-26T21:37:06.000Z"
   },
   "ComputeOptimizerReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/ComputeOptimizerReadOnlyAccess",
@@ -670965,8 +671283,8 @@
   },
   "SageMakerStudioProjectRoleMachineLearningPolicy": {
     "arn": "arn:aws:iam::aws:policy/SageMakerStudioProjectRoleMachineLearningPolicy",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2024-11-20T21:55:27.000Z",
@@ -675882,10 +676200,868 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2024-11-20T21:55:27.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowManageSageMakerEniOnVpc",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:route-table/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": [
+                    "sagemaker.amazonaws.com",
+                    "airflow.amazonaws.com"
+                  ]
+                },
+                "ArnLike": {
+                  "ec2:Vpc": "arn:aws:ec2:*:*:vpc/${aws:PrincipalTag/VpcId}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowManageSageMakerTrainingEniOnVpc",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface",
+                "ec2:DeleteNetworkInterface",
+                "ec2:AttachNetworkInterface",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterfacePermission"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:route-table/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "ArnLike": {
+                  "ec2:Vpc": "arn:aws:ec2:*:*:vpc/${aws:PrincipalTag/VpcId}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowManageSageMakerEni",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface",
+                "ec2:AttachNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "aws:CalledViaLast": "sagemaker.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSageMakerCreateVpcEndpointOnVpcId",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc/${aws:PrincipalTag/VpcId}",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:VpcID": "${aws:PrincipalTag/VpcId}"
+                },
+                "StringEqualsIfExists": {
+                  "aws:CalledViaLast": "sagemaker.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSageMakerCreateVpcEndpoint",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc-endpoint/*"
+              ],
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "aws:CalledViaLast": "sagemaker.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSageMakerDescribeVPCResources",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "glue:ListSessions",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeDhcpOptions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSageMakerLogAccess",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogStreams",
+                "logs:GetLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/sagemaker/*"
+            },
+            {
+              "Sid": "SageMakerMlflowPermission",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:UpdateMlflowTrackingServer",
+                "sagemaker:StartMlflowTrackingServer",
+                "sagemaker:StopMlflowTrackingServer",
+                "sagemaker:DescribeMlflowTrackingServer",
+                "sagemaker:CreatePresignedMlflowTrackingServerUrl",
+                "sagemaker-mlflow:AccessUI",
+                "sagemaker-mlflow:CreateExperiment",
+                "sagemaker-mlflow:SearchExperiments",
+                "sagemaker-mlflow:GetExperiment",
+                "sagemaker-mlflow:GetExperimentByName",
+                "sagemaker-mlflow:DeleteExperiment",
+                "sagemaker-mlflow:RestoreExperiment",
+                "sagemaker-mlflow:UpdateExperiment",
+                "sagemaker-mlflow:CreateRun",
+                "sagemaker-mlflow:DeleteRun",
+                "sagemaker-mlflow:RestoreRun",
+                "sagemaker-mlflow:GetRun",
+                "sagemaker-mlflow:LogMetric",
+                "sagemaker-mlflow:LogBatch",
+                "sagemaker-mlflow:LogModel",
+                "sagemaker-mlflow:LogInputs",
+                "sagemaker-mlflow:SetExperimentTag",
+                "sagemaker-mlflow:SetTag",
+                "sagemaker-mlflow:DeleteTag",
+                "sagemaker-mlflow:LogParam",
+                "sagemaker-mlflow:GetMetricHistory",
+                "sagemaker-mlflow:SearchRuns",
+                "sagemaker-mlflow:ListArtifacts",
+                "sagemaker-mlflow:UpdateRun",
+                "sagemaker-mlflow:CreateRegisteredModel",
+                "sagemaker-mlflow:GetRegisteredModel",
+                "sagemaker-mlflow:RenameRegisteredModel",
+                "sagemaker-mlflow:UpdateRegisteredModel",
+                "sagemaker-mlflow:DeleteRegisteredModel",
+                "sagemaker-mlflow:GetLatestModelVersions",
+                "sagemaker-mlflow:CreateModelVersion",
+                "sagemaker-mlflow:GetModelVersion",
+                "sagemaker-mlflow:UpdateModelVersion",
+                "sagemaker-mlflow:DeleteModelVersion",
+                "sagemaker-mlflow:SearchModelVersions",
+                "sagemaker-mlflow:GetDownloadURIForModelVersionArtifacts",
+                "sagemaker-mlflow:TransitionModelVersionStage",
+                "sagemaker-mlflow:SearchRegisteredModels",
+                "sagemaker-mlflow:SetRegisteredModelTag",
+                "sagemaker-mlflow:DeleteRegisteredModelTag",
+                "sagemaker-mlflow:DeleteModelVersionTag",
+                "sagemaker-mlflow:DeleteRegisteredModelAlias",
+                "sagemaker-mlflow:SetRegisteredModelAlias",
+                "sagemaker-mlflow:GetModelVersionByAlias"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:mlflow-tracking-server/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerBYOFSPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "elasticfilesystem:DescribeMountTargets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SageMakerBYOIPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeImageVersion",
+                "sagemaker:ListImageVersions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SageMakerStudioAppDescribeImageActionPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeImage"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:image/*"
+            },
+            {
+              "Sid": "SageMakerPipelinesSTSPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sts:GetCallerIdentity"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SageMakerLogPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/sagemaker/*"
+            },
+            {
+              "Sid": "SageMakerCreatePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateTrainingJob",
+                "sagemaker:CreateTransformJob",
+                "sagemaker:CreateProcessingJob",
+                "sagemaker:CreateAutoMLJob",
+                "sagemaker:CreateAutoMLJobV2",
+                "sagemaker:CreateHyperParameterTuningJob",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateEndpoint",
+                "sagemaker:CreateModel",
+                "sagemaker:CreateModelPackage",
+                "sagemaker:CreateModelPackageGroup",
+                "sagemaker:CreateInferenceComponent",
+                "sagemaker:CreatePipeline",
+                "sagemaker:CreateInferenceRecommendationsJob"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}",
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerInferencePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:StopTrainingJob",
+                "sagemaker:StopProcessingJob",
+                "sagemaker:StopAutoMLJob",
+                "sagemaker:StopHyperParameterTuningJob",
+                "sagemaker:UpdateTrainingJob",
+                "sagemaker:BatchGetMetrics",
+                "sagemaker:BatchPutMetrics",
+                "sagemaker:DeleteEndpointConfig",
+                "sagemaker:DeleteEndpoint",
+                "sagemaker:UpdateEndpoint",
+                "sagemaker:UpdateEndpointWeightsAndCapacities",
+                "sagemaker:UpdateInferenceComponentRuntimeConfig",
+                "sagemaker:BatchDescribeModelPackage",
+                "sagemaker:UpdateModelPackage",
+                "sagemaker:DeleteModel",
+                "sagemaker:DeleteModelPackage",
+                "sagemaker:DeleteModelPackageGroup",
+                "sagemaker:DeleteInferenceComponent",
+                "sagemaker:InvokeEndpoint",
+                "sagemaker:InvokeEndpointAsync",
+                "sagemaker:InvokeEndpointWithResponseStream",
+                "sagemaker:DescribeInferenceComponent",
+                "sagemaker:DescribeEndpointConfig",
+                "sagemaker:DescribeModel",
+                "sagemaker:DescribeOptimizationJob",
+                "sagemaker:DescribeEndpoint"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}",
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerUpdateInferenceComponentRuntimeConfigAutoscalingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:UpdateInferenceComponentRuntimeConfig"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "application-autoscaling.amazonaws.com",
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerDescribeUpdateDeletePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeInferenceRecommendationsJob",
+                "sagemaker:DescribeModelPackage",
+                "sagemaker:DescribeModelPackageGroup",
+                "sagemaker:UpdatePipeline",
+                "sagemaker:DescribePipeline",
+                "sagemaker:DescribePipelineExecution",
+                "sagemaker:DescribePipelineDefinitionForExecution",
+                "sagemaker:DeletePipeline",
+                "sagemaker:UpdatePipelineExecution",
+                "sagemaker:StartPipelineExecution",
+                "sagemaker:StopPipelineExecution",
+                "sagemaker:DescribeTransformJob",
+                "sagemaker:StopTransformJob",
+                "sagemaker:RetryPipelineExecution",
+                "sagemaker:SendPipelineExecutionStepSuccess",
+                "sagemaker:SendPipelineExecutionStepFailure",
+                "sagemaker:DescribeHyperParameterTuningJob",
+                "sagemaker:DescribeAutoMLJob",
+                "sagemaker:DescribeAutoMLJobV2",
+                "sagemaker:DescribeProcessingJob",
+                "sagemaker:DescribeTrainingJob"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}",
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerLineageSpecialPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateContext",
+                "sagemaker:CreateArtifact",
+                "sagemaker:CreateAction",
+                "sagemaker:AddAssociation",
+                "sagemaker:DeleteAssociation",
+                "sagemaker:DeleteContext",
+                "sagemaker:DeleteAction",
+                "sagemaker:DeleteArtifact"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}",
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerModelRegistryLineageSpecialPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:QueryLineage",
+                "sagemaker:DescribeAction",
+                "sagemaker:DescribeArtifact",
+                "sagemaker:DescribeTrialComponent",
+                "sagemaker:DescribeContext"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SageMakerListPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:GetSearchSuggestions",
+                "sagemaker:ListTrainingJobs",
+                "sagemaker:ListTransformJobs",
+                "sagemaker:ListProcessingJobs",
+                "sagemaker:ListAutoMLJobs",
+                "sagemaker:ListHyperParameterTuningJobs",
+                "sagemaker:ListInferenceComponents",
+                "sagemaker:ListEndpoints",
+                "sagemaker:ListEndpointConfigs",
+                "sagemaker:ListModels",
+                "sagemaker:ListModelPackages",
+                "sagemaker:ListModelPackageGroups",
+                "sagemaker:ListModelMetadata",
+                "sagemaker:ListMlflowTrackingServers",
+                "sagemaker:ListArtifacts",
+                "sagemaker:ListHubs",
+                "sagemaker:ListPipelines",
+                "sagemaker:ListContexts"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerSearchPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:Search"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true",
+                  "sagemaker:SearchVisibilityCondition/Tags.AmazonDataZoneProject/EqualsIfExists": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerListPermissionsTagRestricted",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:ListCandidatesForAutoMLJob",
+                "sagemaker:ListTrainingJobsForHyperParameterTuningJob",
+                "sagemaker:ListAssociations",
+                "sagemaker:ListHubContents",
+                "sagemaker:ListPipelineExecutionSteps",
+                "sagemaker:ListPipelineExecutions",
+                "sagemaker:ListPipelineParametersForExecution"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}",
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerECRPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:BatchGetImage",
+                "ecr:DescribeImages",
+                "ecr:GetDownloadUrlForLayer"
+              ],
+              "Resource": "arn:aws:ecr:*:*:repository/*"
+            },
+            {
+              "Sid": "SageMakerECRGetAuthorizationTokenPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:GetAuthorizationToken"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryResourceGroupGetPermission",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:GetGroupQuery"
+              ],
+              "Resource": "arn:aws:resource-groups:*:*:group/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryResourceGroupListPermission",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:ListGroupResources"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryResourceGroupWritePermission",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:CreateGroup",
+                "resource-groups:Tag"
+              ],
+              "Resource": "arn:aws:resource-groups:*:*:group/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/sagemaker:collection": "false"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerModelRegistryResourceGroupDeletePermission",
+              "Effect": "Allow",
+              "Action": [
+                "resource-groups:DeleteGroup"
+              ],
+              "Resource": "arn:aws:resource-groups:*:*:group/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/sagemaker:collection": "false"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerMLFlowModelRegistrationPermission",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeModelPackageGroup"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:model-package-group/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerStudioCreatePresignedDomainUrlForUserProfile",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreatePresignedDomainUrl"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:user-profile/*/${aws:PrincipalTag/datazone:userId}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}",
+                  "aws:PrincipalTag/EnableSageMakerMLWorkloadsPermissions": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerStudioAppListActionsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:ListApps",
+                "sagemaker:ListDomains",
+                "sagemaker:ListUserProfiles",
+                "sagemaker:ListSpaces"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SageMakerStudioAppDescribeDomainActionsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeDomain"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerStudioAppDescribeJupyterLabAppActionPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeApp"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:app/*/*/jupyterlab/*",
+                "arn:aws:sagemaker:*:*:app/*/*/JupyterLab/*"
+              ]
+            },
+            {
+              "Sid": "SageMakerStudioAppDescribeUserProfileActionPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeUserProfile"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:user-profile/*/${aws:PrincipalTag/datazone:userId}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "SMStudioAppDescribeSpaceActionPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeSpace"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SageMakerTagPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:AddTags",
+                "sagemaker:DeleteTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                },
+                "ForAllValues:StringNotLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*",
+                    "sagemaker:shared-with:*"
+                  ]
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "ProjectUserTag*",
+                    "sagemaker*",
+                    "sm-jumpstart*",
+                    "endpoint-has-jumpstart-model"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerStudioAllowCreatingDeletingOwnerUserProfile",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateUserProfile",
+                "sagemaker:DeleteUserProfile"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:user-profile/*/${aws:PrincipalTag/datazone:userId}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerStudioRestrictPrivateSpaceToOwnerUserProfile",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateSpace",
+                "sagemaker:UpdateSpace",
+                "sagemaker:DeleteSpace"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:space/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}",
+                  "sagemaker:SpaceSharingType": [
+                    "Private"
+                  ]
+                },
+                "ArnLike": {
+                  "sagemaker:OwnerUserProfileArn": "arn:aws:sagemaker:*:*:user-profile/*/${aws:PrincipalTag/datazone:userId}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerStudioRestrictPrivateSpaceAppsToOwnerUserProfile",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateApp",
+                "sagemaker:DeleteApp"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:app/*/*/jupyterlab/*",
+                "arn:aws:sagemaker:*:*:app/*/*/JupyterLab/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}",
+                  "sagemaker:SpaceSharingType": [
+                    "Private"
+                  ]
+                },
+                "ArnLike": {
+                  "sagemaker:OwnerUserProfileArn": "arn:aws:sagemaker:*:*:user-profile/*/${aws:PrincipalTag/datazone:userId}"
+                }
+              }
+            },
+            {
+              "Sid": "PublishSagemakerMetric",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "cloudwatch:namespace": "/aws/sagemaker/*"
+                }
+              }
+            },
+            {
+              "Sid": "ManageSageMakerEndpointsAutoscalingAlarms",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarms"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "MutateSageMakerEndpointsAutoscalingAlarms",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricAlarm",
+                "cloudwatch:DeleteAlarms"
+              ],
+              "Resource": "arn:aws:cloudwatch:*:*:alarm:TargetTracking*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:CalledViaLast": "application-autoscaling.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SSMPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter",
+                "ssm:GetParameters",
+                "ssm:GetParametersByPath"
+              ],
+              "Resource": "arn:aws:ssm:*::parameter/aws/service/sagemaker-distribution/*"
+            },
+            {
+              "Sid": "SageMakerJumpstartS3Access",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::jumpstart-cache-prod-*/*"
+              ],
+              "Condition": {
+                "StringNotEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerCrossAccountPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeModelPackage",
+                "sagemaker:DescribeModelPackageGroup",
+                "sagemaker:BatchDescribeModelPackage",
+                "sagemaker:ListModelPackages",
+                "sagemaker:CreateModel"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringNotEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerListTagsRestrictionOnSharedResources",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:ListTags"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerAutoScalingPermissionsWithserviceNamespace",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DeregisterScalableTarget",
+                "application-autoscaling:PutScalingPolicy",
+                "application-autoscaling:PutScheduledAction",
+                "application-autoscaling:RegisterScalableTarget"
+              ],
+              "Resource": "arn:aws:application-autoscaling:*:*:scalable-target/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "application-autoscaling:service-namespace": "sagemaker"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerAutoScalingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalableTargets",
+                "application-autoscaling:DescribeScalingActivities",
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-autoscaling:DescribeScheduledActions"
+              ],
+              "Resource": "arn:aws:application-autoscaling:*:*:scalable-target/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerSLRForAutoScalingPermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/sagemaker.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_SageMakerEndpoint",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "sagemaker.application-autoscaling.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerKmsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "sagemaker.*.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-20T21:55:27.000Z",
-    "lastUpdatedDate": "2025-02-13T23:07:06.000Z"
+    "lastUpdatedDate": "2025-02-27T00:22:05.000Z"
   },
   "SageMakerStudioDomainServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioDomainServiceRolePolicy",
@@ -692386,8 +693562,8 @@
   },
   "SageMakerStudioProjectProvisioningRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioProjectProvisioningRolePolicy",
-    "latestVersionId": "v8",
-    "versionsCount": 8,
+    "latestVersionId": "v9",
+    "versionsCount": 9,
     "versions": {
       "v1": {
         "createdDate": "2024-11-20T21:58:39.000Z",
@@ -711474,10 +712650,2695 @@
             }
           ]
         }
+      },
+      "v9": {
+        "createdDate": "2024-11-20T21:58:39.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudFormationStackCreationAndTagging",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/DataZone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CloudFormationStackManagement",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStacks",
+                "cloudformation:DescribeStackEvents",
+                "cloudformation:UpdateStack"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/DataZone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "CloudFormationStackDeletion",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DeleteStack"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/DataZone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CloudFormationListStacks",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStacks"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/DataZone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "LakeFormationPermissionsForDataLakeValidation",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:GetDataLakeSettings",
+                "lakeformation:PutDataLakeSettings",
+                "lakeformation:RevokePermissions",
+                "lakeformation:BatchRevokePermissions",
+                "lakeformation:ListPermissions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "LakeFormationPermissionsForDataLakeResourceGrant",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:RegisterResource",
+                "lakeformation:DeregisterResource",
+                "lakeformation:GrantPermissions",
+                "lakeformation:BatchGrantPermissions",
+                "lakeformation:ListResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PermissionsToGetBlueprintTemplates",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "*",
+              "Condition": {
+                "StringNotEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CodeCommitCreationAndTagging",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:CreateRepository",
+                "codecommit:TagResource"
+              ],
+              "Resource": "arn:aws:codecommit:*:*:datazone*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CodeCommitDeletion",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:DeleteRepository",
+                "codecommit:UpdateRepositoryEncryptionKey",
+                "codecommit:PutRepositoryTriggers"
+              ],
+              "Resource": "arn:aws:codecommit:*:*:datazone*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "CodeCommitAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:GetBranch",
+                "codecommit:CreateCommit",
+                "codecommit:GetRepository",
+                "codecommit:GetFile"
+              ],
+              "Resource": "arn:aws:codecommit:*:*:datazone*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CodeCommitListRepositories",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:ListRepositories"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CodeCommitKmsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:ReEncryptTo",
+                "kms:ReEncryptFrom",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "kms:ViaService": [
+                    "codecommit.*.amazonaws.com"
+                  ]
+                },
+                "Null": {
+                  "kms:EncryptionContext:aws:codecommit:id": "false"
+                }
+              }
+            },
+            {
+              "Sid": "GetIAMRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone*",
+                "arn:aws:iam::*:role/AmazonBedrock*",
+                "arn:aws:iam::*:role/BedrockStudio*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleAndPolicyManagement",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateRole",
+                "iam:DetachRolePolicy",
+                "iam:DeleteRolePolicy",
+                "iam:AttachRolePolicy",
+                "iam:PutRolePolicy"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone*",
+                "arn:aws:iam::*:role/AmazonBedrockExecution*",
+                "arn:aws:iam::*:role/BedrockStudio*",
+                "arn:aws:iam::*:role/AmazonBedrockConsumptionRole*",
+                "arn:aws:iam::*:role/AmazonBedrockEvaluation*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PermissionsBoundary": "arn:aws:iam::aws:policy/SageMakerStudioProjectUserRolePermissionsBoundary"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleAndPolicyManagementFromDataZone",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteRolePolicy",
+                "iam:PutRolePolicy"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PermissionsBoundary": "arn:aws:iam::aws:policy/SageMakerStudioProjectUserRolePermissionsBoundary"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleCreation",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone*",
+                "arn:aws:iam::*:role/AmazonBedrock*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleManagement",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DetachRolePolicy",
+                "iam:AttachRolePolicy"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                },
+                "ArnEquals": {
+                  "iam:PolicyARN": [
+                    "arn:aws:iam::aws:policy/SageMakerStudioProjectUserRolePolicy",
+                    "arn:aws:iam::aws:policy/SageMakerStudioProjectRoleMachineLearningPolicy",
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioEMRServiceRolePolicy",
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioEMRInstanceRolePolicy",
+                    "arn:aws:iam::aws:policy/service-role/AmazonEMRServicePolicy_v2"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleManagementForBedrock",
+              "Effect": "Allow",
+              "Action": [
+                "iam:AttachRolePolicy",
+                "iam:DetachRolePolicy"
+              ],
+              "Resource": "arn:aws:iam::*:role/AmazonBedrock*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                },
+                "ArnEquals": {
+                  "iam:PolicyARN": [
+                    "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockAgentServiceRolePolicy",
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockChatAgentUserRolePolicy",
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockFlowServiceRolePolicy",
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockFunctionExecutionRolePolicy",
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockKnowledgeBaseServiceRolePolicy",
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockKnowledgeBaseCustomResourcePolicy",
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockPromptUserRolePolicy",
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockEvaluationJobServiceRolePolicy"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleTagging",
+              "Effect": "Allow",
+              "Action": "iam:TagRole",
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_usr_role_*",
+                "arn:aws:iam::*:role/datazone-partner-apps-*",
+                "arn:aws:iam::*:role/datazone_redshift_serverless_admin_role_*",
+                "arn:aws:iam::*:role/AmazonBedrock*",
+                "arn:aws:iam::*:role/BedrockStudio*",
+                "arn:aws:iam::*:role/SageMakerStudioQueryExecutionRole"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*",
+                    "AmazonBedrockManaged",
+                    "RedshiftDb*",
+                    "EnableAmazonBedrockPermissions",
+                    "EnableAmazonBedrockIDEPermissions",
+                    "EnableGlueWorkloadsPermissions",
+                    "EnableSageMakerMLWorkloadsPermissions",
+                    "DomainBucketName",
+                    "KmsKeyId",
+                    "LogGroupName",
+                    "RoleName",
+                    "vpcArn",
+                    "VpcId",
+                    "CreatedForUseWithSageMakerStudio",
+                    "SageMakerStudioQueryExecutionRole"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleTaggingForBedrock",
+              "Effect": "Allow",
+              "Action": "iam:TagRole",
+              "Resource": "arn:aws:iam::*:role/AmazonBedrock*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*",
+                    "AmazonBedrockManaged",
+                    "DomainBucketName",
+                    "KmsKeyId",
+                    "AgentId",
+                    "AgentAliasId",
+                    "AppDefinitionPath",
+                    "DataSourcePath",
+                    "PromptId",
+                    "PromptVersion",
+                    "PromptDefinitionPath",
+                    "OpenSearchServerlessCollectionId"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleTaggingForRedshift",
+              "Effect": "Allow",
+              "Action": "iam:TagRole",
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_usr_role_*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "RedshiftDb*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleTaggingForEmr",
+              "Effect": "Allow",
+              "Action": "iam:TagRole",
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_emr_service_role_*",
+                "arn:aws:iam::*:role/datazone_emr_ec2_instance_role_*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*",
+                    "DataZone*",
+                    "for-use-with-amazon-emr-managed-policies",
+                    "DomainBucketName",
+                    "KmsKeyId",
+                    "VpcId"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleUntagging",
+              "Effect": "Allow",
+              "Action": "iam:UntagRole",
+              "Resource": "arn:aws:iam::*:role/datazone_usr_role_*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": "EnableAmazonBedrockIDEPermissions"
+                }
+              }
+            },
+            {
+              "Sid": "IamManageRoles",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteRole",
+                "iam:ListRolePolicies",
+                "iam:GetRolePolicy",
+                "iam:ListAttachedRolePolicies"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone*",
+                "arn:aws:iam::*:role/AmazonBedrock*",
+                "arn:aws:iam::*:role/BedrockStudio*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "IamManageRolesFromDataZone",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:UpdateAssumeRolePolicy"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_usr_role_*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "IamAttachPolicyFromService",
+              "Effect": "Allow",
+              "Action": [
+                "iam:AttachRolePolicy"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PermissionsBoundary": "arn:aws:iam::aws:policy/SageMakerStudioProjectUserRolePermissionsBoundary"
+                }
+              }
+            },
+            {
+              "Sid": "IamDetachPolicyFromService",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DetachRolePolicy"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "IAMPolicyManagementFromService",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeletePolicy",
+                "iam:CreatePolicy",
+                "iam:ListPolicies",
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion",
+                "iam:CreatePolicyVersion",
+                "iam:ListPolicyVersions",
+                "iam:DeletePolicyVersion"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:policy/datazone*",
+                "arn:aws:iam::*:policy/connector-manage-access-policy*",
+                "arn:aws:iam::*:policy/SageMakerStudioQueryExecutionRolePolicy"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "IAMPolicyManagementWithoutRequiredResources",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListPolicies"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GlueConnectionTypeUnrestrictedAccess",
+              "Effect": "Allow",
+              "Action": [
+                "glue:ListConnectionTypes",
+                "glue:DescribeConnectionType"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMInstanceProfileManagement",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetInstanceProfile",
+                "iam:CreateInstanceProfile",
+                "iam:AddRoleToInstanceProfile",
+                "iam:RemoveRoleFromInstanceProfile",
+                "iam:DeleteInstanceProfile"
+              ],
+              "Resource": "arn:aws:iam::*:instance-profile/datazone_emr_ec2_instance_profile_*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "IamPassRole",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_usr_role_*",
+                "arn:aws:iam::*:role/SageMakerStudioQueryExecutionRole"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com",
+                    "glue.amazonaws.com"
+                  ],
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PassedToService": [
+                    "glue.amazonaws.com",
+                    "lakeformation.amazonaws.com",
+                    "redshift-serverless.amazonaws.com",
+                    "redshift.amazonaws.com",
+                    "emr-serverless.amazonaws.com",
+                    "airflow.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IamPassRoleFromDataZone",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_usr_role_*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PassedToService": [
+                    "sagemaker.amazonaws.com",
+                    "redshift-serverless.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IamPassRoleForGlueCatalog",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_usr_role_*",
+                "arn:aws:iam::*:role/SageMakerStudioQueryExecutionRole"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PassedToService": [
+                    "glue.amazonaws.com",
+                    "lakeformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IamPassRoleForEmrServiceRole",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_emr_service_role_*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PassedToService": [
+                    "elasticmapreduce.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IamPassRoleForEmrInstanceRole",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_emr_ec2_instance_role_*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IamPassRoleToBedrock",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/AmazonBedrock*",
+                "arn:aws:iam::*:role/BedrockStudio*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PassedToService": "bedrock.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IamPassRoleToLambda",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/AmazonBedrock*",
+                "arn:aws:iam::*:role/BedrockStudio*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PassedToService": "lambda.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IamCreateServiceLinkedRoleForAoss",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/observability.aoss.amazonaws.com/AWSServiceRoleForAmazonOpenSearchServerless",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:AWSServiceName": "observability.aoss.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "GlueDefaultDatabaseCreation",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateDatabase",
+                "glue:GetDatabase"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:database/default",
+                "arn:aws:glue:*:*:catalog"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GlueDatabaseCreationFromCloudFormation",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateDatabase"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:database/*",
+                "arn:aws:glue:*:*:catalog"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GlueGetDatabaseForTagging",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetDatabase"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:database/*",
+                "arn:aws:glue:*:*:catalog"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GlueDatabaseDeletion",
+              "Effect": "Allow",
+              "Action": [
+                "glue:DeleteDatabase"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "TagGlueResources",
+              "Effect": "Allow",
+              "Action": [
+                "glue:TagResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "GetGlueConnectionToAllowTagging",
+              "Effect": "Allow",
+              "Action": "glue:GetConnection",
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:connection/datazone-glue-network-connection-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GlueConnectionCreateAndDelete",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateConnection",
+                "glue:DeleteConnection"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:connection/datazone-glue-network-connection-*",
+                "arn:aws:glue:*:*:catalog"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDataGlueConnectionPermissions",
+              "Action": [
+                "glue:PassConnection",
+                "glue:GetConnections",
+                "glue:GetTags"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:connection/*",
+                "arn:aws:glue:*:*:catalog/*"
+              ],
+              "Effect": "Allow",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDataAthenaConnectionPermissions",
+              "Action": [
+                "athena:CreateDataCatalog"
+              ],
+              "Resource": "arn:aws:athena:*:*:datacatalog/*",
+              "Effect": "Allow",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDataGetConnectionPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetConnection"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:connection/*",
+                "arn:aws:glue:*:*:catalog/*"
+              ]
+            },
+            {
+              "Sid": "FederatedDataConnectionTaggingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "athena:TagResource"
+              ],
+              "Resource": "arn:aws:athena:*:*:datacatalog/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*",
+                    "federated_athena*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDataConnectionGlueCreateConnection",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateConnection"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDataConnectionGlueManageConnection",
+              "Effect": "Allow",
+              "Action": [
+                "glue:DeleteConnection",
+                "glue:UpdateConnection"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDataConnectionGlueManageConnectionOnCatalog",
+              "Effect": "Allow",
+              "Action": [
+                "glue:DeleteConnection",
+                "glue:UpdateConnection"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GlueKmsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "kms:EncryptionContext:glue_catalog_id": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "kms:ViaService": [
+                    "glue.*.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDBAthenaServerlessPermission",
+              "Effect": "Allow",
+              "Action": [
+                "serverlessrepo:GetCloudFormationTemplate",
+                "serverlessrepo:CreateCloudFormationTemplate"
+              ],
+              "Resource": [
+                "arn:aws:serverlessrepo:*:*:applications/Athena*"
+              ]
+            },
+            {
+              "Sid": "FederatedDBECRPermission",
+              "Effect": "Allow",
+              "Action": [
+                "imagebuilder:GetComponent",
+                "imagebuilder:GetContainerRecipe",
+                "ecr:GetAuthorizationToken",
+                "ecr:BatchGetImage",
+                "ecr:BatchCheckLayerAvailability",
+                "ecr:GetDownloadUrlForLayer"
+              ],
+              "Resource": [
+                "arn:aws:ecr:*:*:repository/athena-federation-repository*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "lambda.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDBAthenaCFNPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateChangeSet",
+                "cloudformation:DeleteChangeSet"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:transform/Serverless*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "cloudformation.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDBAthenaLambdaPermission",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:CreateFunction",
+                "lambda:DeleteFunction"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:athenafederatedcatalog*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:CalledViaLast": "cloudformation.amazonaws.com"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDBAthenaGetFunctionLambdaPermission",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:GetFunction"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:athenafederatedcatalog*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:CalledViaLast": [
+                    "athena.amazonaws.com",
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDBAthenaUpdateLambdaPermission",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:GetFunctionConfiguration",
+                "lambda:UpdateFunctionConfiguration"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:athenafederatedcatalog*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDBAthenaLambdaTaggingPermission",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:athenafederatedcatalog*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:CalledViaLast": "cloudformation.amazonaws.com"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*",
+                    "aws:cloudformation:*",
+                    "federated_athena*",
+                    "lambda:createdBy"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDBAthenaS3Permission",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::awsserverlessrepo*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:CalledViaLast": [
+                    "lambda.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDBGlueS3Permission",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": [
+                    "glue.amazonaws.com"
+                  ],
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "s3:prefix": "true"
+                }
+              }
+            },
+            {
+              "Sid": "FederatedDBAthenaCommonPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:DeleteStack",
+                "cloudformation:DescribeStacks"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:stack/athenafederatedcatalog*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/federated_athena_datacatalog": "false"
+                }
+              }
+            },
+            {
+              "Sid": "DataCatalogAccessForFederatedDatabase",
+              "Effect": "Allow",
+              "Action": [
+                "athena:DeleteDataCatalog",
+                "athena:GetDataCatalog",
+                "athena:UpdateDataCatalog"
+              ],
+              "Resource": "arn:aws:athena:*:*:datacatalog/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "IamPassProjectRoleToLambdaForFederatedDataConnection",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_usr_role_*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PassedToService": [
+                    "lambda.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IamGetRoleProvisioningRoleForFederatedDataConnection",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/SageMakerStudioQueryExecutionRole",
+              "Effect": "Allow"
+            },
+            {
+              "Sid": "GlueCatalogCreation",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateCatalog"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:catalog/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "GlueCatalogManagement",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetCatalog",
+                "glue:GetCatalogs",
+                "glue:UpdateCatalog",
+                "glue:DeleteCatalog",
+                "glue:GetDatabase"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:catalog/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RedShiftPermissionsForGlueCatalogs",
+              "Effect": "Allow",
+              "Action": [
+                "redshift-serverless:CreateNamespace",
+                "redshift-serverless:CreateWorkgroup",
+                "redshift-serverless:DeleteNamespace",
+                "redshift-serverless:DeleteWorkgroup",
+                "redshift-serverless:ListTagsForResource"
+              ],
+              "Resource": [
+                "arn:aws:redshift-serverless:*:*:namespace/*",
+                "arn:aws:redshift-serverless:*:*:workgroup/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RedShiftDataSharePermissionsForGlueCatalogs",
+              "Effect": "Allow",
+              "Action": [
+                "redshift:AssociateDataShareConsumer",
+                "redshift:AuthorizeDataShare"
+              ],
+              "Resource": [
+                "arn:aws:redshift:*:*:datashare:*/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:CalledVia": [
+                    "redshift-serverless.amazonaws.com",
+                    "glue.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RedShiftStagingBucketCreation",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:DeleteBucket",
+                "s3:PutBucketPolicy",
+                "s3:PutEncryptionConfiguration",
+                "s3:PutLifecycleConfiguration",
+                "s3:PutBucketVersioning",
+                "s3:PutBucketTagging"
+              ],
+              "Resource": "arn:aws:s3:::redshift-staging-bucket-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RedshiftServerlessTaggingForGlueCatalog",
+              "Effect": "Allow",
+              "Action": [
+                "redshift-serverless:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:redshift-serverless:*:*:namespace/*",
+                "arn:aws:redshift-serverless:*:*:workgroup/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "SecurityGroupCreation",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:vpc/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                },
+                "Null": {
+                  "aws:TagKeys": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SecurityGroupAuthorize",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "SecurityGroupManagement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteSecurityGroup",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupIngress"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SecurityGroupIngressRevokeForEMR",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RevokeSecurityGroupIngress"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "EC2ResourceTagging",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*",
+                    "for-use-with-amazon-emr-managed-policies",
+                    "aws:cloudformation:*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DescribeNetworksPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSubnets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DescribeLogGroups",
+              "Effect": "Allow",
+              "Action": "logs:DescribeLogGroups",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "LogGroupCreation",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:datazone-*",
+                "arn:aws:logs:*:*:log-group:/aws/lambda/amazon-bedrock-ide-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*",
+                    "AmazonBedrockManaged"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "LogGroupPutRetentionPolicy",
+              "Effect": "Allow",
+              "Action": "logs:PutRetentionPolicy",
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:datazone-*",
+                "arn:aws:logs:*:*:log-group:/aws/lambda/amazon-bedrock-ide-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ManageLogGroups",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DeleteLogGroup",
+                "logs:DeleteRetentionPolicy",
+                "logs:GetDataProtectionPolicy",
+                "logs:PutDataProtectionPolicy",
+                "logs:DeleteDataProtectionPolicy",
+                "logs:AssociateKmsKey",
+                "logs:DisassociateKmsKey",
+                "logs:ListTagsForResource"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:datazone-*",
+                "arn:aws:logs:*:*:log-group:/aws/lambda/amazon-bedrock-ide-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AthenaWorkgroupCreationAndTagging",
+              "Effect": "Allow",
+              "Action": [
+                "athena:CreateWorkGroup",
+                "athena:TagResource"
+              ],
+              "Resource": "arn:aws:athena:*:*:workgroup/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AthenaWorkgroupDeletion",
+              "Effect": "Allow",
+              "Action": [
+                "athena:DeleteWorkGroup",
+                "athena:GetWorkGroup"
+              ],
+              "Resource": "arn:aws:athena:*:*:workgroup/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "RedshiftServerlessCreationAndTagging",
+              "Effect": "Allow",
+              "Action": [
+                "redshift-serverless:CreateNamespace",
+                "redshift-serverless:CreateWorkgroup",
+                "redshift-serverless:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:redshift-serverless:*:*:namespace/*",
+                "arn:aws:redshift-serverless:*:*:workgroup/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "RedshiftServerlessListTags",
+              "Effect": "Allow",
+              "Action": [
+                "redshift-serverless:ListTagsForResource"
+              ],
+              "Resource": [
+                "arn:aws:redshift-serverless:*:*:namespace/*",
+                "arn:aws:redshift-serverless:*:*:workgroup/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSecretManagement",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret",
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:UpdateSecret"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:ResourceTag/CreatedBy": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AllowDescribeSecretPerProject",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:DescribeSecret"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AllowDescribeSecretTaggedForAllProjects",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:DescribeSecret"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/for-use-with-all-datazone-projects": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSecretTagging",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:ResourceTag/CreatedBy": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*",
+                    "CreatedBy"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "SecretsManagerKmsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKey",
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "secretsmanager.*.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "kms:EncryptionContext:SecretARN": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ServiceLinkedRoleCreation",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/redshift.amazonaws.com/AWSServiceRoleForRedshift",
+                "arn:aws:iam::*:role/aws-service-role/sagemaker.amazonaws.com/AWSServiceRoleForAmazonSageMakerNotebooks",
+                "arn:aws:iam::*:role/aws-service-role/ops.emr-serverless.amazonaws.com/AWSServiceRoleForAmazonEMRServerless",
+                "arn:aws:iam::*:role/aws-service-role/airflow.amazonaws.com/AWSServiceRoleForAmazonMWAA",
+                "arn:aws:iam::*:role/aws-service-role/elasticmapreduce.amazonaws.com/AWSServiceRoleForEMRCleanup"
+              ]
+            },
+            {
+              "Sid": "RedshiftServerlessCreationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "redshift-serverless:ListNamespaces",
+                "redshift-serverless:ListWorkgroups",
+                "redshift:GetResourcePolicy"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "EC2PermissionsForGlueCatalog",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAvailabilityZones"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RedshiftServerlessCreateDatabaseRole",
+              "Effect": "Allow",
+              "Action": [
+                "redshift-data:ExecuteStatement",
+                "redshift:GetResourcePolicy",
+                "redshift-serverless:GetCredentials"
+              ],
+              "Resource": [
+                "arn:aws:redshift-serverless:*:*:namespace/*",
+                "arn:aws:redshift-serverless:*:*:workgroup/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "RedshiftDataDescribeStatement",
+              "Effect": "Allow",
+              "Action": [
+                "redshift-data:DescribeStatement",
+                "redshift-data:GetStatementResult"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RedshiftDatashareDescribe",
+              "Effect": "Allow",
+              "Action": [
+                "redshift:DescribeDataSharesForConsumer",
+                "redshift:DescribeDataShares"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RedshiftServerlessValidation",
+              "Effect": "Allow",
+              "Action": [
+                "redshift-serverless:GetNamespace",
+                "redshift-serverless:GetWorkgroup"
+              ],
+              "Resource": [
+                "arn:aws:redshift-serverless:*:*:namespace/*",
+                "arn:aws:redshift-serverless:*:*:workgroup/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RedshiftServerlessManagement",
+              "Effect": "Allow",
+              "Action": [
+                "redshift-serverless:UpdateNamespace",
+                "redshift-serverless:UpdateWorkgroup",
+                "redshift-serverless:UntagResource"
+              ],
+              "Resource": [
+                "arn:aws:redshift-serverless:*:*:namespace/*",
+                "arn:aws:redshift-serverless:*:*:workgroup/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "RedshiftKmsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:Encrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "redshift-serverless.*.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "kms:EncryptionContext:aws:redshift-serverless:arn": "false"
+                }
+              }
+            },
+            {
+              "Sid": "GetRandomPasswordForSecret",
+              "Effect": "Allow",
+              "Action": "secretsmanager:GetRandomPassword",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ManageSecretPermissionsForBedrockApp",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:CreateSecret",
+                "secretsmanager:UpdateSecret",
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:GetResourcePolicy",
+                "secretsmanager:PutResourcePolicy",
+                "secretsmanager:DeleteResourcePolicy",
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:amazon-bedrock-ide/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ManagedRedshiftAdminSecretPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret",
+                "secretsmanager:RotateSecret",
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:UpdateSecret",
+                "secretsmanager:DeleteSecret"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:redshift!*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": [
+                    "cloudformation.amazonaws.com"
+                  ],
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ManagedRedshiftAdminSecretTaggingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:redshift!*",
+              "Condition": {
+                "Null": {
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "Redshift",
+                    "aws:secretsmanager:*",
+                    "aws:redshift-serverless:*",
+                    "AmazonDataZone*",
+                    "datazone.rs.workgroup"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerDomainCreationAndTagging",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateDomain",
+                "sagemaker:AddTags"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:domain/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerDomainUpdationAndDeletion",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:UpdateDomain",
+                "sagemaker:DeleteDomain"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:domain/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerDomainManagement",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:ListDomains",
+                "sagemaker:DescribeDomain"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerAppDeletion",
+              "Effect": "Allow",
+              "Action": "sagemaker:DeleteApp",
+              "Resource": [
+                "arn:aws:sagemaker:*:*:app/*/*/jupyterlab/*",
+                "arn:aws:sagemaker:*:*:app/*/*/JupyterLab/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerSpaceDeletion",
+              "Effect": "Allow",
+              "Action": "sagemaker:DeleteSpace",
+              "Resource": "arn:aws:sagemaker:*:*:space/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerUserProfileDeletion",
+              "Effect": "Allow",
+              "Action": "sagemaker:DeleteUserProfile",
+              "Resource": "arn:aws:sagemaker:*:*:user-profile/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "EMRServerlessApplicationCreationAndTagging",
+              "Effect": "Allow",
+              "Action": [
+                "emr-serverless:CreateApplication",
+                "emr-serverless:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:emr-serverless:*:*:*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false",
+                  "aws:TagKeys": "false"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "AmazonDataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "EMRServerlessApplicationManagement",
+              "Effect": "Allow",
+              "Action": [
+                "emr-serverless:GetApplication",
+                "emr-serverless:UpdateApplication",
+                "emr-serverless:DeleteApplication"
+              ],
+              "Resource": [
+                "arn:aws:emr-serverless:*:*:/applications/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "CreateNetworkInterfaceForEMRServerless",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "ops.emr-serverless.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CreateNetworkInterfaceForEMRServerlessSharedVPC",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "ops.emr-serverless.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerMlflowTrackingServerCreation",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateMlflowTrackingServer",
+                "sagemaker:AddTags"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:mlflow-tracking-server/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerMlflowTrackingServerDescribe",
+              "Effect": "Allow",
+              "Action": "sagemaker:DescribeMlflowTrackingServer",
+              "Resource": "arn:aws:sagemaker:*:*:mlflow-tracking-server/*"
+            },
+            {
+              "Sid": "SageMakerMlflowTrackingServerDeletion",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DeleteMlflowTrackingServer"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:mlflow-tracking-server/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ManageAossAccessPoliciesForBedrock",
+              "Effect": "Allow",
+              "Action": [
+                "aoss:GetAccessPolicy",
+                "aoss:CreateAccessPolicy",
+                "aoss:DeleteAccessPolicy",
+                "aoss:UpdateAccessPolicy"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                },
+                "StringLikeIfExists": {
+                  "aoss:collection": "bedrock-ide-*",
+                  "aoss:index": "bedrock-ide-*"
+                }
+              }
+            },
+            {
+              "Sid": "ManageAossSecurityPoliciesForBedrock",
+              "Effect": "Allow",
+              "Action": [
+                "aoss:GetSecurityPolicy",
+                "aoss:CreateSecurityPolicy",
+                "aoss:DeleteSecurityPolicy",
+                "aoss:UpdateSecurityPolicy"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                },
+                "StringLikeIfExists": {
+                  "aoss:collection": "bedrock-ide-*"
+                }
+              }
+            },
+            {
+              "Sid": "GetAossCollectionsForBedrock",
+              "Effect": "Allow",
+              "Action": "aoss:BatchGetCollection",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ManageAossCollectionsForBedrock",
+              "Effect": "Allow",
+              "Action": [
+                "aoss:CreateCollection",
+                "aoss:UpdateCollection",
+                "aoss:DeleteCollection",
+                "aoss:TagResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "GetBedrockCfnResourceDefinitionS3Permissions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion"
+              ],
+              "Resource": "arn:aws:s3:::*/dzd_*/*/genAI/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GetBedrockResources",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetAgent",
+                "bedrock:GetKnowledgeBase",
+                "bedrock:GetGuardrail",
+                "bedrock:GetPrompt",
+                "bedrock:GetFlow",
+                "bedrock:GetFlowAlias",
+                "bedrock:ListTagsForResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ManageBedrockResources",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:CreateAgent",
+                "bedrock:UpdateAgent",
+                "bedrock:PrepareAgent",
+                "bedrock:DeleteAgent",
+                "bedrock:ListAgentAliases",
+                "bedrock:GetAgentAlias",
+                "bedrock:CreateAgentAlias",
+                "bedrock:UpdateAgentAlias",
+                "bedrock:DeleteAgentAlias",
+                "bedrock:ListAgentActionGroups",
+                "bedrock:GetAgentActionGroup",
+                "bedrock:CreateAgentActionGroup",
+                "bedrock:UpdateAgentActionGroup",
+                "bedrock:DeleteAgentActionGroup",
+                "bedrock:ListAgentKnowledgeBases",
+                "bedrock:GetAgentKnowledgeBase",
+                "bedrock:AssociateAgentKnowledgeBase",
+                "bedrock:DisassociateAgentKnowledgeBase",
+                "bedrock:UpdateAgentKnowledgeBase",
+                "bedrock:CreateKnowledgeBase",
+                "bedrock:UpdateKnowledgeBase",
+                "bedrock:DeleteKnowledgeBase",
+                "bedrock:ListDataSources",
+                "bedrock:GetDataSource",
+                "bedrock:CreateDataSource",
+                "bedrock:UpdateDataSource",
+                "bedrock:DeleteDataSource",
+                "bedrock:CreateGuardrail",
+                "bedrock:UpdateGuardrail",
+                "bedrock:DeleteGuardrail",
+                "bedrock:CreateGuardrailVersion",
+                "bedrock:CreatePrompt",
+                "bedrock:UpdatePrompt",
+                "bedrock:DeletePrompt",
+                "bedrock:CreatePromptVersion",
+                "bedrock:CreateFlow",
+                "bedrock:UpdateFlow",
+                "bedrock:PrepareFlow",
+                "bedrock:DeleteFlow",
+                "bedrock:ListFlowAliases",
+                "bedrock:GetFlowAlias",
+                "bedrock:CreateFlowAlias",
+                "bedrock:UpdateFlowAlias",
+                "bedrock:DeleteFlowAlias",
+                "bedrock:ListFlowVersions",
+                "bedrock:GetFlowVersion",
+                "bedrock:CreateFlowVersion",
+                "bedrock:DeleteFlowVersion",
+                "bedrock:TagResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "TagBedrockTestAliases",
+              "Effect": "Allow",
+              "Action": "bedrock:TagResource",
+              "Resource": [
+                "arn:aws:bedrock:*:*:agent-alias/*/TSTALIASID",
+                "arn:aws:bedrock:*:*:flow/*/alias/TSTALIASID"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ListBedrockEvaluationJobsFromServicePermissions",
+              "Effect": "Allow",
+              "Action": "bedrock:ListEvaluationJobs",
+              "Resource": "*"
+            },
+            {
+              "Sid": "ManageBedrockEvaluationJobsFromServicePermissions",
+              "Effect": "Allow",
+              "Action": "bedrock:BatchDeleteEvaluationJob",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "CreateFunctionPermissionsForBedrockApp",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:CreateFunction",
+                "lambda:InvokeFunction",
+                "lambda:DeleteFunction",
+                "lambda:UpdateFunctionCode",
+                "lambda:GetFunctionConfiguration",
+                "lambda:UpdateFunctionConfiguration",
+                "lambda:ListVersionsByFunction",
+                "lambda:PublishVersion",
+                "lambda:GetPolicy",
+                "lambda:AddPermission",
+                "lambda:TagResource"
+              ],
+              "Resource": "arn:aws:lambda:*:*:function:amazon-bedrock-ide-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ManageFunctionPermissionsForBedrockApp",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:GetFunction",
+                "lambda:ListTags",
+                "lambda:RemovePermission"
+              ],
+              "Resource": "arn:aws:lambda:*:*:function:amazon-bedrock-ide-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "EMRSecurityConfigurationManagement",
+              "Effect": "Allow",
+              "Action": [
+                "elasticmapreduce:CreateSecurityConfiguration",
+                "elasticmapreduce:DeleteSecurityConfiguration"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "EMRClusterManagement",
+              "Effect": "Allow",
+              "Action": [
+                "elasticmapreduce:AddJobFlowSteps",
+                "elasticmapreduce:AddTags",
+                "elasticmapreduce:DescribeJobFlows",
+                "elasticmapreduce:ListInstanceFleets",
+                "elasticmapreduce:ModifyInstanceFleet",
+                "elasticmapreduce:RunJobFlow",
+                "elasticmapreduce:SetTerminationProtection",
+                "elasticmapreduce:TerminateJobFlows",
+                "elasticmapreduce:DescribeCluster"
+              ],
+              "Resource": "arn:aws:elasticmapreduce:*:*:cluster/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloudformation.amazonaws.com"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AirflowEnvironmentActions",
+              "Effect": "Allow",
+              "Action": [
+                "airflow:CreateEnvironment",
+                "airflow:UpdateEnvironment",
+                "airflow:DeleteEnvironment",
+                "airflow:TagResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AirflowEnvironmentActionsWithoutRestrictions",
+              "Effect": "Allow",
+              "Action": [
+                "airflow:GetEnvironment"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AirflowS3BucketActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetEncryptionConfiguration"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AirflowVpcEndpointActions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc-endpoint/*",
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "AirflowNetworkInterfaceActions",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:network-interface/*"
+              ]
+            },
+            {
+              "Sid": "AirflowKmsCreateGrant",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "airflow.*.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "kms:EncryptionContextKeys": "false"
+                }
+              }
+            },
+            {
+              "Sid": "KmsDescribeKey",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "IamRolePermissionsForSageMakerStudioQueryExecutionRoleWithBoundary",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:CreateRole",
+                "iam:DetachRolePolicy",
+                "iam:DeleteRolePolicy",
+                "iam:AttachRolePolicy"
+              ],
+              "Resource": "arn:aws:iam::*:role/SageMakerStudioQueryExecutionRole",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PermissionsBoundary": "arn:aws:iam::aws:policy/SageMakerStudioProjectUserRolePermissionsBoundary"
+                }
+              }
+            },
+            {
+              "Sid": "IamRolePermissionsForCreatingSageMakerStudioQueryExecutionRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/SageMakerStudioQueryExecutionRole",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "IamRolePermissionsForSageMakerStudioQueryExecutionRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DetachRolePolicy",
+                "iam:AttachRolePolicy"
+              ],
+              "Resource": "arn:aws:iam::*:role/SageMakerStudioQueryExecutionRole",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ArnEquals": {
+                  "iam:PolicyARN": [
+                    "arn:aws:iam::aws:policy/service-role/SageMakerStudioQueryExecutionRolePolicy"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IamTagRolePermissionsForSageMakerStudioQueryExecutionRole",
+              "Effect": "Allow",
+              "Action": "iam:TagRole",
+              "Resource": "arn:aws:iam::*:role/SageMakerStudioQueryExecutionRole",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "CreatedForUseWithSageMakerStudio",
+                    "SageMakerStudioQueryExecutionRole"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IamListAttachedPoliciesForSageMakerStudioQueryExecutionRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListAttachedRolePolicies"
+              ],
+              "Resource": "arn:aws:iam::*:role/SageMakerStudioQueryExecutionRole",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SecurityGroupCleanUpForEMR",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteSecurityGroup",
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleCleanUpForEMR",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListAttachedRolePolicies",
+                "iam:ListRolePolicies",
+                "iam:ListInstanceProfilesForRole",
+                "iam:DeleteRolePolicy",
+                "iam:DeleteRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/datazone_emr_*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "IAMInstanceProfileCleanUpForEMR",
+              "Effect": "Allow",
+              "Action": [
+                "iam:RemoveRoleFromInstanceProfile",
+                "iam:DeleteInstanceProfile"
+              ],
+              "Resource": "arn:aws:iam::*:instance-profile/datazone_emr_ec2_instance_profile_*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "IamGetEmrRoleFromDataZone",
+              "Effect": "Allow",
+              "Action": "iam:GetRole",
+              "Resource": "arn:aws:iam::*:role/datazone_emr_*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-20T21:58:39.000Z",
-    "lastUpdatedDate": "2025-02-22T00:07:07.000Z"
+    "lastUpdatedDate": "2025-02-27T00:22:05.000Z"
   },
   "SageMakerStudioProjectUserRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/SageMakerStudioProjectUserRolePolicy",
@@ -727671,8 +731532,8 @@
   },
   "SageMakerStudioEMRServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioEMRServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2025-01-31T19:52:07.000Z",
@@ -727770,10 +731631,124 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2025-01-31T19:52:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PassRoleToEMREC2InstanceRole",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/datazone_emr_ec2_instance_role_${aws:PrincipalTag/AmazonDataZoneProject}_${aws:PrincipalTag/AmazonDataZoneEnvironment}",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "ec2.amazonaws.com"
+                },
+                "StringNotEquals": {
+                  "aws:PrincipalTag/AmazonDataZoneProject": "",
+                  "aws:PrincipalTag/AmazonDataZoneEnvironment": ""
+                },
+                "Null": {
+                  "aws:PrincipalTag/AmazonDataZoneProject": "false"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CreateInNetworkForSharedSubnet",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface",
+                "ec2:RunInstances",
+                "ec2:CreateFleet"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ArnLike": {
+                  "ec2:Vpc": "arn:aws:ec2:*:*:vpc/${aws:PrincipalTag/VpcId}"
+                }
+              }
+            },
+            {
+              "Sid": "EMRKMSPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant",
+                "kms:ReEncryptFrom",
+                "kms:ReEncryptTo",
+                "kms:Decrypt",
+                "kms:Encrypt",
+                "kms:GenerateDataKeyWithoutPlaintext"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "ec2.*.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "kms:EncryptionContextKeys": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AllowGenerateDataKeyForEbsEncryption",
+              "Effect": "Allow",
+              "Action": "kms:GenerateDataKey",
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEMRForKMSManagement",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListGrants",
+                "kms:RevokeGrant",
+                "kms:DescribeKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "ec2.*.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEMRToListKmsAliases",
+              "Effect": "Allow",
+              "Action": "kms:ListAliases",
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2025-01-31T19:52:07.000Z",
-    "lastUpdatedDate": "2025-01-31T19:52:07.000Z"
+    "lastUpdatedDate": "2025-02-27T00:22:06.000Z"
   },
   "AWSElementalMediaConnectReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSElementalMediaConnectReadOnlyAccess",
@@ -728776,5 +732751,151 @@
     },
     "createdDate": "2025-02-25T03:52:07.000Z",
     "lastUpdatedDate": "2025-02-25T03:52:07.000Z"
+  },
+  "SageMakerStudioEMRInstanceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioEMRInstanceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-02-27T00:22:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AccessCertificateLocationS3Permission",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}/${aws:PrincipalTag/AmazonDataZoneDomain}/certificate_location/*",
+              "Condition": {
+                "StringNotEquals": {
+                  "aws:PrincipalTag/DomainBucketName": "",
+                  "aws:PrincipalTag/AmazonDataZoneDomain": ""
+                },
+                "Null": {
+                  "aws:PrincipalTag/AmazonDataZoneProject": "false"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AccessPatchingRPMsS3Permission",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": [
+                "arn:aws:s3:::default-env-blueprint-*/*",
+                "arn:aws:s3:*:*:accesspoint/env-blueprint-accesspoint*"
+              ],
+              "Condition": {
+                "ArnLike": {
+                  "s3:DataAccessPointArn": "arn:aws:s3:*:*:accesspoint/env-blueprint-accesspoint"
+                },
+                "StringNotEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AccessBootstrapActionScriptS3Permission",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}/${aws:PrincipalTag/AmazonDataZoneDomain}/${aws:PrincipalTag/AmazonDataZoneProject}/${aws:PrincipalTag/AmazonDataZoneScopeName}/sys/emr/bootstrap-script/*",
+              "Condition": {
+                "StringNotEquals": {
+                  "aws:PrincipalTag/DomainBucketName": "",
+                  "aws:PrincipalTag/AmazonDataZoneDomain": "",
+                  "aws:PrincipalTag/AmazonDataZoneProject": "",
+                  "aws:PrincipalTag/AmazonDataZoneScopeName": ""
+                },
+                "Null": {
+                  "aws:PrincipalTag/AmazonDataZoneProject": "false"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "EMRClusterLogUploadS3Permission",
+              "Effect": "Allow",
+              "Action": "s3:PutObject",
+              "Resource": "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}/${aws:PrincipalTag/AmazonDataZoneDomain}/${aws:PrincipalTag/AmazonDataZoneProject}/${aws:PrincipalTag/AmazonDataZoneScopeName}/sys/emr/*",
+              "Condition": {
+                "StringNotEquals": {
+                  "aws:PrincipalTag/DomainBucketName": "",
+                  "aws:PrincipalTag/AmazonDataZoneDomain": "",
+                  "aws:PrincipalTag/AmazonDataZoneProject": "",
+                  "aws:PrincipalTag/AmazonDataZoneScopeName": ""
+                },
+                "Null": {
+                  "aws:PrincipalTag/AmazonDataZoneProject": "false"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "EMRRuntimeRoleAssumePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sts:AssumeRole",
+                "sts:TagSession"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "LakeFormationAuthorizedCaller"
+                  ]
+                },
+                "StringEquals": {
+                  "iam:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "EMRKMSPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant",
+                "kms:Decrypt",
+                "kms:Encrypt",
+                "kms:GenerateDataKeyWithoutPlaintext"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "ec2.*.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "kms:EncryptionContextKeys": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AllowGenerateDataKeyForEbsEncryption",
+              "Effect": "Allow",
+              "Action": "kms:GenerateDataKey",
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-02-27T00:22:06.000Z",
+    "lastUpdatedDate": "2025-02-27T00:22:06.000Z"
   }
 }
