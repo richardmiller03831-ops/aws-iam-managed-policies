@@ -613184,8 +613184,8 @@
   },
   "AWSFaultInjectionSimulatorECSAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorECSAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2022-10-26T20:37:56.000Z",
@@ -613352,10 +613352,84 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2022-10-26T20:37:56.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Clusters",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:DescribeClusters",
+                "ecs:ListContainerInstances"
+              ],
+              "Resource": [
+                "arn:aws:ecs:*:*:cluster/*"
+              ]
+            },
+            {
+              "Sid": "Tasks",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:DescribeTasks",
+                "ecs:StopTask"
+              ],
+              "Resource": [
+                "arn:aws:ecs:*:*:task/*/*"
+              ]
+            },
+            {
+              "Sid": "ContainerInstances",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:UpdateContainerInstancesState"
+              ],
+              "Resource": [
+                "arn:aws:ecs:*:*:container-instance/*/*"
+              ]
+            },
+            {
+              "Sid": "ListTasks",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:ListTasks"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SSMSend",
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": [
+                "arn:aws:ssm:*:*:managed-instance/*",
+                "arn:aws:ssm:*:*:document/*"
+              ]
+            },
+            {
+              "Sid": "SSMList",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:ListCommands",
+                "ssm:CancelCommand"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TargetResolutionByTags",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-10-26T20:37:56.000Z",
-    "lastUpdatedDate": "2024-01-25T16:16:02.000Z"
+    "lastUpdatedDate": "2025-03-07T14:52:07.000Z"
   },
   "AWSFaultInjectionSimulatorEC2Access": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorEC2Access",
