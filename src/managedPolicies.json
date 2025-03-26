@@ -566271,8 +566271,8 @@
   },
   "AmazonRDSCustomServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonRDSCustomServiceRolePolicy",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2021-10-08T21:39:12.000Z",
@@ -573766,15 +573766,818 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2021-10-08T21:39:12.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "rdscrc",
+              "Effect": "Allow",
+              "Action": [
+                "rds:CrossRegionCommunication"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ecc1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:DescribeRegions",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeIamInstanceProfileAssociations",
+                "ec2:DescribeImages",
+                "ec2:DescribeVpcs",
+                "ec2:RegisterImage",
+                "ec2:DeregisterImage",
+                "ec2:DescribeTags",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeVolumesModifications",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcAttribute",
+                "ec2:SearchTransitGatewayMulticastGroups",
+                "ec2:GetTransitGatewayMulticastDomainAssociations",
+                "ec2:DescribeTransitGatewayMulticastDomains",
+                "ec2:DescribeTransitGateways",
+                "ec2:DescribeTransitGatewayVpcAttachments",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "ecc2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DisassociateIamInstanceProfile",
+                "ec2:AssociateIamInstanceProfile",
+                "ec2:ReplaceIamInstanceProfileAssociation",
+                "ec2:TerminateInstances",
+                "ec2:StartInstances",
+                "ec2:StopInstances",
+                "ec2:RebootInstances"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ecc1scoping",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AllocateAddress"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ecc1scoping2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssociateAddress",
+                "ec2:DisassociateAddress",
+                "ec2:ReleaseAddress"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ecc1scoping3",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssignPrivateIpAddresses"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccRunInstances1",
+              "Effect": "Allow",
+              "Action": "ec2:RunInstances",
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:network-interface/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccRunInstances2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*::image/*",
+                "arn:aws:ec2:*:*:key-pair/do-not-delete-rds-custom-*",
+                "arn:aws:ec2:*:*:placement-group/*"
+              ]
+            },
+            {
+              "Sid": "eccRunInstances3",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*::snapshot/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle-rac",
+                    "custom-oracle"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccModifyInstanceAttribute1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyInstanceAttribute"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-sqlserver"
+                  ],
+                  "ec2:Attribute": "InstanceType"
+                }
+              }
+            },
+            {
+              "Sid": "RequireImdsV2",
+              "Effect": "Deny",
+              "Action": "ec2:RunInstances",
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringNotEquals": {
+                  "ec2:MetadataHttpTokens": "required"
+                },
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccRunInstances3keyPair1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances",
+                "ec2:DeleteKeyPair"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:key-pair/do-not-delete-rds-custom-*",
+                "arn:aws:ec2:*:*:key-pair/rds-custom!*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccKeyPair2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateKeyPair"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:key-pair/do-not-delete-rds-custom-*",
+                "arn:aws:ec2:*:*:key-pair/rds-custom!*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccNetworkInterface1",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccNetworkInterface2",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "eccNetworkInterface3",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccCreateTag1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccCreateTag2",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ],
+                  "ec2:CreateAction": [
+                    "CreateKeyPair",
+                    "RunInstances",
+                    "CreateNetworkInterface",
+                    "CreateVolume",
+                    "CreateSnapshot",
+                    "CreateSnapshots",
+                    "CopySnapshot",
+                    "AllocateAddress",
+                    "CopyImage"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccVolume1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DetachVolume",
+                "ec2:AttachVolume"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccVolume2",
+              "Effect": "Allow",
+              "Action": "ec2:CreateVolume",
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccVolume3",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyVolumeAttribute",
+                "ec2:DeleteVolume",
+                "ec2:ModifyVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccVolume4snapshot1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVolume",
+                "ec2:DeleteSnapshot"
+              ],
+              "Resource": "arn:aws:ec2:*::snapshot/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccSnapshot2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CopySnapshot",
+                "ec2:CreateSnapshot",
+                "ec2:CreateSnapshots"
+              ],
+              "Resource": "arn:aws:ec2:*::snapshot/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccSnapshot3",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSnapshots",
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccSnapshot4",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSnapshot",
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-sqlserver"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccAmi1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CopyImage"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*::image/*",
+                "arn:aws:ec2:*::snapshot/*"
+              ]
+            },
+            {
+              "Sid": "iam1",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListInstanceProfiles",
+                "iam:GetInstanceProfile",
+                "iam:GetRole",
+                "iam:ListRolePolicies",
+                "iam:GetRolePolicy",
+                "iam:ListAttachedRolePolicies",
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "iam2",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/AWSRDSCustom*",
+                "arn:aws:iam::*:role/service-role/AWSRDSCustom*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "ec2.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "cloudtrail1",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:GetTrailStatus"
+              ],
+              "Resource": "arn:aws:cloudtrail:*:*:trail/do-not-delete-rds-custom-*"
+            },
+            {
+              "Sid": "cw1",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:EnableAlarmActions",
+                "cloudwatch:DeleteAlarms"
+              ],
+              "Resource": "arn:aws:cloudwatch:*:*:alarm:do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "cw2",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricAlarm",
+                "cloudwatch:TagResource"
+              ],
+              "Resource": "arn:aws:cloudwatch:*:*:alarm:do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "cw3",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarms"
+              ],
+              "Resource": "arn:aws:cloudwatch:*:*:alarm:*"
+            },
+            {
+              "Sid": "ssm1",
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": "arn:aws:ssm:*:*:document/*"
+            },
+            {
+              "Sid": "ssm2",
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ssm3",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetCommandInvocation",
+                "ssm:GetConnectionStatus",
+                "ssm:DescribeInstanceInformation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ssm4",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:PutParameter",
+                "ssm:AddTagsToResource"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/rds/custom-oracle-rac/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ssm5",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DeleteParameter"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/rds/custom-oracle-rac/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eb1",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule",
+                "events:TagResource"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eb2",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutTargets",
+                "events:DescribeRule",
+                "events:EnableRule",
+                "events:ListTargetsByRule",
+                "events:DeleteRule",
+                "events:RemoveTargets",
+                "events:DisableRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eb3",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "events:ManagedBy": [
+                    "custom.rds.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eb4",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutTargets",
+                "events:EnableRule",
+                "events:DeleteRule",
+                "events:RemoveTargets",
+                "events:DisableRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "events:ManagedBy": [
+                    "custom.rds.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eb5",
+              "Effect": "Allow",
+              "Action": [
+                "events:DescribeRule",
+                "events:ListTargetsByRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/do-not-delete-rds-custom-*"
+            },
+            {
+              "Sid": "secretmanager1",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource",
+                "secretsmanager:CreateSecret"
+              ],
+              "Resource": [
+                "arn:aws:secretsmanager:*:*:secret:do-not-delete-rds-custom-*",
+                "arn:aws:secretsmanager:*:*:secret:rds-custom!*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "secretmanager2",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource",
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:PutSecretValue",
+                "secretsmanager:RestoreSecret"
+              ],
+              "Resource": [
+                "arn:aws:secretsmanager:*:*:secret:do-not-delete-rds-custom-*",
+                "arn:aws:secretsmanager:*:*:secret:rds-custom!*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "secretmanager3",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:ListSecrets"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "sqs1",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:CreateQueue",
+                "sqs:TagQueue"
+              ],
+              "Resource": "arn:aws:sqs:*:*:do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-sqlserver",
+                    "custom-oracle"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "sqs2",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:GetQueueAttributes",
+                "sqs:SendMessage",
+                "sqs:ReceiveMessage",
+                "sqs:DeleteMessage",
+                "sqs:DeleteQueue"
+              ],
+              "Resource": "arn:aws:sqs:*:*:do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-sqlserver",
+                    "custom-oracle"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "servicequota1",
+              "Effect": "Allow",
+              "Action": [
+                "servicequotas:GetServiceQuota"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-10-08T21:39:12.000Z",
-    "lastUpdatedDate": "2025-03-06T23:52:07.000Z"
+    "lastUpdatedDate": "2025-03-25T23:22:06.000Z"
   },
   "AmazonRDSCustomPreviewServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonRDSCustomPreviewServiceRolePolicy",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2021-10-08T21:44:15.000Z",
@@ -578090,10 +578893,752 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2021-10-08T21:44:15.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ecc1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:DescribeRegions",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeIamInstanceProfileAssociations",
+                "ec2:DescribeImages",
+                "ec2:DescribeVpcs",
+                "ec2:RegisterImage",
+                "ec2:DeregisterImage",
+                "ec2:DescribeTags",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeVolumesModifications",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcAttribute",
+                "ec2:SearchTransitGatewayMulticastGroups",
+                "ec2:GetTransitGatewayMulticastDomainAssociations",
+                "ec2:DescribeTransitGatewayMulticastDomains",
+                "ec2:DescribeTransitGateways",
+                "ec2:DescribeTransitGatewayVpcAttachments",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "ecc2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DisassociateIamInstanceProfile",
+                "ec2:AssociateIamInstanceProfile",
+                "ec2:ReplaceIamInstanceProfileAssociation",
+                "ec2:TerminateInstances",
+                "ec2:StartInstances",
+                "ec2:StopInstances",
+                "ec2:RebootInstances"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ecc1scoping",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AllocateAddress"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ecc1scoping2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssociateAddress",
+                "ec2:DisassociateAddress",
+                "ec2:ReleaseAddress"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ecc1scoping3",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssignPrivateIpAddresses"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccRunInstances1",
+              "Effect": "Allow",
+              "Action": "ec2:RunInstances",
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:network-interface/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccRunInstances2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*::image/*",
+                "arn:aws:ec2:*:*:key-pair/do-not-delete-rds-custom-*",
+                "arn:aws:ec2:*:*:placement-group/*"
+              ]
+            },
+            {
+              "Sid": "eccRunInstances3",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*::snapshot/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle-rac",
+                    "custom-oracle"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "RequireImdsV2",
+              "Effect": "Deny",
+              "Action": "ec2:RunInstances",
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringNotEquals": {
+                  "ec2:MetadataHttpTokens": "required"
+                },
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccRunInstances3keyPair1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances",
+                "ec2:DeleteKeyPair"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:key-pair/do-not-delete-rds-custom-*",
+                "arn:aws:ec2:*:*:key-pair/preview-rds-custom!*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccKeyPair2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateKeyPair"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:key-pair/do-not-delete-rds-custom-*",
+                "arn:aws:ec2:*:*:key-pair/preview-rds-custom!*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccNetworkInterface1",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccNetworkInterface2",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "eccNetworkInterface3",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccCreateTag1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccCreateTag2",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ],
+                  "ec2:CreateAction": [
+                    "CreateKeyPair",
+                    "RunInstances",
+                    "CreateNetworkInterface",
+                    "CreateVolume",
+                    "CreateSnapshots",
+                    "CopySnapshot",
+                    "AllocateAddress"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccVolume1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DetachVolume",
+                "ec2:AttachVolume"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccVolume2",
+              "Effect": "Allow",
+              "Action": "ec2:CreateVolume",
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccVolume3",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyVolumeAttribute",
+                "ec2:DeleteVolume",
+                "ec2:ModifyVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccVolume4snapshot1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVolume",
+                "ec2:DeleteSnapshot"
+              ],
+              "Resource": "arn:aws:ec2:*::snapshot/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccSnapshot2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CopySnapshot",
+                "ec2:CreateSnapshots"
+              ],
+              "Resource": "arn:aws:ec2:*::snapshot/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eccSnapshot3",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSnapshots",
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "iam1",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListInstanceProfiles",
+                "iam:GetInstanceProfile",
+                "iam:GetRole",
+                "iam:ListRolePolicies",
+                "iam:GetRolePolicy",
+                "iam:ListAttachedRolePolicies",
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "iam2",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/AWSRDSCustom*",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "ec2.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "cloudtrail1",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:GetTrailStatus"
+              ],
+              "Resource": "arn:aws:cloudtrail:*:*:trail/do-not-delete-rds-custom-*"
+            },
+            {
+              "Sid": "cw1",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:EnableAlarmActions",
+                "cloudwatch:DeleteAlarms"
+              ],
+              "Resource": "arn:aws:cloudwatch:*:*:alarm:do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "cw2",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricAlarm",
+                "cloudwatch:TagResource"
+              ],
+              "Resource": "arn:aws:cloudwatch:*:*:alarm:do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "cw3",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DescribeAlarms"
+              ],
+              "Resource": "arn:aws:cloudwatch:*:*:alarm:*"
+            },
+            {
+              "Sid": "ssm1",
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": "arn:aws:ssm:*:*:document/*"
+            },
+            {
+              "Sid": "ssm2",
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ssm3",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetCommandInvocation",
+                "ssm:GetConnectionStatus",
+                "ssm:DescribeInstanceInformation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ssm4",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:PutParameter",
+                "ssm:AddTagsToResource"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/rds/custom-oracle-rac/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ssm5",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DeleteParameter"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/rds/custom-oracle-rac/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eb1",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule",
+                "events:TagResource"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eb2",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutTargets",
+                "events:DescribeRule",
+                "events:EnableRule",
+                "events:ListTargetsByRule",
+                "events:DeleteRule",
+                "events:RemoveTargets",
+                "events:DisableRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eb3",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "events:ManagedBy": [
+                    "custom.rds-preview.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eb4",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutTargets",
+                "events:EnableRule",
+                "events:DeleteRule",
+                "events:RemoveTargets",
+                "events:DisableRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "events:ManagedBy": [
+                    "custom.rds-preview.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "eb5",
+              "Effect": "Allow",
+              "Action": [
+                "events:DescribeRule",
+                "events:ListTargetsByRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/do-not-delete-rds-custom-*"
+            },
+            {
+              "Sid": "secretmanager1",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource",
+                "secretsmanager:CreateSecret"
+              ],
+              "Resource": [
+                "arn:aws:secretsmanager:*:*:secret:do-not-delete-rds-custom-*",
+                "arn:aws:secretsmanager:*:*:secret:preview-rds-custom!*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "secretmanager2",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource",
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:PutSecretValue",
+                "secretsmanager:RestoreSecret"
+              ],
+              "Resource": [
+                "arn:aws:secretsmanager:*:*:secret:do-not-delete-rds-custom-*",
+                "arn:aws:secretsmanager:*:*:secret:preview-rds-custom!*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle",
+                    "custom-sqlserver",
+                    "custom-oracle-rac"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "secretmanager3",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:ListSecrets"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "servicequota1",
+              "Effect": "Allow",
+              "Action": [
+                "servicequotas:GetServiceQuota"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "sqs1",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:CreateQueue",
+                "sqs:TagQueue"
+              ],
+              "Resource": "arn:aws:sqs:*:*:do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AWSRDSCustom": [
+                    "custom-oracle"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "sqs2",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:GetQueueAttributes",
+                "sqs:SendMessage",
+                "sqs:ReceiveMessage",
+                "sqs:DeleteMessage",
+                "sqs:DeleteQueue"
+              ],
+              "Resource": "arn:aws:sqs:*:*:do-not-delete-rds-custom-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/AWSRDSCustom": [
+                    "custom-oracle"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-10-08T21:44:15.000Z",
-    "lastUpdatedDate": "2025-03-06T23:37:06.000Z"
+    "lastUpdatedDate": "2025-03-25T22:22:06.000Z"
   },
   "AWSMigrationHubStrategyServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSMigrationHubStrategyServiceRolePolicy",
@@ -610115,8 +611660,8 @@
   },
   "AWSResourceExplorerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSResourceExplorerServiceRolePolicy",
-    "latestVersionId": "v12",
-    "versionsCount": 12,
+    "latestVersionId": "v13",
+    "versionsCount": 13,
     "versions": {
       "v1": {
         "createdDate": "2022-10-25T20:35:29.000Z",
@@ -614307,10 +615852,572 @@
             }
           ]
         }
+      },
+      "v13": {
+        "createdDate": "2022-10-25T20:35:29.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudTrailEventsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:CreateServiceLinkedChannel",
+                "cloudtrail:GetServiceLinkedChannel"
+              ],
+              "Resource": "arn:aws:cloudtrail:*:*:channel/aws-service-channel/resource-explorer-2/*"
+            },
+            {
+              "Sid": "ApiGatewayAccess",
+              "Effect": "Allow",
+              "Action": "apigateway:GET",
+              "Resource": [
+                "arn:aws:apigateway:*::/restapis",
+                "arn:aws:apigateway:*::/restapis/*/deployments",
+                "arn:aws:apigateway:*::/vpclinks"
+              ]
+            },
+            {
+              "Sid": "ResourceInventoryAccess",
+              "Effect": "Allow",
+              "Action": [
+                "access-analyzer:ListAnalyzers",
+                "acm-pca:ListCertificateAuthorities",
+                "acm:ListCertificates",
+                "airflow:ListEnvironments",
+                "amplify:ListApps",
+                "amplify:ListBackendEnvironments",
+                "amplify:ListBranches",
+                "amplify:ListDomainAssociations",
+                "amplifyuibuilder:ListComponents",
+                "amplifyuibuilder:ListThemes",
+                "app-integrations:ListEventIntegrations",
+                "appconfig:ListApplications",
+                "appconfig:ListDeploymentStrategies",
+                "appflow:ListFlows",
+                "appmesh:ListMeshes",
+                "appmesh:ListVirtualNodes",
+                "appmesh:ListVirtualServices",
+                "apprunner:ListServices",
+                "apprunner:ListVpcConnectors",
+                "appstream:DescribeAppBlocks",
+                "appstream:DescribeApplications",
+                "appstream:DescribeFleets",
+                "appstream:DescribeImageBuilders",
+                "appstream:DescribeStacks",
+                "appsync:ListGraphqlApis",
+                "aps:ListRuleGroupsNamespaces",
+                "aps:ListWorkspaces",
+                "athena:ListDataCatalogs",
+                "athena:ListWorkGroups",
+                "auditmanager:GetAccountStatus",
+                "auditmanager:ListAssessments",
+                "autoscaling:DescribeAutoScalingGroups",
+                "backup:ListBackupPlans",
+                "backup:ListBackupVaults",
+                "backup:ListReportPlans",
+                "batch:DescribeComputeEnvironments",
+                "batch:DescribeJobQueues",
+                "batch:ListSchedulingPolicies",
+                "ce:GetAnomalyMonitors",
+                "ce:GetAnomalySubscriptions",
+                "cloud9:ListEnvironments",
+                "cloudformation:ListResources",
+                "cloudformation:ListStackSets",
+                "cloudformation:ListStacks",
+                "cloudfront:ListCachePolicies",
+                "cloudfront:ListCloudFrontOriginAccessIdentities",
+                "cloudfront:ListContinuousDeploymentPolicies",
+                "cloudfront:ListDistributions",
+                "cloudfront:ListFieldLevelEncryptionConfigs",
+                "cloudfront:ListFieldLevelEncryptionProfiles",
+                "cloudfront:ListFunctions",
+                "cloudfront:ListOriginAccessControls",
+                "cloudfront:ListOriginRequestPolicies",
+                "cloudfront:ListRealtimeLogConfigs",
+                "cloudfront:ListResponseHeadersPolicies",
+                "cloudtrail:ListChannels",
+                "cloudtrail:ListEventDataStores",
+                "cloudtrail:ListTrails",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:DescribeInsightRules",
+                "cloudwatch:ListDashboards",
+                "cloudwatch:ListMetricStreams",
+                "codeartifact:ListDomains",
+                "codeartifact:ListRepositories",
+                "codebuild:ListProjects",
+                "codecommit:ListRepositories",
+                "codeconnections:ListConnections",
+                "codedeploy:ListApplications",
+                "codedeploy:ListDeploymentConfigs",
+                "codeguru-profiler:ListProfilingGroups",
+                "codeguru-reviewer:ListRepositoryAssociations",
+                "codepipeline:ListPipelines",
+                "codepipeline:ListWebhooks",
+                "codestar-connections:ListConnections",
+                "cognito-identity:ListIdentityPools",
+                "cognito-idp:ListUserPools",
+                "comprehend:ListDocumentClassifiers",
+                "comprehend:ListEntityRecognizers",
+                "connect:ListInstances",
+                "connect:ListPhoneNumbersV2",
+                "connect:ListQuickConnects",
+                "connect:ListRules",
+                "connect:ListTaskTemplates",
+                "connect:ListUsers",
+                "databrew:ListDatasets",
+                "databrew:ListJobs",
+                "databrew:ListProjects",
+                "databrew:ListRecipes",
+                "databrew:ListRulesets",
+                "databrew:ListSchedules",
+                "dataexchange:ListDataSets",
+                "datapipeline:ListPipelines",
+                "datasync:ListLocations",
+                "datasync:ListTasks",
+                "dax:DescribeClusters",
+                "detective:ListGraphs",
+                "devicefarm:ListProjects",
+                "devicefarm:ListTestGridProjects",
+                "dms:DescribeEndpoints",
+                "dms:DescribeEventSubscriptions",
+                "dms:DescribeReplicationInstances",
+                "dms:DescribeReplicationSubnetGroups",
+                "dms:DescribeReplicationTasks",
+                "ds:DescribeDirectories",
+                "dynamodb:ListStreams",
+                "dynamodb:ListTables",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeCapacityReservationFleets",
+                "ec2:DescribeCapacityReservations",
+                "ec2:DescribeCarrierGateways",
+                "ec2:DescribeClientVpnEndpoints",
+                "ec2:DescribeCustomerGateways",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeEgressOnlyInternetGateways",
+                "ec2:DescribeElasticGpus",
+                "ec2:DescribeExportImageTasks",
+                "ec2:DescribeExportTasks",
+                "ec2:DescribeFleets",
+                "ec2:DescribeFlowLogs",
+                "ec2:DescribeFpgaImages",
+                "ec2:DescribeHostReservations",
+                "ec2:DescribeHosts",
+                "ec2:DescribeImages",
+                "ec2:DescribeImportImageTasks",
+                "ec2:DescribeImportSnapshotTasks",
+                "ec2:DescribeInstanceEventWindows",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeIpamPools",
+                "ec2:DescribeIpamResourceDiscoveries",
+                "ec2:DescribeIpamResourceDiscoveryAssociations",
+                "ec2:DescribeIpamScopes",
+                "ec2:DescribeIpams",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeManagedPrefixLists",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeNetworkInsightsAccessScopeAnalyses",
+                "ec2:DescribeNetworkInsightsAccessScopes",
+                "ec2:DescribeNetworkInsightsAnalyses",
+                "ec2:DescribeNetworkInsightsPaths",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribePublicIpv4Pools",
+                "ec2:DescribeReservedInstances",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroupRules",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeSpotFleetRequests",
+                "ec2:DescribeSpotInstanceRequests",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTrafficMirrorFilters",
+                "ec2:DescribeTrafficMirrorSessions",
+                "ec2:DescribeTrafficMirrorTargets",
+                "ec2:DescribeTransitGatewayAttachments",
+                "ec2:DescribeTransitGatewayConnectPeers",
+                "ec2:DescribeTransitGatewayMulticastDomains",
+                "ec2:DescribeTransitGatewayPolicyTables",
+                "ec2:DescribeTransitGatewayRouteTableAnnouncements",
+                "ec2:DescribeTransitGatewayRouteTables",
+                "ec2:DescribeTransitGateways",
+                "ec2:DescribeVerifiedAccessEndpoints",
+                "ec2:DescribeVerifiedAccessGroups",
+                "ec2:DescribeVerifiedAccessInstances",
+                "ec2:DescribeVerifiedAccessTrustProviders",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVpcEndpointServices",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpnConnections",
+                "ec2:DescribeVpnGateways",
+                "ec2:GetSubnetCidrReservations",
+                "ecr-public:DescribeRepositories",
+                "ecr:DescribeRepositories",
+                "ecs:DescribeCapacityProviders",
+                "ecs:DescribeServices",
+                "ecs:ListClusters",
+                "ecs:ListContainerInstances",
+                "ecs:ListServices",
+                "ecs:ListTaskDefinitions",
+                "ecs:ListTasks",
+                "eks:ListClusters",
+                "elasticache:DescribeCacheClusters",
+                "elasticache:DescribeCacheParameterGroups",
+                "elasticache:DescribeCacheSecurityGroups",
+                "elasticache:DescribeCacheSubnetGroups",
+                "elasticache:DescribeGlobalReplicationGroups",
+                "elasticache:DescribeReplicationGroups",
+                "elasticache:DescribeReservedCacheNodes",
+                "elasticache:DescribeSnapshots",
+                "elasticache:DescribeUserGroups",
+                "elasticache:DescribeUsers",
+                "elasticbeanstalk:DescribeApplicationVersions",
+                "elasticbeanstalk:DescribeApplications",
+                "elasticbeanstalk:DescribeEnvironments",
+                "elasticfilesystem:DescribeAccessPoints",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticmapreduce:ListClusters",
+                "emr-containers:ListVirtualClusters",
+                "emr-serverless:ListApplications",
+                "es:ListDomainNames",
+                "events:ListApiDestinations",
+                "events:ListArchives",
+                "events:ListConnections",
+                "events:ListEndpoints",
+                "events:ListEventBuses",
+                "events:ListRules",
+                "evidently:ListExperiments",
+                "evidently:ListFeatures",
+                "evidently:ListLaunches",
+                "evidently:ListProjects",
+                "finspace:ListEnvironments",
+                "firehose:ListDeliveryStreams",
+                "fis:ListExperimentTemplates",
+                "forecast:ListDatasetGroups",
+                "forecast:ListDatasetImportJobs",
+                "forecast:ListDatasets",
+                "forecast:ListForecastExportJobs",
+                "forecast:ListForecasts",
+                "forecast:ListPredictorBacktestExportJobs",
+                "forecast:ListPredictors",
+                "frauddetector:GetDetectors",
+                "frauddetector:GetEntityTypes",
+                "frauddetector:GetEventTypes",
+                "frauddetector:GetExternalModels",
+                "frauddetector:GetLabels",
+                "frauddetector:GetModels",
+                "frauddetector:GetOutcomes",
+                "frauddetector:GetVariables",
+                "fsx:DescribeFileSystems",
+                "gamelift:DescribeGameSessionQueues",
+                "gamelift:DescribeMatchmakingConfigurations",
+                "gamelift:DescribeMatchmakingRuleSets",
+                "gamelift:ListAliases",
+                "gamelift:ListBuilds",
+                "gamelift:ListLocations",
+                "geo:ListMaps",
+                "geo:ListPlaceIndexes",
+                "geo:ListTrackers",
+                "glacier:ListVaults",
+                "globalaccelerator:ListAccelerators",
+                "globalaccelerator:ListEndpointGroups",
+                "globalaccelerator:ListListeners",
+                "glue:GetCrawlers",
+                "glue:GetDatabases",
+                "glue:GetJobs",
+                "glue:GetTables",
+                "glue:GetTriggers",
+                "glue:ListMLTransforms",
+                "grafana:ListWorkspaces",
+                "greengrass:ListComponentVersions",
+                "greengrass:ListComponents",
+                "greengrass:ListConnectorDefinitions",
+                "greengrass:ListCoreDefinitions",
+                "greengrass:ListDeviceDefinitions",
+                "greengrass:ListFunctionDefinitions",
+                "greengrass:ListGroups",
+                "greengrass:ListLoggerDefinitions",
+                "greengrass:ListResourceDefinitions",
+                "greengrass:ListSubscriptionDefinitions",
+                "groundstation:ListConfigs",
+                "groundstation:ListDataflowEndpointGroups",
+                "groundstation:ListMissionProfiles",
+                "guardduty:ListDetectors",
+                "guardduty:ListFilters",
+                "guardduty:ListIPSets",
+                "guardduty:ListThreatIntelSets",
+                "healthlake:ListFHIRDatastores",
+                "iam:ListGroups",
+                "iam:ListInstanceProfiles",
+                "iam:ListOpenIDConnectProviders",
+                "iam:ListPolicies",
+                "iam:ListRoles",
+                "iam:ListSAMLProviders",
+                "iam:ListServerCertificates",
+                "iam:ListUsers",
+                "iam:ListVirtualMFADevices",
+                "imagebuilder:ListComponentBuildVersions",
+                "imagebuilder:ListComponents",
+                "imagebuilder:ListContainerRecipes",
+                "imagebuilder:ListDistributionConfigurations",
+                "imagebuilder:ListImageBuildVersions",
+                "imagebuilder:ListImagePipelines",
+                "imagebuilder:ListImageRecipes",
+                "imagebuilder:ListImages",
+                "imagebuilder:ListInfrastructureConfigurations",
+                "inspector:ListAssessmentTemplates",
+                "iot:ListAuthorizers",
+                "iot:ListCACertificates",
+                "iot:ListCertificates",
+                "iot:ListJobTemplates",
+                "iot:ListMitigationActions",
+                "iot:ListPolicies",
+                "iot:ListProvisioningTemplates",
+                "iot:ListRoleAliases",
+                "iot:ListSecurityProfiles",
+                "iot:ListThings",
+                "iot:ListTopicRuleDestinations",
+                "iot:ListTopicRules",
+                "iotanalytics:ListChannels",
+                "iotanalytics:ListDatasets",
+                "iotanalytics:ListDatastores",
+                "iotanalytics:ListPipelines",
+                "iotdeviceadvisor:ListSuiteDefinitions",
+                "iotevents:ListAlarmModels",
+                "iotevents:ListDetectorModels",
+                "iotevents:ListInputs",
+                "iotfleetwise:ListDecoderManifests",
+                "iotfleetwise:ListModelManifests",
+                "iotfleetwise:ListSignalCatalogs",
+                "iotfleetwise:ListVehicles",
+                "iotsitewise:ListAssetModels",
+                "iotsitewise:ListAssets",
+                "iotsitewise:ListDashboards",
+                "iotsitewise:ListGateways",
+                "iotsitewise:ListPortals",
+                "iotsitewise:ListProjects",
+                "iottwinmaker:ListComponentTypes",
+                "iottwinmaker:ListEntities",
+                "iottwinmaker:ListScenes",
+                "iottwinmaker:ListSyncJobs",
+                "iottwinmaker:ListWorkspaces",
+                "iotwireless:ListServiceProfiles",
+                "ivs:ListChannels",
+                "ivs:ListRecordingConfigurations",
+                "ivs:ListStreamKeys",
+                "ivschat:ListLoggingConfigurations",
+                "ivschat:ListRooms",
+                "kafka:ListClusters",
+                "kafka:ListConfigurations",
+                "kendra:ListIndices",
+                "kinesis:ListStreamConsumers",
+                "kinesis:ListStreams",
+                "kinesisanalytics:ListApplications",
+                "kinesisvideo:ListStreams",
+                "kms:ListAliases",
+                "kms:ListKeys",
+                "lambda:ListAliases",
+                "lambda:ListCodeSigningConfigs",
+                "lambda:ListEventSourceMappings",
+                "lambda:ListFunctions",
+                "lambda:ListLayerVersions",
+                "lambda:ListLayers",
+                "lex:ListBotAliases",
+                "lex:ListBots",
+                "license-manager:ListDistributedGrants",
+                "lightsail:GetBuckets",
+                "lightsail:GetCertificates",
+                "lightsail:GetContainerServices",
+                "lightsail:GetDisks",
+                "logs:DescribeDestinations",
+                "logs:DescribeLogGroups",
+                "logs:DescribeLogStreams",
+                "lookoutmetrics:ListAlerts",
+                "lookoutmetrics:ListAnomalyDetectors",
+                "lookoutvision:ListProjects",
+                "m2:ListEnvironments",
+                "macie2:ListAllowLists",
+                "macie2:ListCustomDataIdentifiers",
+                "macie2:ListFindingsFilters",
+                "managedblockchain:ListAccessors",
+                "mediapackage-vod:ListPackagingConfigurations",
+                "mediapackage-vod:ListPackagingGroups",
+                "mediapackage:ListChannels",
+                "mediapackage:ListOriginEndpoints",
+                "mediatailor:ListPlaybackConfigurations",
+                "memorydb:DescribeACLs",
+                "memorydb:DescribeClusters",
+                "memorydb:DescribeParameterGroups",
+                "memorydb:DescribeSubnetGroups",
+                "memorydb:DescribeUsers",
+                "mobiletargeting:GetApps",
+                "mobiletargeting:GetCampaigns",
+                "mobiletargeting:GetSegments",
+                "mobiletargeting:ListTemplates",
+                "mq:ListBrokers",
+                "network-firewall:ListFirewallPolicies",
+                "network-firewall:ListFirewalls",
+                "networkmanager:DescribeGlobalNetworks",
+                "networkmanager:GetDevices",
+                "networkmanager:GetLinks",
+                "networkmanager:ListAttachments",
+                "networkmanager:ListCoreNetworks",
+                "oam:ListSinks",
+                "omics:ListReferenceStores",
+                "omics:ListRunGroups",
+                "omics:ListWorkflows",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListDelegatedAdministrators",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListRoots",
+                "outposts:ListSites",
+                "panorama:ListPackages",
+                "personalize:ListDatasetGroups",
+                "personalize:ListDatasets",
+                "personalize:ListSchemas",
+                "personalize:ListSolutions",
+                "pipes:ListPipes",
+                "proton:ListEnvironmentAccountConnections",
+                "qldb:ListJournalKinesisStreamsForLedger",
+                "qldb:ListLedgers",
+                "quicksight:DescribeAccountSubscription",
+                "quicksight:ListDataSets",
+                "quicksight:ListDataSources",
+                "quicksight:ListTemplates",
+                "quicksight:ListThemes",
+                "ram:GetResourceShares",
+                "rds:DescribeBlueGreenDeployments",
+                "rds:DescribeDBClusterEndpoints",
+                "rds:DescribeDBClusterParameterGroups",
+                "rds:DescribeDBClusterSnapshots",
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBEngineVersions",
+                "rds:DescribeDBInstanceAutomatedBackups",
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBParameterGroups",
+                "rds:DescribeDBProxies",
+                "rds:DescribeDBProxyEndpoints",
+                "rds:DescribeDBSecurityGroups",
+                "rds:DescribeDBSnapshots",
+                "rds:DescribeDBSubnetGroups",
+                "rds:DescribeEventSubscriptions",
+                "rds:DescribeGlobalClusters",
+                "rds:DescribeOptionGroups",
+                "rds:DescribeReservedDBInstances",
+                "redshift:DescribeClusterParameterGroups",
+                "redshift:DescribeClusterSnapshots",
+                "redshift:DescribeClusterSubnetGroups",
+                "redshift:DescribeClusters",
+                "redshift:DescribeEventSubscriptions",
+                "redshift:DescribeSnapshotCopyGrants",
+                "redshift:DescribeSnapshotSchedules",
+                "redshift:DescribeUsageLimits",
+                "refactor-spaces:ListApplications",
+                "refactor-spaces:ListEnvironments",
+                "refactor-spaces:ListRoutes",
+                "refactor-spaces:ListServices",
+                "rekognition:DescribeProjects",
+                "resiliencehub:ListApps",
+                "resiliencehub:ListResiliencyPolicies",
+                "resource-explorer-2:GetIndex",
+                "resource-explorer-2:ListIndexes",
+                "resource-explorer-2:ListViews",
+                "resource-groups:ListGroups",
+                "robomaker:ListRobotApplications",
+                "robomaker:ListSimulationApplications",
+                "route53-recovery-control-config:ListClusters",
+                "route53-recovery-control-config:ListControlPanels",
+                "route53-recovery-control-config:ListSafetyRules",
+                "route53-recovery-readiness:ListReadinessChecks",
+                "route53-recovery-readiness:ListRecoveryGroups",
+                "route53-recovery-readiness:ListResourceSets",
+                "route53:ListHealthChecks",
+                "route53:ListHostedZones",
+                "route53domains:ListDomains",
+                "route53resolver:ListFirewallDomainLists",
+                "route53resolver:ListFirewallRuleGroupAssociations",
+                "route53resolver:ListFirewallRuleGroups",
+                "route53resolver:ListResolverEndpoints",
+                "route53resolver:ListResolverQueryLogConfigs",
+                "route53resolver:ListResolverRules",
+                "rum:ListAppMonitors",
+                "s3:GetBucketLocation",
+                "s3:ListAccessPoints",
+                "s3:ListAllMyBuckets",
+                "s3:ListBucket",
+                "s3:ListMultiRegionAccessPoints",
+                "s3:ListStorageLensConfigurations",
+                "sagemaker:ListAppImageConfigs",
+                "sagemaker:ListDomains",
+                "sagemaker:ListEndpoints",
+                "sagemaker:ListFeatureGroups",
+                "sagemaker:ListImages",
+                "sagemaker:ListModels",
+                "sagemaker:ListNotebookInstances",
+                "sagemaker:ListPipelines",
+                "scheduler:ListScheduleGroups",
+                "scheduler:ListSchedules",
+                "schemas:ListDiscoverers",
+                "secretsmanager:ListSecrets",
+                "servicecatalog:ListApplications",
+                "servicecatalog:ListAttributeGroups",
+                "servicediscovery:ListServices",
+                "ses:ListConfigurationSets",
+                "ses:ListContactLists",
+                "ses:ListEmailIdentities",
+                "signer:ListSigningProfiles",
+                "sns:ListTopics",
+                "sqs:ListQueues",
+                "ssm-incidents:ListResponsePlans",
+                "ssm:DescribeAutomationExecutions",
+                "ssm:DescribeInstanceInformation",
+                "ssm:DescribeMaintenanceWindowTargets",
+                "ssm:DescribeMaintenanceWindowTasks",
+                "ssm:DescribeMaintenanceWindows",
+                "ssm:DescribeParameters",
+                "ssm:DescribePatchBaselines",
+                "ssm:ListAssociations",
+                "ssm:ListDocuments",
+                "ssm:ListInventoryEntries",
+                "ssm:ListResourceDataSync",
+                "states:ListActivities",
+                "states:ListStateMachines",
+                "storagegateway:ListGateways",
+                "synthetics:ListGroups",
+                "timestream:ListDatabases",
+                "timestream:ListScheduledQueries",
+                "transfer:ListAgreements",
+                "transfer:ListCertificates",
+                "transfer:ListConnectors",
+                "transfer:ListProfiles",
+                "transfer:ListServers",
+                "transfer:ListWorkflows",
+                "wisdom:ListAssistants",
+                "wisdom:listAssistantAssociations",
+                "wisdom:listKnowledgeBases",
+                "workspaces:DescribeConnectionAliases",
+                "workspaces:DescribeWorkspaces"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-10-25T20:35:29.000Z",
-    "lastUpdatedDate": "2025-02-21T17:52:06.000Z"
+    "lastUpdatedDate": "2025-03-25T14:22:06.000Z"
   },
   "AWSFaultInjectionSimulatorSSMAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorSSMAccess",
@@ -754719,10 +756826,77 @@
   },
   "AWSBackupSearchOperatorAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSBackupSearchOperatorAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
+        "createdDate": "2025-02-27T21:52:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "StartSearchAndListPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "backup-search:StartSearchJob",
+                "backup-search:ListSearchJobs",
+                "backup-search:ListSearchResultExportJobs",
+                "backup:ListIndexedRecoveryPointsForSearch"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "BackupSearchRecoveryPointPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "backup:SearchRecoveryPoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*::snapshot/*",
+                "arn:aws:backup:*:*:recovery-point:*"
+              ]
+            },
+            {
+              "Sid": "SearchAndExportPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "backup-search:StartSearchResultExportJob",
+                "backup-search:StopSearchJob",
+                "backup-search:GetSearchJob",
+                "backup-search:GetSearchResultExportJob",
+                "backup-search:ListSearchJobResults",
+                "backup-search:ListSearchJobBackups"
+              ],
+              "Resource": [
+                "arn:aws:backup-search:*:*:search-job/*",
+                "arn:aws:backup-search:*:*:search-export-job/*"
+              ]
+            },
+            {
+              "Sid": "KMSDataKeyForSearchAndExportPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "kms:EncryptionContextKeys": [
+                    "aws:backup-search:search-job"
+                  ]
+                },
+                "StringLike": {
+                  "kms:ViaService": [
+                    "backup.*.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "v2": {
         "createdDate": "2025-02-27T21:52:06.000Z",
         "document": {
           "Version": "2012-10-17",
@@ -754791,7 +756965,7 @@
       }
     },
     "createdDate": "2025-02-27T21:52:06.000Z",
-    "lastUpdatedDate": "2025-02-27T21:52:06.000Z"
+    "lastUpdatedDate": "2025-03-25T19:52:05.000Z"
   },
   "AWSIoTManagedIntegrationsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSIoTManagedIntegrationsFullAccess",
