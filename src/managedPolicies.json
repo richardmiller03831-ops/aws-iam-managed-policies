@@ -255040,8 +255040,8 @@
   },
   "AmazonEKSClusterPolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2018-05-27T21:06:14.000Z",
@@ -255599,10 +255599,108 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2018-05-27T21:06:14.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonEKSClusterPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:DescribeAutoScalingGroups",
+                "autoscaling:UpdateAutoScalingGroup",
+                "ec2:AttachVolume",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:CreateRoute",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateTags",
+                "ec2:CreateVolume",
+                "ec2:DeleteRoute",
+                "ec2:DeleteSecurityGroup",
+                "ec2:DeleteVolume",
+                "ec2:DescribeInstances",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVolumesModifications",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DetachVolume",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:ModifyVolume",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeInstanceTopology",
+                "elasticloadbalancing:AddTags",
+                "elasticloadbalancing:ApplySecurityGroupsToLoadBalancer",
+                "elasticloadbalancing:AttachLoadBalancerToSubnets",
+                "elasticloadbalancing:ConfigureHealthCheck",
+                "elasticloadbalancing:CreateListener",
+                "elasticloadbalancing:CreateLoadBalancer",
+                "elasticloadbalancing:CreateLoadBalancerListeners",
+                "elasticloadbalancing:CreateLoadBalancerPolicy",
+                "elasticloadbalancing:CreateTargetGroup",
+                "elasticloadbalancing:DeleteListener",
+                "elasticloadbalancing:DeleteLoadBalancer",
+                "elasticloadbalancing:DeleteLoadBalancerListeners",
+                "elasticloadbalancing:DeleteTargetGroup",
+                "elasticloadbalancing:DeregisterInstancesFromLoadBalancer",
+                "elasticloadbalancing:DeregisterTargets",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeLoadBalancerPolicies",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "elasticloadbalancing:DetachLoadBalancerFromSubnets",
+                "elasticloadbalancing:ModifyListener",
+                "elasticloadbalancing:ModifyLoadBalancerAttributes",
+                "elasticloadbalancing:ModifyTargetGroup",
+                "elasticloadbalancing:ModifyTargetGroupAttributes",
+                "elasticloadbalancing:RegisterInstancesWithLoadBalancer",
+                "elasticloadbalancing:RegisterTargets",
+                "elasticloadbalancing:SetLoadBalancerPoliciesForBackendServer",
+                "elasticloadbalancing:SetLoadBalancerPoliciesOfListener",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonEKSClusterPolicySLRCreate",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "elasticloadbalancing.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonEKSClusterPolicyENIDelete",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteNetworkInterface",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/eks:eni:owner": "amazon-vpc-cni"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-05-27T21:06:14.000Z",
-    "lastUpdatedDate": "2024-11-01T17:39:00.000Z"
+    "lastUpdatedDate": "2025-04-17T02:52:06.000Z"
   },
   "AmazonEKS_CNI_Policy": {
     "arn": "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
@@ -773264,8 +773362,8 @@
   },
   "SageMakerStudioBedrockKnowledgeBaseServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockKnowledgeBaseServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2025-02-25T02:52:07.000Z",
@@ -773399,10 +773497,162 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2025-02-25T02:52:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "BedrockAppInferenceProfileInvocationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetInferenceProfile",
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+              ],
+              "Resource": "arn:aws:bedrock:*:*:application-inference-profile/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "BedrockModelInvocationPermission",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*::foundation-model/*",
+                "arn:aws:bedrock:*:*:custom-model/*",
+                "arn:aws:bedrock:*:*:provisioned-model/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "bedrock:InferenceProfileArn": "false"
+                }
+              }
+            },
+            {
+              "Sid": "OpenSearchServerlessPermissions",
+              "Effect": "Allow",
+              "Action": "aoss:APIAccessAll",
+              "Resource": "arn:aws:aoss:*:*:collection/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "aoss:collection": "bedrock*"
+                }
+              }
+            },
+            {
+              "Sid": "ListDomainS3BucketPermissions",
+              "Effect": "Allow",
+              "Action": "s3:ListBucket",
+              "Resource": "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "s3:prefix": [
+                    "${aws:PrincipalTag/AmazonDataZoneDomain}/${aws:PrincipalTag/AmazonDataZoneProject}",
+                    "${aws:PrincipalTag/AmazonDataZoneDomain}/${aws:PrincipalTag/AmazonDataZoneProject}/*"
+                  ]
+                },
+                "StringNotEquals": {
+                  "aws:PrincipalTag/DomainBucketName": "",
+                  "aws:PrincipalTag/AmazonDataZoneDomain": "",
+                  "aws:PrincipalTag/AmazonDataZoneProject": ""
+                }
+              }
+            },
+            {
+              "Sid": "AccessDomainS3BucketPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion"
+              ],
+              "Resource": "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}/${aws:PrincipalTag/AmazonDataZoneDomain}/${aws:PrincipalTag/AmazonDataZoneProject}/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringNotEquals": {
+                  "aws:PrincipalTag/DomainBucketName": "",
+                  "aws:PrincipalTag/AmazonDataZoneDomain": "",
+                  "aws:PrincipalTag/AmazonDataZoneProject": ""
+                }
+              }
+            },
+            {
+              "Sid": "BedrockKnowledgeBaseKmsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "kms:EncryptionContext:aws:bedrock:arn": "arn:aws:bedrock:*:${aws:PrincipalAccount}:knowledge-base/*"
+                }
+              }
+            },
+            {
+              "Sid": "S3KmsPermissions",
+              "Effect": "Allow",
+              "Action": "kms:Decrypt",
+              "Resource": "arn:aws:kms:*:*:key/${aws:PrincipalTag/KmsKeyId}",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "s3.*.amazonaws.com"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ArnLike": {
+                  "kms:EncryptionContext:aws:s3:arn": [
+                    "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}",
+                    "arn:aws:s3:::${aws:PrincipalTag/DomainBucketName}/*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "SqlWorkbenchAccessPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "sqlworkbench:GetSqlRecommendations",
+                "sqlworkbench:PutSqlGenerationContext",
+                "sqlworkbench:GetSqlGenerationContext",
+                "sqlworkbench:DeleteSqlGenerationContext"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "BedrockGenerateQueryPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GenerateQuery"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2025-02-25T02:52:07.000Z",
-    "lastUpdatedDate": "2025-02-25T02:52:07.000Z"
+    "lastUpdatedDate": "2025-04-16T20:37:07.000Z"
   },
   "SageMakerStudioBedrockKnowledgeBaseCustomResourcePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioBedrockKnowledgeBaseCustomResourcePolicy",
@@ -774150,5 +774400,55 @@
     },
     "createdDate": "2025-04-14T22:07:06.000Z",
     "lastUpdatedDate": "2025-04-14T22:07:06.000Z"
+  },
+  "GitLabDuoWithAmazonQPermissionsPolicy": {
+    "arn": "arn:aws:iam::aws:policy/GitLabDuoWithAmazonQPermissionsPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-04-16T16:37:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GitLabDuoUsagePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "q:SendEvent",
+                "q:CreateAuthGrant",
+                "q:UpdateAuthGrant",
+                "q:GenerateCodeRecommendations",
+                "q:SendMessage",
+                "q:ListPlugins",
+                "q:VerifyOAuthAppConnection"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GitLabDuoManagementPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "q:CreateOAuthAppConnection",
+                "q:DeleteOAuthAppConnection"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GitLabDuoPluginPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "q:CreatePlugin",
+                "q:DeletePlugin",
+                "q:GetPlugin"
+              ],
+              "Resource": "arn:aws:qdeveloper:*:*:plugin/GitLabDuoWithAmazonQ/*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-04-16T16:37:07.000Z",
+    "lastUpdatedDate": "2025-04-16T16:37:07.000Z"
   }
 }
