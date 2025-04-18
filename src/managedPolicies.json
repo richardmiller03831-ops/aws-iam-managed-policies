@@ -528583,8 +528583,8 @@
   },
   "AWSOutpostsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSOutpostsServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2020-11-09T22:55:56.000Z",
@@ -528603,10 +528603,85 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2020-11-09T22:55:56.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PrivateConnectivityServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcEndpoints"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PrivateConnectivityCreateNetworkInterfacePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:*:ec2:*:*:vpc/*",
+                "arn:*:ec2:*:*:subnet/*",
+                "arn:*:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "PrivateConnectivityCreateNetworkInterfaceTaggingPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:*:ec2:*:*:network-interface/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": [
+                    "outposts:private-connectivity-resourceId"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "PrivateConnectivityCreateSecurityGroupPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": [
+                "arn:*:ec2:*:*:vpc/*"
+              ]
+            },
+            {
+              "Sid": "PrivateConnectivityCreateSecurityGroupTaggingPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": [
+                "arn:*:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": [
+                    "outposts:private-connectivity-resourceId"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-11-09T22:55:56.000Z",
-    "lastUpdatedDate": "2020-11-09T22:55:56.000Z"
+    "lastUpdatedDate": "2025-04-17T17:37:07.000Z"
   },
   "AwsGlueDataBrewFullAccessPolicy": {
     "arn": "arn:aws:iam::aws:policy/AwsGlueDataBrewFullAccessPolicy",
@@ -547359,8 +547434,8 @@
   },
   "AmazonPrometheusConsoleFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonPrometheusConsoleFullAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2020-12-15T18:11:10.000Z",
@@ -547460,10 +547535,54 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2020-12-15T18:11:10.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetTagValues",
+                "tag:GetTagKeys"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aps:CreateWorkspace",
+                "aps:DescribeWorkspace",
+                "aps:UpdateWorkspaceAlias",
+                "aps:DeleteWorkspace",
+                "aps:ListWorkspaces",
+                "aps:DescribeAlertManagerDefinition",
+                "aps:DescribeRuleGroupsNamespace",
+                "aps:CreateAlertManagerDefinition",
+                "aps:CreateRuleGroupsNamespace",
+                "aps:DeleteAlertManagerDefinition",
+                "aps:DeleteRuleGroupsNamespace",
+                "aps:ListRuleGroupsNamespaces",
+                "aps:PutAlertManagerDefinition",
+                "aps:PutRuleGroupsNamespace",
+                "aps:TagResource",
+                "aps:UntagResource",
+                "aps:CreateLoggingConfiguration",
+                "aps:UpdateLoggingConfiguration",
+                "aps:DeleteLoggingConfiguration",
+                "aps:DescribeLoggingConfiguration",
+                "aps:UpdateWorkspaceConfiguration",
+                "aps:DescribeWorkspaceConfiguration"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-12-15T18:11:10.000Z",
-    "lastUpdatedDate": "2022-10-24T22:25:39.000Z"
+    "lastUpdatedDate": "2025-04-17T16:22:06.000Z"
   },
   "AmazonPrometheusQueryAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonPrometheusQueryAccess",
@@ -640710,8 +640829,8 @@
   },
   "ROSAImageRegistryOperatorPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/ROSAImageRegistryOperatorPolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2023-04-27T20:13:18.000Z",
@@ -640816,10 +640935,64 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2023-04-27T20:13:18.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ListBuckets",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:ListBucketMultipartUploads"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSpecificBucketActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:DeleteBucket",
+                "s3:GetBucketTagging",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetEncryptionConfiguration",
+                "s3:GetLifecycleConfiguration",
+                "s3:GetBucketLocation",
+                "s3:PutBucketPublicAccessBlock",
+                "s3:PutBucketTagging",
+                "s3:PutEncryptionConfiguration",
+                "s3:PutLifecycleConfiguration"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}-*",
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}"
+              ]
+            },
+            {
+              "Sid": "AllowSpecificObjectActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:AbortMultipartUpload",
+                "s3:DeleteObject",
+                "s3:GetObject",
+                "s3:ListMultipartUploadParts",
+                "s3:PutObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}-*/*",
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}?/*",
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-04-27T20:13:18.000Z",
-    "lastUpdatedDate": "2023-12-12T19:53:12.000Z"
+    "lastUpdatedDate": "2025-04-17T20:22:07.000Z"
   },
   "AmazonVPCReachabilityAnalyzerPathComponentReadPolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonVPCReachabilityAnalyzerPathComponentReadPolicy",
@@ -672277,8 +672450,8 @@
   },
   "AmazonTimestreamInfluxDBFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonTimestreamInfluxDBFullAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2024-03-14T22:53:22.000Z",
@@ -672524,10 +672697,123 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2024-03-14T22:53:22.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TimestreamInfluxDBStatement",
+              "Effect": "Allow",
+              "Action": [
+                "timestream-influxdb:CreateDbParameterGroup",
+                "timestream-influxdb:GetDbParameterGroup",
+                "timestream-influxdb:ListDbParameterGroups",
+                "timestream-influxdb:CreateDbInstance",
+                "timestream-influxdb:DeleteDbInstance",
+                "timestream-influxdb:GetDbInstance",
+                "timestream-influxdb:ListDbInstances",
+                "timestream-influxdb:TagResource",
+                "timestream-influxdb:UntagResource",
+                "timestream-influxdb:ListTagsForResource",
+                "timestream-influxdb:UpdateDbInstance",
+                "timestream-influxdb:CreateDbCluster",
+                "timestream-influxdb:GetDbCluster",
+                "timestream-influxdb:UpdateDbCluster",
+                "timestream-influxdb:DeleteDbCluster",
+                "timestream-influxdb:ListDbClusters",
+                "timestream-influxdb:ListDbInstancesForCluster"
+              ],
+              "Resource": [
+                "arn:aws:timestream-influxdb:*:*:*"
+              ]
+            },
+            {
+              "Sid": "ServiceLinkedRoleStatement",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/timestream-influxdb.amazonaws.com/AWSServiceRoleForTimestreamInfluxDB",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "timestream-influxdb.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "NetworkValidationStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "CreateEniInSubnetStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BucketValidationStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketPolicy"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*"
+              ]
+            },
+            {
+              "Sid": "MPViewAccessStatement",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ViewSubscriptions"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "MPSubscriptionAccessStatement",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:Subscribe"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws-marketplace:ProductId": [
+                    "prod-xcc5llpq4vlbc"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-03-14T22:53:22.000Z",
-    "lastUpdatedDate": "2025-02-17T20:37:06.000Z"
+    "lastUpdatedDate": "2025-04-17T18:22:07.000Z"
   },
   "AWSEC2VssSnapshotPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSEC2VssSnapshotPolicy",
@@ -774450,5 +774736,655 @@
     },
     "createdDate": "2025-04-16T16:37:07.000Z",
     "lastUpdatedDate": "2025-04-16T16:37:07.000Z"
+  },
+  "AWSQuickSetupJITNADeploymentRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/AWSQuickSetupJITNADeploymentRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-04-17T09:07:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStacks",
+                "cloudformation:DescribeStackDriftDetectionStatus",
+                "cloudformation:ListStacks"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:UpdateStack",
+                "cloudformation:DeleteStack",
+                "cloudformation:CreateChangeSet",
+                "cloudformation:DeleteChangeSet",
+                "cloudformation:ExecuteChangeSet",
+                "cloudformation:DescribeChangeSet",
+                "cloudformation:DescribeStackResourceDrifts",
+                "cloudformation:DetectStackDrift",
+                "cloudformation:DetectStackResourceDrift",
+                "cloudformation:DescribeStackEvents"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/StackSet-AWS-QuickSetup-JITNA-*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CreateAssociation",
+                "ssm:UpdateAssociation",
+                "ssm:DeleteAssociation",
+                "ssm:DescribeAssociation",
+                "ssm:GetDocument",
+                "ssm:DescribeDocument"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              },
+              "Resource": [
+                "arn:aws:ssm:*::document/AWSQuickSetupType-SetupJITNAResources",
+                "arn:aws:ssm:*::document/AWSQuickSetupType-PropagateJustInTimeNodeAccessPolicies",
+                "arn:aws:ssm:*:*:association/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateRole",
+                "iam:TagRole"
+              ],
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": [
+                    "QuickSetup*"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:CalledViaLast": [
+                    "cloudformation.amazonaws.com"
+                  ],
+                  "aws:ResourceTag/QuickSetupDocument": [
+                    "AWSQuickSetupType-JITNA"
+                  ],
+                  "aws:RequestTag/QuickSetupDocument": [
+                    "AWSQuickSetupType-JITNA"
+                  ]
+                }
+              },
+              "Resource": [
+                "arn:aws:iam::*:role/AWS-QuickSetup-EnableJITNA-*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:DeleteRole",
+                "iam:GetRolePolicy",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListRolePolicies",
+                "iam:ListRoleTags"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "cloudformation.amazonaws.com"
+                  ]
+                }
+              },
+              "Resource": [
+                "arn:aws:iam::*:role/AWS-QuickSetup-EnableJITNA-*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:AttachRolePolicy",
+                "iam:DetachRolePolicy"
+              ],
+              "Condition": {
+                "ArnEquals": {
+                  "iam:PolicyARN": [
+                    "arn:aws:iam::*:policy/AWSQuickSetupManageJITNAResourcesExecutionPolicy"
+                  ]
+                }
+              },
+              "Resource": [
+                "arn:aws:iam::*:role/AWS-QuickSetup-EnableJITNA-*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/AWS-QuickSetup-EnableJITNA-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "ssm.amazonaws.com",
+                  "iam:ResourceTag/QuickSetupDocument": "AWSQuickSetupType-JITNA"
+                },
+                "ArnLike": {
+                  "iam:AssociatedResourceARN": [
+                    "arn:aws:ssm:*::document/AWSQuickSetupType-SetupJITNAResources",
+                    "arn:aws:ssm:*:*:association/*"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-04-17T09:07:06.000Z",
+    "lastUpdatedDate": "2025-04-17T09:07:06.000Z"
+  },
+  "AmazonTimestreamInfluxDBFullAccessWithoutMarketplaceAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonTimestreamInfluxDBFullAccessWithoutMarketplaceAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-04-17T17:52:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TimestreamInfluxDBStatement",
+              "Effect": "Allow",
+              "Action": [
+                "timestream-influxdb:CreateDbParameterGroup",
+                "timestream-influxdb:GetDbParameterGroup",
+                "timestream-influxdb:ListDbParameterGroups",
+                "timestream-influxdb:CreateDbInstance",
+                "timestream-influxdb:DeleteDbInstance",
+                "timestream-influxdb:GetDbInstance",
+                "timestream-influxdb:ListDbInstances",
+                "timestream-influxdb:TagResource",
+                "timestream-influxdb:UntagResource",
+                "timestream-influxdb:ListTagsForResource",
+                "timestream-influxdb:UpdateDbInstance",
+                "timestream-influxdb:CreateDbCluster",
+                "timestream-influxdb:GetDbCluster",
+                "timestream-influxdb:UpdateDbCluster",
+                "timestream-influxdb:DeleteDbCluster",
+                "timestream-influxdb:ListDbClusters",
+                "timestream-influxdb:ListDbInstancesForCluster"
+              ],
+              "Resource": [
+                "arn:aws:timestream-influxdb:*:*:*"
+              ]
+            },
+            {
+              "Sid": "ServiceLinkedRoleStatement",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/timestream-influxdb.amazonaws.com/AWSServiceRoleForTimestreamInfluxDB",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "timestream-influxdb.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "NetworkValidationStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "CreateEniInSubnetStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BucketValidationStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketPolicy"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-04-17T17:52:07.000Z",
+    "lastUpdatedDate": "2025-04-17T17:52:07.000Z"
+  },
+  "AWSSystemsManagerNotificationsServicePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSSystemsManagerNotificationsServicePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-04-17T20:52:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowIdentityStoreActions",
+              "Effect": "Allow",
+              "Action": [
+                "identitystore:ListGroupMembershipsForMember",
+                "identitystore:ListGroupMemberships",
+                "identitystore:DescribeUser"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AllowSSOActions",
+              "Effect": "Allow",
+              "Action": [
+                "sso:ListInstances",
+                "sso:DescribeRegisteredRegions",
+                "sso:ListDirectoryAssociations"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AllowSSODirectoryActions",
+              "Effect": "Allow",
+              "Action": [
+                "sso-directory:DescribeUser",
+                "sso-directory:ListMembersInGroup"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AllowIamActions",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-04-17T20:52:07.000Z",
+    "lastUpdatedDate": "2025-04-17T20:52:07.000Z"
+  },
+  "AWSSystemsManagerJustInTimeAccessTokenSessionPolicy": {
+    "arn": "arn:aws:iam::aws:policy/AWSSystemsManagerJustInTimeAccessTokenSessionPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-04-17T20:52:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SsmStartSession",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/SSM-SessionManagerRunShell"
+              ]
+            },
+            {
+              "Sid": "GuiConnect",
+              "Effect": "Allow",
+              "Action": [
+                "ssm-guiconnect:CancelConnection",
+                "ssm-guiconnect:GetConnection",
+                "ssm-guiconnect:StartConnection"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SessionManagerKmsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManagerJustInTimeNodeAccessManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "RdpKmsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManagerJustInTimeNodeAccessManaged": "true"
+                },
+                "StringLike": {
+                  "kms:ViaService": "ssm-guiconnect.*.amazonaws.com"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "RdpStartSession",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWS-StartPortForwardingSession"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "ssm-guiconnect.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SsmRdpSsoSetup",
+              "Effect": "Allow",
+              "Action": [
+                "sso:ListDirectoryAssociations*",
+                "identitystore:DescribeUser",
+                "ssm:GetCommandInvocation"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "ssm-guiconnect.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SsmRdpSsoSetupSendCommand",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWSSSO-CreateSSOUser"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "ssm-guiconnect.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-04-17T20:52:07.000Z",
+    "lastUpdatedDate": "2025-04-17T20:52:07.000Z"
+  },
+  "AWSSystemsManagerJustInTimeAccessTokenPolicy": {
+    "arn": "arn:aws:iam::aws:policy/AWSSystemsManagerJustInTimeAccessTokenPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-04-17T21:07:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SsmStartSession",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:managed-instance/*",
+                "arn:aws:ssm:*:*:document/SSM-SessionManagerRunShell"
+              ]
+            },
+            {
+              "Sid": "TerminateAndResumeSession",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:TerminateSession",
+                "ssm:ResumeSession"
+              ],
+              "Resource": "arn:aws:ssm:*:*:session/*"
+            },
+            {
+              "Sid": "GuiConnect",
+              "Effect": "Allow",
+              "Action": [
+                "ssm-guiconnect:CancelConnection",
+                "ssm-guiconnect:GetConnection",
+                "ssm-guiconnect:StartConnection"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SessionManagerKmsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManagerJustInTimeNodeAccessManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "RdpKmsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManagerJustInTimeNodeAccessManaged": "true"
+                },
+                "StringLike": {
+                  "kms:ViaService": "ssm-guiconnect.*.amazonaws.com"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "RdpStartSession",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:managed-instance/*",
+                "arn:aws:ssm:*:*:document/AWS-StartPortForwardingSession"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "ssm-guiconnect.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SsmRdpSsoSetup",
+              "Effect": "Allow",
+              "Action": [
+                "sso:ListDirectoryAssociations*",
+                "identitystore:DescribeUser",
+                "ssm:GetCommandInvocation"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "ssm-guiconnect.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SsmRdpSsoSetupSendCommand",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:managed-instance/*",
+                "arn:aws:ssm:*:*:document/AWSSSO-CreateSSOUser"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "ssm-guiconnect.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-04-17T21:07:06.000Z",
+    "lastUpdatedDate": "2025-04-17T21:07:06.000Z"
+  },
+  "AWSQuickSetupManageJITNAResourcesExecutionPolicy": {
+    "arn": "arn:aws:iam::aws:policy/AWSQuickSetupManageJITNAResourcesExecutionPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-04-17T21:37:05.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CreateJustInTimeAccessServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/justintimeaccess.ssm.amazonaws.com/AWSServiceRoleForSystemsManagerJustInTimeAccess"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "justintimeaccess.ssm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CreateSystemsManagerNotificationServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/notifications.ssm.amazonaws.com/AWSServiceRoleForSystemsManagerNotifications"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "notifications.ssm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:AttachRolePolicy"
+              ],
+              "Resource": "arn:aws:iam::*:role/SSM-JustInTimeAccessTokenRole",
+              "Condition": {
+                "ArnEquals": {
+                  "iam:PolicyARN": "arn:aws:iam::*:policy/AWSSystemsManagerJustInTimeAccessTokenPolicy"
+                }
+              }
+            },
+            {
+              "Sid": "IAMRoleManagementPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateRole",
+                "iam:GetRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/SSM-JustInTimeAccessTokenRole"
+              ],
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": [
+                    "QuickSetup*"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceTag/QuickSetupDocument": [
+                    "AWSQuickSetupType-JITNA"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ServiceSettingsManagementPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:UpdateServiceSetting",
+                "ssm:GetServiceSetting"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:servicesetting/ssm/just-in-time-access/identity-provider"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-04-17T21:37:05.000Z",
+    "lastUpdatedDate": "2025-04-17T21:37:05.000Z"
   }
 }
