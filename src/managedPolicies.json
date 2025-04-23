@@ -305576,8 +305576,8 @@
   },
   "AWSOrganizationsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSOrganizationsFullAccess",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2018-11-06T20:31:57.000Z",
@@ -305762,10 +305762,52 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2018-11-06T20:31:57.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSOrganizationsFullAccess",
+              "Effect": "Allow",
+              "Action": "organizations:*",
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSOrganizationsFullAccessAccount",
+              "Effect": "Allow",
+              "Action": [
+                "account:PutAlternateContact",
+                "account:DeleteAlternateContact",
+                "account:GetAlternateContact",
+                "account:GetContactInformation",
+                "account:PutContactInformation",
+                "account:ListRegions",
+                "account:EnableRegion",
+                "account:DisableRegion",
+                "account:PutAccountName",
+                "account:GetAccountInformation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSOrganizationsFullAccessCreateSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "organizations.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-06T20:31:57.000Z",
-    "lastUpdatedDate": "2024-02-06T17:49:01.000Z"
+    "lastUpdatedDate": "2025-04-22T20:37:06.000Z"
   },
   "AWSOrganizationsReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSOrganizationsReadOnlyAccess",
