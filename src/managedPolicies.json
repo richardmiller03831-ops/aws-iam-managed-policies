@@ -602038,8 +602038,8 @@
   },
   "AmazonCloudWatchRUMReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonCloudWatchRUMReadOnlyAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2021-11-29T15:43:47.000Z",
@@ -602076,10 +602076,30 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2021-11-29T15:43:47.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "rum:GetAppMonitor",
+                "rum:GetAppMonitorData",
+                "rum:ListAppMonitors",
+                "rum:ListRumMetricsDestinations",
+                "rum:BatchGetRumMetricDefinitions",
+                "rum:GetResourcePolicy"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-11-29T15:43:47.000Z",
-    "lastUpdatedDate": "2022-10-28T18:12:58.000Z"
+    "lastUpdatedDate": "2025-04-30T19:22:06.000Z"
   },
   "AmazonCloudWatchRUMFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonCloudWatchRUMFullAccess",
@@ -675313,8 +675333,8 @@
   },
   "AWSDeadlineCloud-WorkerHost": {
     "arn": "arn:aws:iam::aws:policy/AWSDeadlineCloud-WorkerHost",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-04-01T17:28:28.000Z",
@@ -675337,10 +675357,60 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-04-01T17:28:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "JoinFleetPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:CreateWorker",
+                "deadline:AssumeFleetRoleForWorker"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalAccount": "${aws:ResourceAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "TagWorkerPermission",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:TagResource"
+              ],
+              "Resource": "arn:aws:deadline:*:*:farm/*/fleet/*/worker/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalAccount": "${aws:ResourceAccount}",
+                  "deadline:CalledAction": "CreateWorker"
+                }
+              }
+            },
+            {
+              "Sid": "ListFleetTagsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "deadline:ListTagsForResource"
+              ],
+              "Resource": "arn:aws:deadline:*:*:farm/*/fleet/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalAccount": "${aws:ResourceAccount}",
+                  "deadline:CalledAction": "CreateWorker"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-04-01T17:28:28.000Z",
-    "lastUpdatedDate": "2024-04-01T17:28:28.000Z"
+    "lastUpdatedDate": "2025-04-30T17:07:07.000Z"
   },
   "SplitCostAllocationDataServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/SplitCostAllocationDataServiceRolePolicy",
