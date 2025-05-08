@@ -123830,8 +123830,8 @@
   },
   "AWSMarketplaceRead-only": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceRead-only",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:31.000Z",
@@ -124034,10 +124034,59 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2015-02-06T18:40:31.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ViewSubscriptions",
+                "aws-marketplace:ListAgreementCharges",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListRoles",
+                "iam:ListInstanceProfiles",
+                "sns:GetTopicAttributes",
+                "sns:ListTopics"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListPrivateMarketplaceRequests",
+                "aws-marketplace:DescribePrivateMarketplaceRequests"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListPrivateListings"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:31.000Z",
-    "lastUpdatedDate": "2024-11-20T18:14:55.000Z"
+    "lastUpdatedDate": "2025-05-07T20:07:07.000Z"
   },
   "AWSMarketplaceManageSubscriptions": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceManageSubscriptions",
@@ -149661,8 +149710,8 @@
   },
   "AWSMarketplaceFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceFullAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2015-02-11T17:21:45.000Z",
@@ -150037,10 +150086,87 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2015-02-11T17:21:45.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:*",
+                "cloudformation:CreateStack",
+                "cloudformation:DescribeStackResource",
+                "cloudformation:DescribeStackResources",
+                "cloudformation:DescribeStacks",
+                "cloudformation:List*",
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateTags",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DeleteSecurityGroup",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTags",
+                "ec2:DescribeVpcs",
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "ec2:StopInstances",
+                "ec2:TerminateInstances"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CopyImage",
+                "ec2:DeregisterImage",
+                "ec2:DescribeSnapshots",
+                "ec2:DeleteSnapshot",
+                "ec2:CreateImage",
+                "ec2:DescribeInstanceStatus",
+                "ssm:GetAutomationExecution",
+                "ssm:ListDocuments",
+                "ssm:DescribeDocument",
+                "sns:ListTopics",
+                "sns:GetTopicAttributes",
+                "sns:CreateTopic",
+                "iam:GetRole",
+                "iam:GetInstanceProfile",
+                "iam:ListRoles",
+                "iam:ListInstanceProfiles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-11T17:21:45.000Z",
-    "lastUpdatedDate": "2022-03-04T17:04:00.000Z"
+    "lastUpdatedDate": "2025-05-07T20:07:06.000Z"
   },
   "AWSConfigUserAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSConfigUserAccess",
@@ -338284,8 +338410,8 @@
   },
   "AWSDataSyncFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSDataSyncFullAccess",
-    "latestVersionId": "v8",
-    "versionsCount": 8,
+    "latestVersionId": "v9",
+    "versionsCount": 9,
     "versions": {
       "v2": {
         "createdDate": "2020-01-24T17:59:16.000Z",
@@ -338726,10 +338852,100 @@
             }
           ]
         }
+      },
+      "v9": {
+        "createdDate": "2019-01-18T19:40:36.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DataSyncFullAccessPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "datasync:*",
+                "ec2:CreateNetworkInterface",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeRegions",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "fsx:DescribeFileSystems",
+                "fsx:DescribeStorageVirtualMachines",
+                "elasticfilesystem:DescribeAccessPoints",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:DescribeMountTargets",
+                "iam:GetRole",
+                "iam:ListRoles",
+                "logs:CreateLogGroup",
+                "logs:DescribeLogGroups",
+                "logs:DescribeResourcePolicies",
+                "outposts:ListOutposts",
+                "s3:GetBucketLocation",
+                "s3:ListAllMyBuckets",
+                "s3:ListBucket",
+                "s3:ListBucketVersions",
+                "s3-outposts:ListAccessPoints",
+                "s3-outposts:ListRegionalBuckets",
+                "secretsmanager:ListSecrets",
+                "kms:ListAliases",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DataSyncPassRolePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "datasync.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DataSyncCreateSLRPermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/datasync.amazonaws.com/AWSServiceRoleForDataSync",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "datasync.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "DataSyncSecretsManagerWriteAccess",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret",
+                "secretsmanager:PutSecretValue",
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:UpdateSecret"
+              ],
+              "Resource": [
+                "arn:*:secretsmanager:*:*:secret:aws-datasync!*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "secretsmanager:ResourceTag/aws:secretsmanager:owningService": "aws-datasync",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-01-18T19:40:36.000Z",
-    "lastUpdatedDate": "2025-04-23T20:07:06.000Z"
+    "lastUpdatedDate": "2025-05-07T19:37:06.000Z"
   },
   "WorkLinkServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/WorkLinkServiceRolePolicy",
