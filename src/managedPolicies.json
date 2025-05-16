@@ -126809,8 +126809,8 @@
   },
   "AmazonRoute53FullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonRoute53FullAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v2": {
         "createdDate": "2017-02-14T21:25:53.000Z",
@@ -126927,10 +126927,51 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2015-02-06T18:40:54.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "route53:*",
+                "route53domains:*",
+                "cloudfront:ListDistributions",
+                "cloudfront:GetDistributionTenantByDomain",
+                "cloudfront:GetConnectionGroup",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:GetMetricData",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeRegions",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticbeanstalk:DescribeEnvironments",
+                "es:ListDomainNames",
+                "es:DescribeDomains",
+                "lightsail:GetContainerServices",
+                "s3:ListBucket",
+                "s3:GetBucketLocation",
+                "s3:GetBucketWebsite",
+                "sns:ListTopics",
+                "sns:ListSubscriptionsByTopic",
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "apigateway:GET",
+              "Resource": "arn:aws:apigateway:*::/domainnames"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:54.000Z",
-    "lastUpdatedDate": "2018-12-20T21:42:00.000Z"
+    "lastUpdatedDate": "2025-05-15T18:07:06.000Z"
   },
   "AmazonRoute53ReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonRoute53ReadOnlyAccess",
@@ -348968,8 +349009,8 @@
   },
   "AWSVPCS2SVpnServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSVPCS2SVpnServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2019-08-06T14:13:58.000Z",
@@ -348989,10 +349030,58 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2019-08-06T14:13:58.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "0",
+              "Effect": "Allow",
+              "Action": [
+                "acm:ExportCertificate",
+                "acm:DescribeCertificate",
+                "acm:ListCertificates",
+                "acm-pca:DescribeCertificateAuthority"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "VpnConnectionSecretsManagement",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:PutSecretValue",
+                "secretsmanager:UpdateSecret",
+                "secretsmanager:GetSecretValue"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:s2svpn!*",
+              "Condition": {
+                "StringEquals": {
+                  "secretsmanager:ResourceTag/aws:secretsmanager:owningService": "s2svpn",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "VpnConnectionSecretsCreation",
+              "Effect": "Allow",
+              "Action": "secretsmanager:CreateSecret",
+              "Resource": "arn:aws:secretsmanager:*:*:secret:s2svpn!*",
+              "Condition": {
+                "StringLike": {
+                  "secretsmanager:Name": "s2svpn!*"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-08-06T14:13:58.000Z",
-    "lastUpdatedDate": "2019-08-06T14:13:58.000Z"
+    "lastUpdatedDate": "2025-05-15T16:52:07.000Z"
   },
   "AWSServiceRoleForSMS": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForSMS",
@@ -786156,5 +786245,119 @@
     },
     "createdDate": "2025-05-12T19:22:07.000Z",
     "lastUpdatedDate": "2025-05-12T19:22:07.000Z"
+  },
+  "AWSServiceRoleForAWSTransform": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForAWSTransform",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-05-15T13:37:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PublishCloudWatchMetrics",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/Transform"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-05-15T13:37:07.000Z",
+    "lastUpdatedDate": "2025-05-15T13:37:07.000Z"
+  },
+  "CloudTrailEventContext": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudTrailEventContext",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-05-15T13:52:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudTrailEventContextPermissionForTag",
+              "Effect": "Allow",
+              "Action": "tag:GetResources",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEventBridgeRuleCreation",
+              "Effect": "Allow",
+              "Action": "events:PutRule",
+              "Resource": "arn:aws:events:*:*:rule/CloudTrailEventContext*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "events:source": "aws.tag"
+                },
+                "StringEquals": {
+                  "events:creatorAccount": "${aws:PrincipalAccount}",
+                  "events:detail-type": "Tag Change on Resource",
+                  "events:ManagedBy": "context.cloudtrail.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEventBridgeRuleWrite",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutTargets",
+                "events:DeleteRule",
+                "events:RemoveTargets"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/CloudTrailEventContext*",
+              "Condition": {
+                "StringEquals": {
+                  "events:creatorAccount": "${aws:PrincipalAccount}",
+                  "events:ManagedBy": "context.cloudtrail.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEventBridgeRuleRead",
+              "Effect": "Allow",
+              "Action": [
+                "events:DescribeRule",
+                "events:ListTargetsByRule"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "events:creatorAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": "arn:aws:events:*:*:rule/CloudTrailEventContext*"
+            },
+            {
+              "Sid": "AllowEventBridgeRuleList",
+              "Effect": "Allow",
+              "Action": [
+                "events:ListRules"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-05-15T13:52:06.000Z",
+    "lastUpdatedDate": "2025-05-15T13:52:06.000Z"
   }
 }
