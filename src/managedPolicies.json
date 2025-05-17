@@ -630035,10 +630035,33 @@
   },
   "AmazonEventBridgeSchedulerFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonEventBridgeSchedulerFullAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
+        "createdDate": "2022-11-10T18:37:25.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "scheduler:*",
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "scheduler.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "v2": {
         "createdDate": "2022-11-10T18:37:25.000Z",
         "document": {
           "Version": "2012-10-17",
@@ -630063,14 +630086,33 @@
       }
     },
     "createdDate": "2022-11-10T18:37:25.000Z",
-    "lastUpdatedDate": "2022-11-10T18:37:25.000Z"
+    "lastUpdatedDate": "2025-05-16T19:22:05.000Z"
   },
   "AmazonEventBridgeSchedulerReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonEventBridgeSchedulerReadOnlyAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
+        "createdDate": "2022-11-10T18:50:12.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "scheduler:ListSchedules",
+                "scheduler:ListScheduleGroups",
+                "scheduler:GetSchedule",
+                "scheduler:GetScheduleGroup",
+                "scheduler:ListTagsForResource"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      },
+      "v2": {
         "createdDate": "2022-11-10T18:50:12.000Z",
         "document": {
           "Version": "2012-10-17",
@@ -630091,7 +630133,7 @@
       }
     },
     "createdDate": "2022-11-10T18:50:12.000Z",
-    "lastUpdatedDate": "2022-11-10T18:50:12.000Z"
+    "lastUpdatedDate": "2025-05-16T16:22:06.000Z"
   },
   "AWSBackupRestoreAccessForSAPHANA": {
     "arn": "arn:aws:iam::aws:policy/AWSBackupRestoreAccessForSAPHANA",
@@ -786359,5 +786401,98 @@
     },
     "createdDate": "2025-05-15T13:52:06.000Z",
     "lastUpdatedDate": "2025-05-15T13:52:06.000Z"
+  },
+  "AmazonEVSServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonEVSServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-05-16T23:37:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DescribeNetworkStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeNetworkInterfaces"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateEniInSubnetStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "CreateEniWithTagStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AmazonEVSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "TagOnCreateNetworkInterface",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AmazonEVSManaged": "false"
+                },
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateNetworkInterface"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManageEniStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterface",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:AssignIpv6Addresses"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonEVSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "UpdateSecurityGroupStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyNetworkInterfaceAttribute"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-05-16T23:37:06.000Z",
+    "lastUpdatedDate": "2025-05-16T23:37:06.000Z"
   }
 }
