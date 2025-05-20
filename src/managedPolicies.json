@@ -380252,8 +380252,8 @@
   },
   "EC2InstanceProfileForImageBuilder": {
     "arn": "arn:aws:iam::aws:policy/EC2InstanceProfileForImageBuilder",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2019-12-01T19:08:23.000Z",
@@ -380534,10 +380534,124 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2019-12-01T19:08:23.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVolumes",
+                "ec2:DescribeSnapshots"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSnapshot"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:snapshot/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSnapshot"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateSnapshot",
+                  "aws:RequestTag/CreatedBy": [
+                    "EC2 Image Builder"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*/*.ISO",
+                "arn:aws:s3:::*/*.iso",
+                "arn:aws:s3:::*/*.Iso"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "s3:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "imagebuilder:GetComponent",
+                "imagebuilder:GetMarketplaceResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "kms:EncryptionContextKeys": "aws:imagebuilder:arn",
+                  "aws:CalledVia": [
+                    "imagebuilder.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": "arn:aws:s3:::ec2imagebuilder*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:CreateLogGroup",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/imagebuilder/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-12-01T19:08:23.000Z",
-    "lastUpdatedDate": "2024-12-26T23:52:07.000Z"
+    "lastUpdatedDate": "2025-05-19T20:37:07.000Z"
   },
   "IAMAccessAnalyzerFullAccess": {
     "arn": "arn:aws:iam::aws:policy/IAMAccessAnalyzerFullAccess",
@@ -644255,8 +644369,8 @@
   },
   "ROSAImageRegistryOperatorPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/ROSAImageRegistryOperatorPolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2023-04-27T20:13:18.000Z",
@@ -644415,10 +644529,65 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2023-04-27T20:13:18.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ListBuckets",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:ListBucketMultipartUploads"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSpecificBucketActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:DeleteBucket",
+                "s3:GetBucketTagging",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetEncryptionConfiguration",
+                "s3:GetLifecycleConfiguration",
+                "s3:GetBucketLocation",
+                "s3:PutBucketPublicAccessBlock",
+                "s3:PutBucketTagging",
+                "s3:PutEncryptionConfiguration",
+                "s3:PutLifecycleConfiguration"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}-*",
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}?",
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}"
+              ]
+            },
+            {
+              "Sid": "AllowSpecificObjectActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:AbortMultipartUpload",
+                "s3:DeleteObject",
+                "s3:GetObject",
+                "s3:ListMultipartUploadParts",
+                "s3:PutObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}-*/*",
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}?/*",
+                "arn:aws:s3:::*-image-registry-${aws:RequestedRegion}/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-04-27T20:13:18.000Z",
-    "lastUpdatedDate": "2025-04-17T20:22:07.000Z"
+    "lastUpdatedDate": "2025-05-19T18:22:06.000Z"
   },
   "AmazonVPCReachabilityAnalyzerPathComponentReadPolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonVPCReachabilityAnalyzerPathComponentReadPolicy",
@@ -786494,5 +786663,31 @@
     },
     "createdDate": "2025-05-16T23:37:06.000Z",
     "lastUpdatedDate": "2025-05-16T23:37:06.000Z"
+  },
+  "AWSPrivateCAConnectorForKubernetesPolicy": {
+    "arn": "arn:aws:iam::aws:policy/AWSPrivateCAConnectorForKubernetesPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-05-19T19:22:05.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:DescribeCertificateAuthority",
+                "acm-pca:GetCertificate",
+                "acm-pca:IssueCertificate"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-05-19T19:22:05.000Z",
+    "lastUpdatedDate": "2025-05-19T19:22:05.000Z"
   }
 }
