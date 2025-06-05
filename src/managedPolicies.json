@@ -803908,5 +803908,91 @@
     },
     "createdDate": "2025-06-03T17:37:06.000Z",
     "lastUpdatedDate": "2025-06-03T17:37:06.000Z"
+  },
+  "AmazonGuardDutyFullAccess_v2": {
+    "arn": "arn:aws:iam::aws:policy/AmazonGuardDutyFullAccess_v2",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-06-04T20:22:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GuardDutyFullAccess",
+              "Effect": "Allow",
+              "Action": "guardduty:*",
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateGuardDutyServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "guardduty.amazonaws.com",
+                    "malware-protection.guardduty.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyOrganizationsReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:DescribeOrganizationalUnit",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GuardDutyOrganizationsAdminAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:EnableAWSServiceAccess",
+                "organizations:DisableAWSServiceAccess",
+                "organizations:RegisterDelegatedAdministrator",
+                "organizations:DeregisterDelegatedAdministrator",
+                "organizations:ListDelegatedAdministrators"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": [
+                    "guardduty.amazonaws.com",
+                    "malware-protection.guardduty.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyIamRoleAccess",
+              "Effect": "Allow",
+              "Action": "iam:GetRole",
+              "Resource": "arn:aws:iam::*:role/*AWSServiceRoleForAmazonGuardDutyMalwareProtection"
+            },
+            {
+              "Sid": "PassRoleToMalwareProtectionPlan",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "malware-protection-plan.guardduty.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-06-04T20:22:07.000Z",
+    "lastUpdatedDate": "2025-06-04T20:22:07.000Z"
   }
 }
