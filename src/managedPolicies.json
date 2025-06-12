@@ -317504,8 +317504,8 @@
   },
   "AWSPrivateMarketplaceAdminFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSPrivateMarketplaceAdminFullAccess",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2018-11-27T16:32:32.000Z",
@@ -317741,10 +317741,123 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2018-11-27T16:32:32.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PrivateMarketplaceGetRolePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/*AWSServiceRoleForPrivateMarketplaceAdmin"
+              ]
+            },
+            {
+              "Sid": "PrivateMarketplaceCreateSLRPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/private-marketplace.marketplace.amazonaws.com/AWSServiceRoleForPrivateMarketplaceAdmin"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "private-marketplace.marketplace.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "PrivateMarketplaceManageDelegatedAdministratorPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:RegisterDelegatedAdministrator",
+                "organizations:DeregisterDelegatedAdministrator"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": "private-marketplace.marketplace.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "PrivateMarketplaceEnableServiceAccessPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:EnableAWSServiceAccess"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": "private-marketplace.marketplace.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "PrivateMarketplaceRequestPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:AssociateProductsWithPrivateMarketplace",
+                "aws-marketplace:DisassociateProductsFromPrivateMarketplace",
+                "aws-marketplace:ListPrivateMarketplaceRequests",
+                "aws-marketplace:DescribePrivateMarketplaceRequests"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "PrivateMarketplaceCatalogAPIPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListEntities",
+                "aws-marketplace:DescribeEntity",
+                "aws-marketplace:StartChangeSet",
+                "aws-marketplace:ListChangeSets",
+                "aws-marketplace:DescribeChangeSet",
+                "aws-marketplace:CancelChangeSet"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PrivateMarketplaceCatalogTaggingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:TagResource",
+                "aws-marketplace:UntagResource",
+                "aws-marketplace:ListTagsForResource"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/*"
+            },
+            {
+              "Sid": "PrivateMarketplaceOrganizationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeOrganization",
+                "organizations:DescribeOrganizationalUnit",
+                "organizations:DescribeAccount",
+                "organizations:ListRoots",
+                "organizations:ListParents",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListAccountsForParent",
+                "organizations:ListAccounts",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListDelegatedAdministrators"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-11-27T16:32:32.000Z",
-    "lastUpdatedDate": "2024-02-14T22:05:08.000Z"
+    "lastUpdatedDate": "2025-06-11T16:22:07.000Z"
   },
   "ComprehendMedicalFullAccess": {
     "arn": "arn:aws:iam::aws:policy/ComprehendMedicalFullAccess",
@@ -805053,5 +805166,46 @@
     },
     "createdDate": "2025-06-10T21:52:06.000Z",
     "lastUpdatedDate": "2025-06-10T21:52:06.000Z"
+  },
+  "AWSServiceRolePolicyForWorkspacesInstances": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRolePolicyForWorkspacesInstances",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-06-11T20:37:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeVolumes"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:TerminateInstances",
+                "ec2:DeleteVolume",
+                "ec2:StopInstances",
+                "ec2:StartInstances"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ManagedResourceOperator": "workspaces-instances.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-06-11T20:37:06.000Z",
+    "lastUpdatedDate": "2025-06-11T20:37:06.000Z"
   }
 }
