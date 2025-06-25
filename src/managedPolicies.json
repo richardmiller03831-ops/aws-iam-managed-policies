@@ -211972,8 +211972,8 @@
   },
   "AmazonECSServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonECSServiceRolePolicy",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2017-10-14T01:18:58.000Z",
@@ -213015,10 +213015,229 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2017-10-14T01:18:58.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ECSTaskManagement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachNetworkInterface",
+                "ec2:CreateNetworkInterface",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DeleteNetworkInterfacePermission",
+                "ec2:Describe*",
+                "ec2:DetachNetworkInterface",
+                "elasticloadbalancing:DeregisterInstancesFromLoadBalancer",
+                "elasticloadbalancing:DeregisterTargets",
+                "elasticloadbalancing:Describe*",
+                "elasticloadbalancing:RegisterInstancesWithLoadBalancer",
+                "elasticloadbalancing:RegisterTargets",
+                "route53:ChangeResourceRecordSets",
+                "route53:CreateHealthCheck",
+                "route53:DeleteHealthCheck",
+                "route53:Get*",
+                "route53:List*",
+                "route53:UpdateHealthCheck",
+                "servicediscovery:DeregisterInstance",
+                "servicediscovery:Get*",
+                "servicediscovery:List*",
+                "servicediscovery:RegisterInstance",
+                "servicediscovery:UpdateInstanceCustomHealthStatus"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AutoScaling",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:Describe*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AutoScalingManagement",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:DeletePolicy",
+                "autoscaling:PutScalingPolicy",
+                "autoscaling:SetInstanceProtection",
+                "autoscaling:UpdateAutoScalingGroup",
+                "autoscaling:PutLifecycleHook",
+                "autoscaling:DeleteLifecycleHook",
+                "autoscaling:CompleteLifecycleAction",
+                "autoscaling:RecordLifecycleActionHeartbeat"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "autoscaling:ResourceTag/AmazonECSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AutoScalingPlanManagement",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling-plans:CreateScalingPlan",
+                "autoscaling-plans:DeleteScalingPlan",
+                "autoscaling-plans:DescribeScalingPlans",
+                "autoscaling-plans:DescribeScalingPlanResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EventBridge",
+              "Effect": "Allow",
+              "Action": [
+                "events:DescribeRule",
+                "events:ListTargetsByRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/ecs-managed-*"
+            },
+            {
+              "Sid": "EventBridgeRuleManagement",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule",
+                "events:PutTargets"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "events:ManagedBy": "ecs.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CWAlarmManagement",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:DeleteAlarms",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:PutMetricAlarm"
+              ],
+              "Resource": "arn:aws:cloudwatch:*:*:alarm:*"
+            },
+            {
+              "Sid": "ECSTagging",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*"
+            },
+            {
+              "Sid": "CWLogGroupManagement",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:DescribeLogGroups",
+                "logs:PutRetentionPolicy"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/ecs/*"
+            },
+            {
+              "Sid": "CWLogStreamManagement",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:DescribeLogStreams",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/ecs/*:log-stream:*"
+            },
+            {
+              "Sid": "ExecuteCommandSessionManagement",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeSessions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ExecuteCommand",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ecs:*:*:task/*",
+                "arn:aws:ssm:*:*:document/AmazonECS-ExecuteInteractiveCommand"
+              ]
+            },
+            {
+              "Sid": "CloudMapResourceCreation",
+              "Effect": "Allow",
+              "Action": [
+                "servicediscovery:CreateHttpNamespace",
+                "servicediscovery:CreateService"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonECSManaged"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CloudMapResourceTagging",
+              "Effect": "Allow",
+              "Action": "servicediscovery:TagResource",
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AmazonECSManaged": "*"
+                }
+              }
+            },
+            {
+              "Sid": "CloudMapResourceDeletion",
+              "Effect": "Allow",
+              "Action": [
+                "servicediscovery:DeleteService"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonECSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "CloudMapResourceDiscovery",
+              "Effect": "Allow",
+              "Action": [
+                "servicediscovery:DiscoverInstances",
+                "servicediscovery:DiscoverInstancesRevision"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudMapResourceAttributeManagement",
+              "Effect": "Allow",
+              "Action": [
+                "servicediscovery:UpdateServiceAttributes"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonECSManaged": "false"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-10-14T01:18:58.000Z",
-    "lastUpdatedDate": "2023-12-04T19:32:25.000Z"
+    "lastUpdatedDate": "2025-06-24T21:22:07.000Z"
   },
   "AWSApplicationAutoscalingRDSClusterPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSApplicationAutoscalingRDSClusterPolicy",
@@ -577221,8 +577440,8 @@
   },
   "AWSSecurityHubOrganizationsAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSSecurityHubOrganizationsAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2021-03-15T20:53:03.000Z",
@@ -577311,10 +577530,101 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2021-03-15T20:53:03.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "OrganizationPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListAccounts",
+                "organizations:DescribeOrganization",
+                "organizations:ListRoots",
+                "organizations:ListDelegatedAdministrators",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListAccountsForParent",
+                "organizations:ListParents",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganizationalUnit",
+                "organizations:ListPolicies",
+                "organizations:ListPoliciesForTarget",
+                "organizations:ListTargetsForPolicy"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "OrganizationPermissionsEnable",
+              "Effect": "Allow",
+              "Action": "organizations:EnableAWSServiceAccess",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": "securityhub.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "OrganizationPermissionsDelegatedAdmin",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:RegisterDelegatedAdministrator",
+                "organizations:DeregisterDelegatedAdministrator"
+              ],
+              "Resource": "arn:aws:organizations::*:account/o-*/*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": "securityhub.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "OrganizationPolicyPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribePolicy",
+                "organizations:DescribeEffectivePolicy",
+                "organizations:CreatePolicy",
+                "organizations:UpdatePolicy",
+                "organizations:DeletePolicy",
+                "organizations:AttachPolicy",
+                "organizations:DetachPolicy",
+                "organizations:EnablePolicyType",
+                "organizations:DisablePolicyType"
+              ],
+              "Resource": [
+                "arn:aws:organizations::*:root/o-*/*",
+                "arn:aws:organizations::*:account/o-*/*",
+                "arn:aws:organizations::*:ou/o-*/*",
+                "arn:aws:organizations::*:policy/o-*/securityhub_policy/*"
+              ],
+              "Condition": {
+                "StringLikeIfExists": {
+                  "organizations:PolicyType": "SECURITYHUB_POLICY"
+                }
+              }
+            },
+            {
+              "Sid": "OrganizationPolicyTaggingPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:TagResource",
+                "organizations:UntagResource",
+                "organizations:ListTagsForResource"
+              ],
+              "Resource": [
+                "arn:aws:organizations::*:policy/o-*/securityhub_policy/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-03-15T20:53:03.000Z",
-    "lastUpdatedDate": "2023-11-16T21:13:44.000Z"
+    "lastUpdatedDate": "2025-06-24T22:22:08.000Z"
   },
   "AWSApplicationMigrationServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSApplicationMigrationServiceRolePolicy",
@@ -694716,8 +695026,8 @@
   },
   "AmazonLexReplicationPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonLexReplicationPolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2024-01-31T23:29:42.000Z",
@@ -694903,10 +695213,109 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2024-01-31T23:29:42.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReplicationServicePolicyStatement1",
+              "Effect": "Allow",
+              "Action": [
+                "lex:BuildBotLocale",
+                "lex:ListBotLocales",
+                "lex:CreateBotAlias",
+                "lex:UpdateBotAlias",
+                "lex:DeleteBotAlias",
+                "lex:DescribeBotAlias",
+                "lex:CreateBotVersion",
+                "lex:DeleteBotVersion",
+                "lex:DescribeBotVersion",
+                "lex:CreateExport",
+                "lex:DescribeBot",
+                "lex:UpdateExport",
+                "lex:DescribeExport",
+                "lex:DescribeBotLocale",
+                "lex:DescribeIntent",
+                "lex:ListIntents",
+                "lex:DescribeSlotType",
+                "lex:ListSlotTypes",
+                "lex:DescribeSlot",
+                "lex:ListSlots",
+                "lex:DescribeCustomVocabulary",
+                "lex:StartImport",
+                "lex:DescribeImport",
+                "lex:CreateBot",
+                "lex:UpdateBot",
+                "lex:DeleteBot",
+                "lex:CreateBotLocale",
+                "lex:UpdateBotLocale",
+                "lex:DeleteBotLocale",
+                "lex:CreateIntent",
+                "lex:UpdateIntent",
+                "lex:DeleteIntent",
+                "lex:CreateSlotType",
+                "lex:UpdateSlotType",
+                "lex:DeleteSlotType",
+                "lex:CreateSlot",
+                "lex:UpdateSlot",
+                "lex:DeleteSlot",
+                "lex:CreateCustomVocabulary",
+                "lex:UpdateCustomVocabulary",
+                "lex:DeleteCustomVocabulary",
+                "lex:DeleteBotChannel",
+                "lex:ListTagsForResource",
+                "lex:TagResource",
+                "lex:UntagResource",
+                "lex:CreateResourcePolicy",
+                "lex:DeleteResourcePolicy",
+                "lex:DescribeResourcePolicy",
+                "lex:UpdateResourcePolicy"
+              ],
+              "Resource": [
+                "arn:aws:lex:*:*:bot/*",
+                "arn:aws:lex:*:*:bot-alias/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ReplicationServicePolicyStatement2",
+              "Effect": "Allow",
+              "Action": [
+                "lex:CreateUploadUrl",
+                "lex:ListBots"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ReplicationServicePolicyStatement3",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "lexv2.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-01-31T23:29:42.000Z",
-    "lastUpdatedDate": "2024-03-08T17:11:32.000Z"
+    "lastUpdatedDate": "2025-06-24T21:52:07.000Z"
   },
   "AmazonSageMakerCanvasBedrockAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerCanvasBedrockAccess",
@@ -713419,8 +713828,8 @@
   },
   "AmazonODBServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonODBServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-13T18:21:41.000Z",
@@ -713452,10 +713861,58 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-13T18:21:41.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatch",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/ODB"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "EC2",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAvailabilityZones"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EB1",
+              "Effect": "Allow",
+              "Action": [
+                "events:DescribeEventSource"
+              ],
+              "Resource": "arn:aws:events:*:*:event-source/aws.partner/odb*"
+            },
+            {
+              "Sid": "EB2",
+              "Effect": "Allow",
+              "Action": [
+                "events:CreateEventBus",
+                "events:DescribeEventBus"
+              ],
+              "Resource": "arn:aws:events:*:*:event-bus/aws.partner/odb*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-13T18:21:41.000Z",
-    "lastUpdatedDate": "2024-11-13T18:21:41.000Z"
+    "lastUpdatedDate": "2025-06-24T23:22:06.000Z"
   },
   "SMSVoiceServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/SMSVoiceServiceRolePolicy",
