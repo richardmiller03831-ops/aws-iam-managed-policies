@@ -676080,8 +676080,8 @@
   },
   "AmazonKeyspacesReadOnlyAccess_v2": {
     "arn": "arn:aws:iam::aws:policy/AmazonKeyspacesReadOnlyAccess_v2",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-09-12T17:01:45.000Z",
@@ -676119,10 +676119,51 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-09-12T17:01:45.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cassandra:Select",
+                "cassandra:ListStreams",
+                "cassandra:GetStream",
+                "cassandra:GetShardIterator",
+                "cassandra:GetRecords"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalableTargets",
+                "application-autoscaling:DescribeScalingActivities",
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-autoscaling:DescribeScheduledActions",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData",
+                "kms:DescribeKey",
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeVpcEndpoints"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-09-12T17:01:45.000Z",
-    "lastUpdatedDate": "2023-09-12T17:01:45.000Z"
+    "lastUpdatedDate": "2025-06-27T22:22:06.000Z"
   },
   "AWSElasticDisasterRecoveryLaunchActionsPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSElasticDisasterRecoveryLaunchActionsPolicy",
