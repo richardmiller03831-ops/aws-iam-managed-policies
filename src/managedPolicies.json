@@ -830209,8 +830209,8 @@
   },
   "AmazonS3TablesLakeFormationServiceRole": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonS3TablesLakeFormationServiceRole",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2025-06-19T19:07:07.000Z",
@@ -830302,10 +830302,102 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2025-06-19T19:07:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PermissionsForS3ListTableBuckets",
+              "Effect": "Allow",
+              "Action": [
+                "s3tables:ListTableBuckets"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "DataAccessPermissionsForS3TablesResources",
+              "Effect": "Allow",
+              "Action": [
+                "s3tables:CreateTableBucket",
+                "s3tables:GetTableBucket",
+                "s3tables:CreateNamespace",
+                "s3tables:GetNamespace",
+                "s3tables:ListNamespaces",
+                "s3tables:DeleteNamespace",
+                "s3tables:DeleteTableBucket",
+                "s3tables:CreateTable",
+                "s3tables:DeleteTable",
+                "s3tables:GetTable",
+                "s3tables:ListTables",
+                "s3tables:RenameTable",
+                "s3tables:UpdateTableMetadataLocation",
+                "s3tables:GetTableMetadataLocation",
+                "s3tables:GetTableData",
+                "s3tables:PutTableData",
+                "s3tables:PutTableBucketEncryption"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "KMSDataAccessPermissionsForS3TablesResources",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKey",
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "s3.*.amazonaws.com"
+                  ],
+                  "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3tables:*:*:bucket/*/table/*"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "KMSDescribeKeyAccessPermissionsForS3TablesResources",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "s3tables.*.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2025-06-19T19:07:07.000Z",
-    "lastUpdatedDate": "2025-06-19T19:07:07.000Z"
+    "lastUpdatedDate": "2025-07-09T22:07:07.000Z"
   },
   "KeyspacesCDCServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/KeyspacesCDCServiceRolePolicy",
@@ -830764,5 +830856,118 @@
     },
     "createdDate": "2025-07-03T16:07:07.000Z",
     "lastUpdatedDate": "2025-07-03T16:07:07.000Z"
+  },
+  "SageMakerStudioAdminProjectUserRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/SageMakerStudioAdminProjectUserRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-07-09T20:52:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GlueDatalakePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateTable",
+                "glue:DeleteTable",
+                "glue:BatchDeleteTable",
+                "glue:UpdateTable",
+                "glue:BatchCreatePartition",
+                "glue:CreatePartition",
+                "glue:DeletePartition",
+                "glue:BatchDeletePartition",
+                "glue:UpdatePartition",
+                "glue:BatchGetPartition",
+                "glue:BatchGetTableOptimizer",
+                "glue:GetCatalogImportStatus",
+                "glue:GetColumnStatisticsForPartition",
+                "glue:GetColumnStatisticsForTable",
+                "glue:GetColumnStatisticsTaskRun",
+                "glue:GetColumnStatisticsTaskRuns",
+                "glue:GetDatabase",
+                "glue:GetPartition",
+                "glue:GetPartitionIndexes",
+                "glue:GetPartitions",
+                "glue:GetTable",
+                "glue:GetTableOptimizer",
+                "glue:GetTableVersion",
+                "glue:GetTableVersions",
+                "glue:GetTables",
+                "glue:SearchTables",
+                "glue:ListTableOptimizerRuns",
+                "glue:CreatePartitionIndex",
+                "glue:BatchUpdatePartition",
+                "glue:DeleteTableVersion",
+                "glue:DeleteColumnStatisticsForPartition",
+                "glue:DeleteColumnStatisticsForTable",
+                "glue:DeletePartitionIndex",
+                "glue:UpdateColumnStatisticsForPartition",
+                "glue:UpdateColumnStatisticsForTable",
+                "glue:BatchDeleteTableVersion",
+                "glue:GetCatalogs",
+                "glue:GetCatalog"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/*",
+                "arn:aws:glue:*:*:table/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "aws:PrincipalTag/BootstrappedServices": "*glue*"
+                }
+              }
+            },
+            {
+              "Sid": "GlueCatalogDatabasePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateDatabase",
+                "glue:DeleteDatabase"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "aws:PrincipalTag/BootstrappedServices": "*glue*"
+                }
+              }
+            },
+            {
+              "Sid": "DataAccessPermissionsForS3",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutObject",
+                "s3:GetObject",
+                "s3:DeleteObject",
+                "s3:ListBucket",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "arn:aws:s3:::*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringLike": {
+                  "aws:PrincipalTag/BootstrappedServices": "*glue*"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-07-09T20:52:08.000Z",
+    "lastUpdatedDate": "2025-07-09T20:52:08.000Z"
   }
 }
