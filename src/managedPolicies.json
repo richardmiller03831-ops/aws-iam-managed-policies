@@ -308756,8 +308756,8 @@
   },
   "AmazonConnectServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonConnectServiceLinkedRolePolicy",
-    "latestVersionId": "v26",
-    "versionsCount": 26,
+    "latestVersionId": "v27",
+    "versionsCount": 27,
     "versions": {
       "v1": {
         "createdDate": "2018-09-07T00:21:43.000Z",
@@ -314570,10 +314570,473 @@
             }
           ]
         }
+      },
+      "v27": {
+        "createdDate": "2018-09-07T00:21:43.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowConnectActions",
+              "Effect": "Allow",
+              "Action": [
+                "connect:*"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AllowDeleteSLR",
+              "Effect": "Allow",
+              "Action": [
+                "iam:DeleteRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/connect.amazonaws.com/AWSServiceRoleForAmazonConnect_*"
+            },
+            {
+              "Sid": "AllowS3ObjectForConnectBucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectAcl",
+                "s3:PutObject",
+                "s3:PutObjectAcl",
+                "s3:DeleteObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-connect-*/*"
+              ]
+            },
+            {
+              "Sid": "AllowGetBucketMetadataForConnectBucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation",
+                "s3:GetBucketAcl"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-connect-*"
+              ]
+            },
+            {
+              "Sid": "AllowConnectLogGroupAccess",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:DescribeLogStreams",
+                "logs:PutLogEvents"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/connect/*:*"
+              ]
+            },
+            {
+              "Sid": "AllowListLexBotAccess",
+              "Effect": "Allow",
+              "Action": [
+                "lex:ListBots",
+                "lex:ListBotAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowCustomerProfilesForConnectDomain",
+              "Effect": "Allow",
+              "Action": [
+                "profile:SearchProfiles",
+                "profile:CreateProfile",
+                "profile:UpdateProfile",
+                "profile:AddProfileKey",
+                "profile:ListProfileObjectTypes",
+                "profile:ListCalculatedAttributeDefinitions",
+                "profile:ListCalculatedAttributesForProfile",
+                "profile:GetDomain",
+                "profile:ListIntegrations",
+                "profile:GetIntegration",
+                "profile:PutIntegration",
+                "profile:DeleteIntegration",
+                "profile:ListEventTriggers",
+                "profile:ListSegmentDefinitions",
+                "profile:ListProfileAttributeValues",
+                "profile:CreateSegmentEstimate",
+                "profile:GetSegmentEstimate",
+                "profile:BatchGetProfile",
+                "profile:BatchGetCalculatedAttributeForProfile",
+                "profile:GetSegmentMembership",
+                "profile:ListDomainLayouts",
+                "profile:CreateUploadJob",
+                "profile:ListUploadJobs",
+                "profile:DetectProfileObjectType",
+                "profile:GetSimilarProfiles"
+              ],
+              "Resource": "arn:aws:profile:*:*:domains/amazon-connect-*"
+            },
+            {
+              "Sid": "AllowCustomerProfilesEventTriggerForConnectDomain",
+              "Effect": "Allow",
+              "Action": [
+                "profile:CreateEventTrigger",
+                "profile:GetEventTrigger",
+                "profile:UpdateEventTrigger",
+                "profile:DeleteEventTrigger"
+              ],
+              "Resource": [
+                "arn:aws:profile:*:*:domains/amazon-connect-*/event-triggers/*"
+              ]
+            },
+            {
+              "Sid": "AllowCustomerProfilesDomainLayoutsForConnectDomain",
+              "Effect": "Allow",
+              "Action": [
+                "profile:CreateDomainLayout",
+                "profile:UpdateDomainLayout",
+                "profile:DeleteDomainLayout",
+                "profile:GetDomainLayout"
+              ],
+              "Resource": [
+                "arn:aws:profile:*:*:domains/amazon-connect-*/layouts/*"
+              ]
+            },
+            {
+              "Sid": "AllowCustomerProfilesSegmentationImportForConnectDomain",
+              "Effect": "Allow",
+              "Action": [
+                "profile:GetUploadJob",
+                "profile:GetUploadJobPath",
+                "profile:StartUploadJob",
+                "profile:StopUploadJob"
+              ],
+              "Resource": [
+                "arn:aws:profile:*:*:domains/amazon-connect-*/upload-jobs/*"
+              ]
+            },
+            {
+              "Sid": "AllowReadPermissionForCustomerProfileObjects",
+              "Effect": "Allow",
+              "Action": [
+                "profile:ListProfileObjects",
+                "profile:GetProfileObjectType",
+                "profile:ListObjectTypeAttributes"
+              ],
+              "Resource": [
+                "arn:aws:profile:*:*:domains/amazon-connect-*/object-types/*"
+              ]
+            },
+            {
+              "Sid": "AllowListIntegrationForCustomerProfile",
+              "Effect": "Allow",
+              "Action": [
+                "profile:ListAccountIntegrations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadForCustomerProfileObjectTemplates",
+              "Effect": "Allow",
+              "Action": [
+                "profile:ListProfileObjectTypeTemplates",
+                "profile:GetProfileObjectTypeTemplate"
+              ],
+              "Resource": "arn:aws:profile:*:*:/templates*"
+            },
+            {
+              "Sid": "AllowWisdomForConnectEnabledTaggedResources",
+              "Effect": "Allow",
+              "Action": [
+                "wisdom:CreateContent",
+                "wisdom:DeleteContent",
+                "wisdom:CreateKnowledgeBase",
+                "wisdom:GetAssistant",
+                "wisdom:GetKnowledgeBase",
+                "wisdom:GetContent",
+                "wisdom:GetRecommendations",
+                "wisdom:GetSession",
+                "wisdom:NotifyRecommendationsReceived",
+                "wisdom:QueryAssistant",
+                "wisdom:StartContentUpload",
+                "wisdom:UpdateContent",
+                "wisdom:UntagResource",
+                "wisdom:TagResource",
+                "wisdom:CreateSession",
+                "wisdom:CreateQuickResponse",
+                "wisdom:GetQuickResponse",
+                "wisdom:SearchQuickResponses",
+                "wisdom:StartImportJob",
+                "wisdom:GetImportJob",
+                "wisdom:ListImportJobs",
+                "wisdom:ListQuickResponses",
+                "wisdom:UpdateQuickResponse",
+                "wisdom:DeleteQuickResponse",
+                "wisdom:PutFeedback",
+                "wisdom:ListContentAssociations",
+                "wisdom:CreateMessageTemplate",
+                "wisdom:UpdateMessageTemplate",
+                "wisdom:UpdateMessageTemplateMetadata",
+                "wisdom:GetMessageTemplate",
+                "wisdom:DeleteMessageTemplate",
+                "wisdom:ListMessageTemplates",
+                "wisdom:SearchMessageTemplates",
+                "wisdom:ActivateMessageTemplate",
+                "wisdom:DeactivateMessageTemplate",
+                "wisdom:CreateMessageTemplateVersion",
+                "wisdom:ListMessageTemplateVersions",
+                "wisdom:CreateMessageTemplateAttachment",
+                "wisdom:DeleteMessageTemplateAttachment",
+                "wisdom:RenderMessageTemplate",
+                "wisdom:CreateAIAgent",
+                "wisdom:CreateAIAgentVersion",
+                "wisdom:DeleteAIAgent",
+                "wisdom:DeleteAIAgentVersion",
+                "wisdom:UpdateAIAgent",
+                "wisdom:UpdateAssistantAIAgent",
+                "wisdom:RemoveAssistantAIAgent",
+                "wisdom:GetAIAgent",
+                "wisdom:ListAIAgents",
+                "wisdom:ListAIAgentVersions",
+                "wisdom:CreateAIPrompt",
+                "wisdom:CreateAIPromptVersion",
+                "wisdom:DeleteAIPrompt",
+                "wisdom:DeleteAIPromptVersion",
+                "wisdom:UpdateAIPrompt",
+                "wisdom:GetAIPrompt",
+                "wisdom:ListAIPrompts",
+                "wisdom:ListAIPromptVersions",
+                "wisdom:CreateAIGuardrail",
+                "wisdom:CreateAIGuardrailVersion",
+                "wisdom:DeleteAIGuardrail",
+                "wisdom:DeleteAIGuardrailVersion",
+                "wisdom:UpdateAIGuardrail",
+                "wisdom:GetAIGuardrail",
+                "wisdom:ListAIGuardrails",
+                "wisdom:ListAIGuardrailVersions",
+                "wisdom:CreateAssistant",
+                "wisdom:ListTagsForResource",
+                "wisdom:SendMessage",
+                "wisdom:GetNextMessage",
+                "wisdom:ListMessages"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonConnectEnabled": "True"
+                }
+              }
+            },
+            {
+              "Sid": "AllowListOperationForWisdom",
+              "Effect": "Allow",
+              "Action": [
+                "wisdom:ListAssistants",
+                "wisdom:ListKnowledgeBases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowCustomerProfilesCalculatedAttributesForConnectDomain",
+              "Effect": "Allow",
+              "Action": [
+                "profile:GetCalculatedAttributeForProfile",
+                "profile:CreateCalculatedAttributeDefinition",
+                "profile:DeleteCalculatedAttributeDefinition",
+                "profile:GetCalculatedAttributeDefinition",
+                "profile:UpdateCalculatedAttributeDefinition"
+              ],
+              "Resource": [
+                "arn:aws:profile:*:*:domains/amazon-connect-*/calculated-attributes/*"
+              ]
+            },
+            {
+              "Sid": "AllowCustomerProfilesSegmentationForConnectDomain",
+              "Effect": "Allow",
+              "Action": [
+                "profile:CreateSegmentDefinition",
+                "profile:GetSegmentDefinition",
+                "profile:DeleteSegmentDefinition",
+                "profile:CreateSegmentSnapshot",
+                "profile:GetSegmentSnapshot"
+              ],
+              "Resource": [
+                "arn:aws:profile:*:*:domains/amazon-connect-*/segment-definitions/*"
+              ]
+            },
+            {
+              "Sid": "AllowPutMetricsForConnectNamespace",
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/Connect"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSMSVoiceOperationsForConnect",
+              "Effect": "Allow",
+              "Action": [
+                "sms-voice:SendTextMessage",
+                "sms-voice:DescribePhoneNumbers"
+              ],
+              "Resource": "arn:aws:sms-voice:*:*:phone-number/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowCognitoForConnectEnabledTaggedResources",
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:DescribeUserPool",
+                "cognito-idp:ListUserPoolClients"
+              ],
+              "Resource": "arn:aws:cognito-idp:*:*:userpool/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonConnectEnabled": "True"
+                }
+              }
+            },
+            {
+              "Sid": "AllowWritePermissionForCustomerProfileObjects",
+              "Effect": "Allow",
+              "Action": [
+                "profile:PutProfileObject"
+              ],
+              "Resource": [
+                "arn:aws:profile:*:*:domains/amazon-connect-*/object-types/*"
+              ]
+            },
+            {
+              "Sid": "AllowChimeSDKVoiceConnectorGetOperationForConnect",
+              "Effect": "Allow",
+              "Action": [
+                "chime:GetVoiceConnector"
+              ],
+              "Resource": "arn:aws:chime:*:*:vc/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonConnectEnabled": "True",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowChimeSDKVoiceConnectorListOperationForConnect",
+              "Effect": "Allow",
+              "Action": [
+                "chime:ListVoiceConnectors"
+              ],
+              "Resource": "arn:aws:chime:*:*:vc/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SESPermissionsForManagingReceiptRules",
+              "Effect": "Allow",
+              "Action": [
+                "ses:DescribeReceiptRule",
+                "ses:UpdateReceiptRule"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SESPermissionForManagingConnectProvidedSESIdentity",
+              "Effect": "Allow",
+              "Action": [
+                "ses:DeleteEmailIdentity"
+              ],
+              "Resource": "arn:aws:ses:*:*:identity/*.email.connect.aws*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SESConfigurationSetPermissionsForSendingEmail",
+              "Effect": "Allow",
+              "Action": [
+                "ses:SendRawEmail"
+              ],
+              "Resource": "arn:aws:ses:*:*:configuration-set/configuration-set-for-connect-DO-NOT-DELETE",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "PassRoleToSESForReceiptRuleManagement",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AmazonConnectEmailSESAccessRole"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "ses.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSocialMessagingOperations",
+              "Effect": "Allow",
+              "Action": [
+                "social-messaging:SendWhatsAppMessage",
+                "social-messaging:PostWhatsAppMessageMedia",
+                "social-messaging:GetWhatsAppMessageMedia",
+                "social-messaging:GetLinkedWhatsAppBusinessAccountPhoneNumber"
+              ],
+              "Resource": "arn:aws:social-messaging:*:*:phone-number-id/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonConnectEnabled": "True",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowMobileTargetingOperationsForConnect",
+              "Effect": "Allow",
+              "Action": "mobiletargeting:SendMessages",
+              "Resource": "arn:aws:mobiletargeting:*:*:apps/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPollyActions",
+              "Effect": "Allow",
+              "Action": [
+                "polly:ListLexicons",
+                "polly:DescribeVoices",
+                "polly:SynthesizeSpeech"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-09-07T00:21:43.000Z",
-    "lastUpdatedDate": "2025-07-01T00:22:06.000Z"
+    "lastUpdatedDate": "2025-07-16T19:52:07.000Z"
   },
   "ElasticLoadBalancingReadOnly": {
     "arn": "arn:aws:iam::aws:policy/ElasticLoadBalancingReadOnly",
@@ -725436,8 +725899,8 @@
   },
   "AWS-SSM-DiagnosisAutomation-AdministrationRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AWS-SSM-DiagnosisAutomation-AdministrationRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-16T00:01:45.000Z",
@@ -725539,15 +726002,118 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-16T00:01:45.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowReadOnlyAccessSSMResource",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeAutomationExecutions",
+                "ssm:DescribeAutomationStepExecutions",
+                "ssm:GetAutomationExecution"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowExecuteSSMAutomation",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartAutomationExecution"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWS-*UnmanagedEC2*",
+                "arn:aws:ssm:*:*:automation-execution/*",
+                "arn:aws:ssm:*:*:automation-definition/AWS-*UnmanagedEC2*:*"
+              ]
+            },
+            {
+              "Sid": "AllowKMSOperations",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManagerManaged": "true"
+                },
+                "ArnLike": {
+                  "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::do-not-delete-ssm-diagnosis-*"
+                },
+                "StringLike": {
+                  "kms:ViaService": "s3.*.amazonaws.com"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowAssumeDiagnosisExecutionRoleWithinAccount",
+              "Effect": "Allow",
+              "Action": "sts:AssumeRole",
+              "Resource": "arn:aws:iam::*:role/AWS-SSM-DiagnosisExecutionRole*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleOnSelfToSsm",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/AWS-SSM-DiagnosisAdminRole*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "ssm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowReadWriteToSsmDiagnosisBucketInSameAccount",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutObject",
+                "s3:GetObject",
+                "s3:DeleteObject"
+              ],
+              "Resource": "arn:aws:s3:::do-not-delete-ssm-diagnosis-*/actions/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowListBucketOnSsmDiagnosisBucketInSameAccount",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket"
+              ],
+              "Resource": "arn:aws:s3:::do-not-delete-ssm-diagnosis-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-16T00:01:45.000Z",
-    "lastUpdatedDate": "2024-11-16T00:01:45.000Z"
+    "lastUpdatedDate": "2025-07-16T17:22:07.000Z"
   },
   "AWS-SSM-DiagnosisAutomation-ExecutionRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AWS-SSM-DiagnosisAutomation-ExecutionRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-16T00:08:07.000Z",
@@ -725625,10 +726191,89 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-16T00:08:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowReadOnlyAccessEC2Resource",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadOnlyAccessSSMResource",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeAutomationStepExecutions",
+                "ssm:DescribeInstanceInformation",
+                "ssm:DescribeAutomationExecutions",
+                "ssm:GetAutomationExecution"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowExecuteSSMAutomation",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartAutomationExecution"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWS-*UnmanagedEC2*",
+                "arn:aws:ssm:*:*:automation-execution/*",
+                "arn:aws:ssm:*:*:automation-definition/AWS-*UnmanagedEC2*:*"
+              ]
+            },
+            {
+              "Sid": "AllowKMSOperations",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManagerManaged": "true"
+                },
+                "ArnLike": {
+                  "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::do-not-delete-ssm-diagnosis-*"
+                },
+                "StringLike": {
+                  "kms:ViaService": "s3.*.amazonaws.com"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleOnSelfToSsm",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/AWS-SSM-DiagnosisExecutionRole*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "ssm.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-16T00:08:07.000Z",
-    "lastUpdatedDate": "2024-11-16T00:08:07.000Z"
+    "lastUpdatedDate": "2025-07-16T17:37:07.000Z"
   },
   "AWS-SSM-DiagnosisAutomation-OperationalAccountAdministrationRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AWS-SSM-DiagnosisAutomation-OperationalAccountAdministrationRolePolicy",
@@ -725669,8 +726314,8 @@
   },
   "AWS-SSM-RemediationAutomation-AdministrationRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AWS-SSM-RemediationAutomation-AdministrationRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-16T00:14:44.000Z",
@@ -725773,15 +726418,120 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-16T00:14:44.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowReadOnlyAccessSSMResource",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeAutomationExecutions",
+                "ssm:DescribeAutomationStepExecutions",
+                "ssm:GetAutomationExecution"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowExecuteSSMAutomation",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartAutomationExecution"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWS-OrchestrateUnmanagedEC2Actions",
+                "arn:aws:ssm:*:*:document/AWS-RemediateSSMAgent*",
+                "arn:aws:ssm:*:*:automation-execution/*",
+                "arn:aws:ssm:*:*:automation-definition/AWS-OrchestrateUnmanagedEC2Actions:*",
+                "arn:aws:ssm:*:*:automation-definition/AWS-RemediateSSMAgent*:*"
+              ]
+            },
+            {
+              "Sid": "AllowKMSOperations",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManagerManaged": "true"
+                },
+                "ArnLike": {
+                  "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::do-not-delete-ssm-diagnosis-*"
+                },
+                "StringLike": {
+                  "kms:ViaService": "s3.*.amazonaws.com"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowAssumeRemediationExecutionRoleWithinAccount",
+              "Effect": "Allow",
+              "Action": "sts:AssumeRole",
+              "Resource": "arn:aws:iam::*:role/AWS-SSM-RemediationExecutionRole*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleOnSelfToSsm",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/AWS-SSM-RemediationAdminRole*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "ssm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowReadWriteToSsmDiagnosisBucketInSameAccount",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutObject",
+                "s3:GetObject",
+                "s3:DeleteObject"
+              ],
+              "Resource": "arn:aws:s3:::do-not-delete-ssm-diagnosis-*/actions/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowListBucketOnSsmDiagnosisBucketInSameAccount",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket"
+              ],
+              "Resource": "arn:aws:s3:::do-not-delete-ssm-diagnosis-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-16T00:14:44.000Z",
-    "lastUpdatedDate": "2024-11-16T00:14:44.000Z"
+    "lastUpdatedDate": "2025-07-16T17:52:07.000Z"
   },
   "AWS-SSM-RemediationAutomation-ExecutionRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AWS-SSM-RemediationAutomation-ExecutionRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-16T00:17:57.000Z",
@@ -726039,10 +726789,270 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-16T00:17:57.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowReadOnlyAccessSSMResource",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetAutomationExecution",
+                "ssm:DescribeAutomationExecutions",
+                "ssm:DescribeAutomationStepExecutions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadOnlyAccessEC2Resource",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeSecurityGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowCreateVpcEndpointForTaggedSecurityGroup",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManager::FindingNetworkingSecurityGroups::VPCE::SG": "VPCEndpointSecurityGroup"
+                }
+              }
+            },
+            {
+              "Sid": "AllowCreateVpcEndpoint",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:subnet/*"
+              ]
+            },
+            {
+              "Sid": "RestrictCreateVpcEndpointForSSMService",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc-endpoint/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "ec2:VpceServiceName": [
+                    "com.amazonaws.*.ssm",
+                    "com.amazonaws.*.ssmmessages",
+                    "com.amazonaws.*.ec2messages"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:RequestTag/SystemsManager::FindingNetworkingVPCEndpoints::VPCE": "VPCEndpoint"
+                }
+              }
+            },
+            {
+              "Sid": "RestrictCreateVpcEndpointWithTag",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc-endpoint/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/SystemsManager::FindingNetworkingVPCEndpoints::VPCE": "VPCEndpoint",
+                  "ec2:CreateAction": [
+                    "CreateVpcEndpoint"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowModifyVpcAttributeForDns",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyVpcAttribute"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:Attribute": [
+                    "EnableDnsSupport",
+                    "EnableDnsHostnames"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowSecurityGroupRuleUpdate",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupEgress"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "AllowSecurityGroupRuleUpdateForTaggedResource",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManager::FindingNetworkingSecurityGroups::VPCE::SG": "VPCEndpointSecurityGroup"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSecurityGroupRuleUpdateWithTag",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group-rule/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/SystemsManager::FindingNetworkingSecurityGroups::SG::Rule": "HTTPSAccess"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSecurityGroupRuleUpdateTagRule",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group-rule/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/SystemsManager::FindingNetworkingSecurityGroups::SG::Rule": "HTTPSAccess",
+                  "ec2:CreateAction": [
+                    "AuthorizeSecurityGroupEgress",
+                    "AuthorizeSecurityGroupIngress"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowCreateSecurityGroupForVPCEndpoint",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc/*"
+              ]
+            },
+            {
+              "Sid": "AllowCreateSecurityGroupWithTag",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/SystemsManager::FindingNetworkingSecurityGroups::VPCE::SG": "VPCEndpointSecurityGroup"
+                }
+              }
+            },
+            {
+              "Sid": "AllowTagCreationForSecurityGroupTags",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/SystemsManager::FindingNetworkingSecurityGroups::VPCE::SG": "VPCEndpointSecurityGroup",
+                  "ec2:CreateAction": [
+                    "CreateSecurityGroup"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowExecuteSSMAutomation",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartAutomationExecution"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWS-OrchestrateUnmanagedEC2Actions",
+                "arn:aws:ssm:*:*:document/AWS-RemediateSSMAgent*",
+                "arn:aws:ssm:*:*:automation-execution/*",
+                "arn:aws:ssm:*:*:automation-definition/AWS-OrchestrateUnmanagedEC2Actions:*",
+                "arn:aws:ssm:*:*:automation-definition/AWS-RemediateSSMAgent*:*"
+              ]
+            },
+            {
+              "Sid": "AllowKMSOperations",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManagerManaged": "true"
+                },
+                "ArnLike": {
+                  "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::do-not-delete-ssm-diagnosis-*"
+                },
+                "StringLike": {
+                  "kms:ViaService": "s3.*.amazonaws.com"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleOnSelfToSsm",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/AWS-SSM-RemediationExecutionRole*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "ssm.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-16T00:17:57.000Z",
-    "lastUpdatedDate": "2024-11-16T00:17:57.000Z"
+    "lastUpdatedDate": "2025-07-16T19:07:08.000Z"
   },
   "AWS-SSM-RemediationAutomation-OperationalAccountAdministrationRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AWS-SSM-RemediationAutomation-OperationalAccountAdministrationRolePolicy",
@@ -843627,5 +844637,457 @@
     },
     "createdDate": "2025-07-15T21:37:06.000Z",
     "lastUpdatedDate": "2025-07-15T21:37:06.000Z"
+  },
+  "AmazonBedrockAgentCoreMemoryBedrockModelInferenceExecutionRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/AmazonBedrockAgentCoreMemoryBedrockModelInferenceExecutionRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-07-16T13:37:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*::foundation-model/*",
+                "arn:aws:bedrock:*:*:inference-profile/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-07-16T13:37:07.000Z",
+    "lastUpdatedDate": "2025-07-16T13:37:07.000Z"
+  },
+  "BedrockAgentCoreFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/BedrockAgentCoreFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-07-16T13:37:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "BedrockAgentCoreFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock-agentcore:*"
+              ],
+              "Resource": "arn:aws:bedrock-agentcore:*:*:*"
+            },
+            {
+              "Sid": "IAMListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:GetRolePolicy",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListRolePolicies",
+                "iam:ListRoles"
+              ],
+              "Resource": "arn:aws:iam::*:role/*"
+            },
+            {
+              "Sid": "BedrockAgentCorePassRoleAccess",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/*BedrockAgentCore*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "bedrock-agentcore.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SecretsManagerAccess",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret",
+                "secretsmanager:PutSecretValue",
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:DeleteSecret"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:bedrock-agentcore*"
+            },
+            {
+              "Sid": "BedrockAgentCoreKMSReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListKeys",
+                "kms:DescribeKey"
+              ],
+              "Resource": [
+                "arn:aws:kms:*:*:key/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BedrockAgentCoreKMSAccess",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": [
+                "arn:aws:kms:*:*:key/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "bedrock-agentcore.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "BedrockAgentCoreS3Access",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::bedrock-agentcore-gateway-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "bedrock-agentcore.amazonaws.com",
+                  "s3:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BedrockAgentCoreGatewayLambdaAccess",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:ListFunctions"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:*"
+              ]
+            },
+            {
+              "Sid": "LoggingAccess",
+              "Effect": "Allow",
+              "Action": [
+                "logs:Get*",
+                "logs:List*",
+                "logs:StartQuery",
+                "logs:StopQuery",
+                "logs:Describe*",
+                "logs:TestMetricFilter",
+                "logs:FilterLogEvents"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/bedrock-agentcore/*",
+                "arn:aws:logs:*:*:log-group:/aws/application-signals/data:*",
+                "arn:aws:logs:*:*:log-group:aws/spans:*"
+              ]
+            },
+            {
+              "Sid": "ObservabilityReadOnlyPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-signals:BatchGet*",
+                "application-signals:Get*",
+                "application-signals:List*",
+                "autoscaling:Describe*",
+                "cloudwatch:BatchGet*",
+                "cloudwatch:Describe*",
+                "cloudwatch:GenerateQuery",
+                "cloudwatch:Get*",
+                "cloudwatch:List*",
+                "oam:ListSinks",
+                "rum:BatchGet*",
+                "rum:Get*",
+                "rum:List*",
+                "synthetics:Describe*",
+                "synthetics:Get*",
+                "synthetics:List*",
+                "xray:BatchGet*",
+                "xray:Get*",
+                "xray:List*",
+                "xray:StartTraceRetrieval",
+                "xray:CancelTraceRetrieval",
+                "logs:DescribeLogGroups",
+                "logs:StartLiveTail",
+                "logs:StopLiveTail"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TransactionSearchXRayPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "xray:GetTraceSegmentDestination",
+                "xray:UpdateTraceSegmentDestination",
+                "xray:GetIndexingRules",
+                "xray:UpdateIndexingRule"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TransactionSearchLogGroupPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutRetentionPolicy"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/application-signals/data:*",
+                "arn:aws:logs:*:*:log-group:aws/spans:*"
+              ]
+            },
+            {
+              "Sid": "TransactionSearchLogsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeResourcePolicies"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "TransactionSearchApplicationSignalsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-signals:StartDiscovery"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsCreateServiceLinkedRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "application-signals.cloudwatch.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsGetRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:GetRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-07-16T13:37:07.000Z",
+    "lastUpdatedDate": "2025-07-16T13:37:07.000Z"
+  },
+  "AWSRolesAnywhereFullAccess": {
+    "arn": "arn:aws:iam::aws:policy/AWSRolesAnywhereFullAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-07-16T14:52:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TrustAnchors",
+              "Effect": "Allow",
+              "Action": [
+                "rolesanywhere:ListTrustAnchors",
+                "rolesanywhere:GetTrustAnchor",
+                "rolesanywhere:CreateTrustAnchor",
+                "rolesanywhere:DeleteTrustAnchor",
+                "rolesanywhere:DisableTrustAnchor",
+                "rolesanywhere:EnableTrustAnchor",
+                "rolesanywhere:UpdateTrustAnchor"
+              ],
+              "Resource": [
+                "arn:aws:rolesanywhere:*:*:trust-anchor/*"
+              ]
+            },
+            {
+              "Sid": "Profiles",
+              "Effect": "Allow",
+              "Action": [
+                "rolesanywhere:ListProfiles",
+                "rolesanywhere:GetProfile",
+                "rolesanywhere:CreateProfile",
+                "rolesanywhere:DeleteProfile",
+                "rolesanywhere:DisableProfile",
+                "rolesanywhere:EnableProfile",
+                "rolesanywhere:UpdateProfile"
+              ],
+              "Resource": [
+                "arn:aws:rolesanywhere:*:*:profile/*"
+              ]
+            },
+            {
+              "Sid": "CRLs",
+              "Effect": "Allow",
+              "Action": [
+                "rolesanywhere:ListCrls",
+                "rolesanywhere:GetCrl",
+                "rolesanywhere:DeleteCrl",
+                "rolesanywhere:DisableCrl",
+                "rolesanywhere:EnableCrl",
+                "rolesanywhere:ImportCrl",
+                "rolesanywhere:UpdateCrl"
+              ],
+              "Resource": [
+                "arn:aws:rolesanywhere:*:*:crl/*"
+              ]
+            },
+            {
+              "Sid": "Subjects",
+              "Effect": "Allow",
+              "Action": [
+                "rolesanywhere:ListSubjects",
+                "rolesanywhere:GetSubject"
+              ],
+              "Resource": [
+                "arn:aws:rolesanywhere:*:*:subject/*"
+              ]
+            },
+            {
+              "Sid": "OtherRolesAnywherePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "rolesanywhere:PutAttributeMapping",
+                "rolesanywhere:DeleteAttributeMapping",
+                "rolesanywhere:ResetNotificationSettings",
+                "rolesanywhere:ListTagsForResource",
+                "rolesanywhere:TagResource",
+                "rolesanywhere:UntagResource",
+                "rolesanywhere:PutNotificationSettings"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PassRoleToRolesAnywhere",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "rolesanywhere.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CreateRolesAnywhereServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "rolesanywhere.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-07-16T14:52:07.000Z",
+    "lastUpdatedDate": "2025-07-16T14:52:07.000Z"
+  },
+  "AWSRolesAnywhereReadOnly": {
+    "arn": "arn:aws:iam::aws:policy/AWSRolesAnywhereReadOnly",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-07-16T15:07:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Profiles",
+              "Effect": "Allow",
+              "Action": [
+                "rolesanywhere:ListProfiles",
+                "rolesanywhere:GetProfile"
+              ],
+              "Resource": [
+                "arn:aws:rolesanywhere:*:*:profile/*"
+              ]
+            },
+            {
+              "Sid": "CRLs",
+              "Effect": "Allow",
+              "Action": [
+                "rolesanywhere:ListCrls",
+                "rolesanywhere:GetCrl"
+              ],
+              "Resource": [
+                "arn:aws:rolesanywhere:*:*:crl/*"
+              ]
+            },
+            {
+              "Sid": "Subjects",
+              "Effect": "Allow",
+              "Action": [
+                "rolesanywhere:ListSubjects",
+                "rolesanywhere:GetSubject"
+              ],
+              "Resource": [
+                "arn:aws:rolesanywhere:*:*:subject/*"
+              ]
+            },
+            {
+              "Sid": "TrustAnchors",
+              "Effect": "Allow",
+              "Action": [
+                "rolesanywhere:ListTrustAnchors",
+                "rolesanywhere:GetTrustAnchor"
+              ],
+              "Resource": [
+                "arn:aws:rolesanywhere:*:*:trust-anchor/*"
+              ]
+            },
+            {
+              "Sid": "Tags",
+              "Effect": "Allow",
+              "Action": [
+                "rolesanywhere:ListTagsForResource"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-07-16T15:07:07.000Z",
+    "lastUpdatedDate": "2025-07-16T15:07:07.000Z"
   }
 }
