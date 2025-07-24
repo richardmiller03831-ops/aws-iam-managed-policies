@@ -391283,8 +391283,8 @@
   },
   "AWSServiceRoleForImageBuilder": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForImageBuilder",
-    "latestVersionId": "v20",
-    "versionsCount": 20,
+    "latestVersionId": "v21",
+    "versionsCount": 21,
     "versions": {
       "v1": {
         "createdDate": "2019-11-29T22:02:13.000Z",
@@ -396620,10 +396620,467 @@
             }
           ]
         }
+      },
+      "v21": {
+        "createdDate": "2019-11-29T22:02:13.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "ec2:RegisterImage",
+              "Resource": [
+                "arn:aws:ec2:*::image/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "ec2:RegisterImage",
+              "Resource": [
+                "arn:aws:ec2:*::snapshot/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*::image/*",
+                "arn:aws:ec2:*::snapshot/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:key-pair/*",
+                "arn:aws:ec2:*:*:launch-template/*",
+                "arn:aws:license-manager:*:*:license-configuration:*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/CreatedBy": [
+                    "EC2 Image Builder",
+                    "EC2 Fast Launch"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "ec2.amazonaws.com",
+                    "ec2.amazonaws.com.cn",
+                    "vmie.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:StopInstances",
+                "ec2:StartInstances",
+                "ec2:TerminateInstances"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CopyImage",
+                "ec2:CreateImage",
+                "ec2:CreateLaunchTemplate",
+                "ec2:DeregisterImage",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTags",
+                "ec2:ModifyImageAttribute",
+                "ec2:DescribeImportImageTasks",
+                "ec2:DescribeExportImageTasks",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeHosts"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifySnapshotAttribute"
+              ],
+              "Resource": "arn:aws:ec2:*::snapshot/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "RunInstances",
+                    "CreateImage"
+                  ],
+                  "aws:RequestTag/CreatedBy": [
+                    "EC2 Image Builder",
+                    "EC2 Fast Launch"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*::image/*",
+                "arn:aws:ec2:*:*:export-image-task/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*::snapshot/*",
+                "arn:aws:ec2:*:*:launch-template/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/CreatedBy": [
+                    "EC2 Image Builder",
+                    "EC2 Fast Launch"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "license-manager:UpdateLicenseSpecificationsForResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "sns:Publish"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:ListCommands",
+                "ssm:ListCommandInvocations",
+                "ssm:AddTagsToResource",
+                "ssm:DescribeInstanceInformation",
+                "ssm:GetAutomationExecution",
+                "ssm:StopAutomationExecution",
+                "ssm:ListInventoryEntries",
+                "ssm:SendAutomationSignal",
+                "ssm:DescribeInstanceAssociationsStatus",
+                "ssm:DescribeAssociationExecutions",
+                "ssm:GetCommandInvocation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWS-RunPowerShellScript",
+                "arn:aws:ssm:*:*:document/AWS-RunShellScript",
+                "arn:aws:ssm:*:*:document/AWSEC2-RunSysprep",
+                "arn:aws:s3:::*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ssm:resourceTag/CreatedBy": [
+                    "EC2 Image Builder"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "ssm:StartAutomationExecution",
+              "Resource": "arn:aws:ssm:*:*:automation-definition/ImageBuilder*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CreateAssociation",
+                "ssm:DeleteAssociation"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWS-GatherSoftwareInventory",
+                "arn:aws:ssm:*:*:association/*",
+                "arn:aws:ec2:*:*:instance/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "kms:Encrypt",
+                "kms:Decrypt",
+                "kms:ReEncryptFrom",
+                "kms:ReEncryptTo",
+                "kms:GenerateDataKeyWithoutPlaintext"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "kms:EncryptionContextKeys": [
+                    "aws:ebs:id"
+                  ]
+                },
+                "StringLike": {
+                  "kms:ViaService": [
+                    "ec2.*.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "ec2.*.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "kms:CreateGrant",
+              "Resource": "*",
+              "Condition": {
+                "Bool": {
+                  "kms:GrantIsForAWSResource": true
+                },
+                "StringLike": {
+                  "kms:ViaService": [
+                    "ec2.*.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "sts:AssumeRole",
+              "Resource": "arn:aws:iam::*:role/EC2ImageBuilderDistributionCrossAccountRole"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:CreateLogGroup",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/imagebuilder/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateLaunchTemplateVersion",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:ModifyLaunchTemplate",
+                "ec2:DescribeLaunchTemplateVersions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ExportImage"
+              ],
+              "Resource": "arn:aws:ec2:*::image/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ExportImage"
+              ],
+              "Resource": "arn:aws:ec2:*:*:export-image-task/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CancelExportTask"
+              ],
+              "Resource": "arn:aws:ec2:*:*:export-image-task/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "ssm.amazonaws.com",
+                    "ec2fastlaunch.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:EnableFastLaunch"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*::image/*",
+                "arn:aws:ec2:*:*:launch-template/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "ec2:ResourceTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "inspector2:ListCoverage",
+                "inspector2:ListFindings"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ecr:CreateRepository"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ecr:TagResource"
+              ],
+              "Resource": "arn:aws:ecr:*:*:repository/image-builder-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ecr:BatchDeleteImage"
+              ],
+              "Resource": "arn:aws:ecr:*:*:repository/image-builder-*",
+              "Condition": {
+                "StringEquals": {
+                  "ecr:ResourceTag/CreatedBy": "EC2 Image Builder"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "events:DeleteRule",
+                "events:DescribeRule",
+                "events:PutRule",
+                "events:PutTargets",
+                "events:RemoveTargets"
+              ],
+              "Resource": [
+                "arn:aws:events:*:*:rule/ImageBuilder-*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter",
+                "ssm:PutParameter"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/imagebuilder/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter"
+              ],
+              "Resource": "arn:aws:ssm:*::parameter/aws/service/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-11-29T22:02:13.000Z",
-    "lastUpdatedDate": "2024-12-26T23:52:06.000Z"
+    "lastUpdatedDate": "2025-07-23T16:52:07.000Z"
   },
   "EC2InstanceProfileForImageBuilder": {
     "arn": "arn:aws:iam::aws:policy/EC2InstanceProfileForImageBuilder",
@@ -652802,8 +653259,8 @@
   },
   "AWSResourceExplorerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSResourceExplorerServiceRolePolicy",
-    "latestVersionId": "v14",
-    "versionsCount": 14,
+    "latestVersionId": "v15",
+    "versionsCount": 15,
     "versions": {
       "v1": {
         "createdDate": "2022-10-25T20:35:29.000Z",
@@ -658254,10 +658711,720 @@
             }
           ]
         }
+      },
+      "v15": {
+        "createdDate": "2022-10-25T20:35:29.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ResourceExplorerAccess",
+              "Effect": "Allow",
+              "Action": [
+                "resource-explorer-2:UpdateIndexType",
+                "resource-explorer-2:CreateIndex",
+                "resource-explorer-2:CreateView",
+                "resource-explorer-2:AssociateDefaultView",
+                "resource-explorer-2:DeleteIndex"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudTrailEventsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:CreateServiceLinkedChannel",
+                "cloudtrail:GetServiceLinkedChannel"
+              ],
+              "Resource": "arn:aws:cloudtrail:*:*:channel/aws-service-channel/resource-explorer-2/*"
+            },
+            {
+              "Sid": "ApiGatewayAccess",
+              "Effect": "Allow",
+              "Action": "apigateway:GET",
+              "Resource": [
+                "arn:aws:apigateway:*::/restapis",
+                "arn:aws:apigateway:*::/restapis/*/deployments",
+                "arn:aws:apigateway:*::/restapis/*/resources",
+                "arn:aws:apigateway:*::/restapis/*/resources/*",
+                "arn:aws:apigateway:*::/restapis/*/stages",
+                "arn:aws:apigateway:*::/vpclinks",
+                "arn:aws:apigateway:*::/apis",
+                "arn:aws:apigateway:*::/apis/*/routes",
+                "arn:aws:apigateway:*::/apis/*/stages"
+              ]
+            },
+            {
+              "Sid": "ResourceInventoryAccess",
+              "Effect": "Allow",
+              "Action": [
+                "access-analyzer:ListAnalyzers",
+                "acm-pca:ListCertificateAuthorities",
+                "acm:ListCertificates",
+                "airflow:ListEnvironments",
+                "amplify:ListApps",
+                "amplify:ListBackendEnvironments",
+                "amplify:ListBranches",
+                "amplify:ListDomainAssociations",
+                "amplifyuibuilder:ListComponents",
+                "amplifyuibuilder:ListThemes",
+                "app-integrations:ListEventIntegrations",
+                "appconfig:ListApplications",
+                "appconfig:ListDeploymentStrategies",
+                "appflow:ListFlows",
+                "appmesh:ListGatewayRoutes",
+                "appmesh:ListMeshes",
+                "appmesh:ListRoutes",
+                "appmesh:ListVirtualGateways",
+                "appmesh:ListVirtualNodes",
+                "appmesh:ListVirtualRouters",
+                "appmesh:ListVirtualServices",
+                "apprunner:ListAutoScalingConfigurations",
+                "apprunner:ListConnections",
+                "apprunner:ListServices",
+                "apprunner:ListVpcConnectors",
+                "appstream:DescribeAppBlocks",
+                "appstream:DescribeApplications",
+                "appstream:DescribeFleets",
+                "appstream:DescribeImageBuilders",
+                "appstream:DescribeStacks",
+                "appsync:ListGraphqlApis",
+                "aps:ListRuleGroupsNamespaces",
+                "aps:ListWorkspaces",
+                "athena:ListDataCatalogs",
+                "athena:ListWorkGroups",
+                "auditmanager:GetAccountStatus",
+                "auditmanager:ListAssessments",
+                "autoscaling:DescribeAutoScalingGroups",
+                "backup-gateway:ListHypervisors",
+                "backup:ListBackupPlans",
+                "backup:ListBackupVaults",
+                "backup:ListFrameworks",
+                "backup:ListReportPlans",
+                "batch:DescribeComputeEnvironments",
+                "batch:DescribeJobDefinitions",
+                "batch:DescribeJobQueues",
+                "batch:ListSchedulingPolicies",
+                "bedrock:ListAgents",
+                "bedrock:ListBlueprints",
+                "bedrock:ListCustomModels",
+                "bedrock:ListDataAutomationProjects",
+                "bedrock:ListFlows",
+                "bedrock:ListGuardrails",
+                "bedrock:ListInferenceProfiles",
+                "bedrock:ListKnowledgeBases",
+                "bedrock:ListPromptRouters",
+                "bedrock:ListPrompts",
+                "ce:GetAnomalyMonitors",
+                "ce:GetAnomalySubscriptions",
+                "chime:ListAppInstanceBots",
+                "chime:ListAppInstanceUsers",
+                "chime:ListAppInstances",
+                "chime:ListMediaInsightsPipelineConfigurations",
+                "chime:ListMediaPipelineKinesisVideoStreamPools",
+                "chime:ListMediaPipelines",
+                "chime:ListSipMediaApplications",
+                "chime:ListVoiceConnectors",
+                "cloud9:ListEnvironments",
+                "cloudformation:ListResources",
+                "cloudformation:ListStackSets",
+                "cloudformation:ListStacks",
+                "cloudfront:ListCachePolicies",
+                "cloudfront:ListCloudFrontOriginAccessIdentities",
+                "cloudfront:ListContinuousDeploymentPolicies",
+                "cloudfront:ListDistributions",
+                "cloudfront:ListFieldLevelEncryptionConfigs",
+                "cloudfront:ListFieldLevelEncryptionProfiles",
+                "cloudfront:ListFunctions",
+                "cloudfront:ListOriginAccessControls",
+                "cloudfront:ListOriginRequestPolicies",
+                "cloudfront:ListRealtimeLogConfigs",
+                "cloudfront:ListResponseHeadersPolicies",
+                "cloudtrail:ListChannels",
+                "cloudtrail:ListEventDataStores",
+                "cloudtrail:ListTrails",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:DescribeInsightRules",
+                "cloudwatch:ListDashboards",
+                "cloudwatch:ListMetricStreams",
+                "codeartifact:ListDomains",
+                "codeartifact:ListRepositories",
+                "codebuild:ListProjects",
+                "codecommit:ListRepositories",
+                "codeconnections:ListConnections",
+                "codedeploy:ListApplications",
+                "codedeploy:ListDeploymentConfigs",
+                "codeguru-profiler:ListProfilingGroups",
+                "codeguru-reviewer:ListRepositoryAssociations",
+                "codepipeline:ListPipelines",
+                "codepipeline:ListWebhooks",
+                "codestar-connections:ListConnections",
+                "cognito-identity:ListIdentityPools",
+                "cognito-idp:ListUserPools",
+                "comprehend:ListDocumentClassifiers",
+                "comprehend:ListEntityRecognizers",
+                "config:DescribeConfigRules",
+                "connect:ListHoursOfOperations",
+                "connect:ListInstances",
+                "connect:ListPhoneNumbersV2",
+                "connect:ListQuickConnects",
+                "connect:ListRules",
+                "connect:ListTaskTemplates",
+                "connect:ListUsers",
+                "databrew:ListDatasets",
+                "databrew:ListJobs",
+                "databrew:ListProjects",
+                "databrew:ListRecipes",
+                "databrew:ListRulesets",
+                "databrew:ListSchedules",
+                "dataexchange:ListDataSets",
+                "datapipeline:ListPipelines",
+                "datasync:ListLocations",
+                "datasync:ListTasks",
+                "dax:DescribeClusters",
+                "detective:ListGraphs",
+                "devicefarm:ListProjects",
+                "devicefarm:ListTestGridProjects",
+                "directconnect:DescribeConnections",
+                "directconnect:DescribeDirectConnectGateways",
+                "directconnect:DescribeLags",
+                "directconnect:DescribeVirtualInterfaces",
+                "dms:DescribeCertificates",
+                "dms:DescribeEndpoints",
+                "dms:DescribeEventSubscriptions",
+                "dms:DescribeReplicationInstances",
+                "dms:DescribeReplicationSubnetGroups",
+                "dms:DescribeReplicationTasks",
+                "ds:DescribeDirectories",
+                "dynamodb:ListStreams",
+                "dynamodb:ListTables",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeCapacityReservationFleets",
+                "ec2:DescribeCapacityReservations",
+                "ec2:DescribeCarrierGateways",
+                "ec2:DescribeClientVpnEndpoints",
+                "ec2:DescribeCustomerGateways",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeEgressOnlyInternetGateways",
+                "ec2:DescribeElasticGpus",
+                "ec2:DescribeExportImageTasks",
+                "ec2:DescribeExportTasks",
+                "ec2:DescribeFleets",
+                "ec2:DescribeFlowLogs",
+                "ec2:DescribeFpgaImages",
+                "ec2:DescribeHostReservations",
+                "ec2:DescribeHosts",
+                "ec2:DescribeImages",
+                "ec2:DescribeImportImageTasks",
+                "ec2:DescribeImportSnapshotTasks",
+                "ec2:DescribeInstanceEventWindows",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeIpamPools",
+                "ec2:DescribeIpamResourceDiscoveries",
+                "ec2:DescribeIpamResourceDiscoveryAssociations",
+                "ec2:DescribeIpamScopes",
+                "ec2:DescribeIpams",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeManagedPrefixLists",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeNetworkAcls",
+                "ec2:DescribeNetworkInsightsAccessScopeAnalyses",
+                "ec2:DescribeNetworkInsightsAccessScopes",
+                "ec2:DescribeNetworkInsightsAnalyses",
+                "ec2:DescribeNetworkInsightsPaths",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribePublicIpv4Pools",
+                "ec2:DescribeReservedInstances",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroupRules",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeSpotFleetRequests",
+                "ec2:DescribeSpotInstanceRequests",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeTrafficMirrorFilters",
+                "ec2:DescribeTrafficMirrorSessions",
+                "ec2:DescribeTrafficMirrorTargets",
+                "ec2:DescribeTransitGatewayAttachments",
+                "ec2:DescribeTransitGatewayConnectPeers",
+                "ec2:DescribeTransitGatewayMulticastDomains",
+                "ec2:DescribeTransitGatewayPolicyTables",
+                "ec2:DescribeTransitGatewayRouteTableAnnouncements",
+                "ec2:DescribeTransitGatewayRouteTables",
+                "ec2:DescribeTransitGateways",
+                "ec2:DescribeVerifiedAccessEndpoints",
+                "ec2:DescribeVerifiedAccessGroups",
+                "ec2:DescribeVerifiedAccessInstances",
+                "ec2:DescribeVerifiedAccessTrustProviders",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVpcEndpointServices",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpnConnections",
+                "ec2:DescribeVpnGateways",
+                "ec2:GetSubnetCidrReservations",
+                "ecr-public:DescribeRepositories",
+                "ecr:DescribeRepositories",
+                "ecs:DescribeCapacityProviders",
+                "ecs:DescribeServices",
+                "ecs:ListClusters",
+                "ecs:ListContainerInstances",
+                "ecs:ListServices",
+                "ecs:ListTaskDefinitions",
+                "ecs:ListTasks",
+                "eks:ListAccessEntries",
+                "eks:ListAddons",
+                "eks:ListClusters",
+                "eks:ListEksAnywhereSubscriptions",
+                "eks:ListFargateProfiles",
+                "eks:ListIdentityProviderConfigs",
+                "eks:ListNodegroups",
+                "eks:ListPodIdentityAssociations",
+                "elasticache:DescribeCacheClusters",
+                "elasticache:DescribeCacheParameterGroups",
+                "elasticache:DescribeCacheSecurityGroups",
+                "elasticache:DescribeCacheSubnetGroups",
+                "elasticache:DescribeGlobalReplicationGroups",
+                "elasticache:DescribeReplicationGroups",
+                "elasticache:DescribeReservedCacheNodes",
+                "elasticache:DescribeSnapshots",
+                "elasticache:DescribeUserGroups",
+                "elasticache:DescribeUsers",
+                "elasticbeanstalk:DescribeApplicationVersions",
+                "elasticbeanstalk:DescribeApplications",
+                "elasticbeanstalk:DescribeEnvironments",
+                "elasticfilesystem:DescribeAccessPoints",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticmapreduce:ListClusters",
+                "emr-containers:ListJobTemplates",
+                "emr-containers:ListManagedEndpoints",
+                "emr-containers:ListSecurityConfigurations",
+                "emr-containers:ListVirtualClusters",
+                "emr-serverless:ListApplications",
+                "es:ListDomainNames",
+                "events:ListApiDestinations",
+                "events:ListArchives",
+                "events:ListConnections",
+                "events:ListEndpoints",
+                "events:ListEventBuses",
+                "events:ListRules",
+                "evidently:ListExperiments",
+                "evidently:ListFeatures",
+                "evidently:ListLaunches",
+                "evidently:ListProjects",
+                "finspace:ListEnvironments",
+                "firehose:ListDeliveryStreams",
+                "fis:ListExperimentTemplates",
+                "fms:ListPolicies",
+                "fms:ListProtocolsLists",
+                "forecast:ListDatasetGroups",
+                "forecast:ListDatasetImportJobs",
+                "forecast:ListDatasets",
+                "forecast:ListForecastExportJobs",
+                "forecast:ListForecasts",
+                "forecast:ListPredictorBacktestExportJobs",
+                "forecast:ListPredictors",
+                "frauddetector:GetDetectors",
+                "frauddetector:GetEntityTypes",
+                "frauddetector:GetEventTypes",
+                "frauddetector:GetExternalModels",
+                "frauddetector:GetLabels",
+                "frauddetector:GetModels",
+                "frauddetector:GetOutcomes",
+                "frauddetector:GetVariables",
+                "fsx:DescribeFileSystems",
+                "fsx:DescribeStorageVirtualMachines",
+                "fsx:DescribeVolumes",
+                "gamelift:DescribeGameSessionQueues",
+                "gamelift:DescribeMatchmakingConfigurations",
+                "gamelift:DescribeMatchmakingRuleSets",
+                "gamelift:ListAliases",
+                "gamelift:ListBuilds",
+                "gamelift:ListLocations",
+                "gamelift:ListScripts",
+                "geo:ListMaps",
+                "geo:ListPlaceIndexes",
+                "geo:ListTrackers",
+                "glacier:ListVaults",
+                "globalaccelerator:ListAccelerators",
+                "globalaccelerator:ListEndpointGroups",
+                "globalaccelerator:ListListeners",
+                "glue:GetCrawlers",
+                "glue:GetDatabases",
+                "glue:GetJobs",
+                "glue:GetTables",
+                "glue:GetTriggers",
+                "glue:ListMLTransforms",
+                "grafana:ListWorkspaces",
+                "greengrass:ListComponentVersions",
+                "greengrass:ListComponents",
+                "greengrass:ListConnectorDefinitions",
+                "greengrass:ListCoreDefinitions",
+                "greengrass:ListDeviceDefinitions",
+                "greengrass:ListFunctionDefinitions",
+                "greengrass:ListGroups",
+                "greengrass:ListLoggerDefinitions",
+                "greengrass:ListResourceDefinitions",
+                "greengrass:ListSubscriptionDefinitions",
+                "groundstation:ListConfigs",
+                "groundstation:ListDataflowEndpointGroups",
+                "groundstation:ListMissionProfiles",
+                "guardduty:ListDetectors",
+                "guardduty:ListFilters",
+                "guardduty:ListIPSets",
+                "guardduty:ListMalwareProtectionPlans",
+                "guardduty:ListPublishingDestinations",
+                "guardduty:ListThreatIntelSets",
+                "healthlake:ListFHIRDatastores",
+                "iam:ListGroups",
+                "iam:ListInstanceProfiles",
+                "iam:ListOpenIDConnectProviders",
+                "iam:ListPolicies",
+                "iam:ListRoles",
+                "iam:ListSAMLProviders",
+                "iam:ListServerCertificates",
+                "iam:ListUsers",
+                "iam:ListVirtualMFADevices",
+                "imagebuilder:ListComponentBuildVersions",
+                "imagebuilder:ListComponents",
+                "imagebuilder:ListContainerRecipes",
+                "imagebuilder:ListDistributionConfigurations",
+                "imagebuilder:ListImageBuildVersions",
+                "imagebuilder:ListImagePipelines",
+                "imagebuilder:ListImageRecipes",
+                "imagebuilder:ListImages",
+                "imagebuilder:ListInfrastructureConfigurations",
+                "inspector2:ListFilters",
+                "inspector:ListAssessmentTemplates",
+                "iot:ListAuthorizers",
+                "iot:ListBillingGroups",
+                "iot:ListCACertificates",
+                "iot:ListCertificates",
+                "iot:ListFleetMetrics",
+                "iot:ListJobTemplates",
+                "iot:ListMitigationActions",
+                "iot:ListPolicies",
+                "iot:ListProvisioningTemplates",
+                "iot:ListRoleAliases",
+                "iot:ListScheduledAudits",
+                "iot:ListSecurityProfiles",
+                "iot:ListThingGroups",
+                "iot:ListThingTypes",
+                "iot:ListThings",
+                "iot:ListTopicRuleDestinations",
+                "iot:ListTopicRules",
+                "iotanalytics:ListChannels",
+                "iotanalytics:ListDatasets",
+                "iotanalytics:ListDatastores",
+                "iotanalytics:ListPipelines",
+                "iotdeviceadvisor:ListSuiteDefinitions",
+                "iotevents:ListAlarmModels",
+                "iotevents:ListDetectorModels",
+                "iotevents:ListInputs",
+                "iotfleethub:ListApplications",
+                "iotfleetwise:ListDecoderManifests",
+                "iotfleetwise:ListModelManifests",
+                "iotfleetwise:ListSignalCatalogs",
+                "iotfleetwise:ListVehicles",
+                "iotsitewise:ListAccessPolicies",
+                "iotsitewise:ListAssetModels",
+                "iotsitewise:ListAssets",
+                "iotsitewise:ListDashboards",
+                "iotsitewise:ListGateways",
+                "iotsitewise:ListPortals",
+                "iotsitewise:ListProjects",
+                "iottwinmaker:ListComponentTypes",
+                "iottwinmaker:ListEntities",
+                "iottwinmaker:ListScenes",
+                "iottwinmaker:ListSyncJobs",
+                "iottwinmaker:ListWorkspaces",
+                "iotwireless:ListDestinations",
+                "iotwireless:ListDeviceProfiles",
+                "iotwireless:ListFuotaTasks",
+                "iotwireless:ListMulticastGroups",
+                "iotwireless:ListPartnerAccounts",
+                "iotwireless:ListServiceProfiles",
+                "iotwireless:ListWirelessDevices",
+                "iotwireless:ListWirelessGatewayTaskDefinitions",
+                "iotwireless:ListWirelessGateways",
+                "ivs:ListChannels",
+                "ivs:ListPlaybackKeyPairs",
+                "ivs:ListRecordingConfigurations",
+                "ivs:ListStreamKeys",
+                "ivschat:ListLoggingConfigurations",
+                "ivschat:ListRooms",
+                "kafka:ListClusters",
+                "kafka:ListConfigurations",
+                "kendra:ListAccessControlConfigurations",
+                "kendra:ListDataSources",
+                "kendra:ListExperiences",
+                "kendra:ListFaqs",
+                "kendra:ListFeaturedResultsSets",
+                "kendra:ListIndices",
+                "kendra:ListQuerySuggestionsBlockLists",
+                "kendra:ListThesauri",
+                "kinesis:ListStreamConsumers",
+                "kinesis:ListStreams",
+                "kinesisanalytics:ListApplications",
+                "kinesisvideo:ListSignalingChannels",
+                "kinesisvideo:ListStreams",
+                "kms:ListAliases",
+                "kms:ListKeys",
+                "lambda:ListAliases",
+                "lambda:ListCodeSigningConfigs",
+                "lambda:ListEventSourceMappings",
+                "lambda:ListFunctions",
+                "lambda:ListLayerVersions",
+                "lambda:ListLayers",
+                "lex:ListBotAliases",
+                "lex:ListBots",
+                "license-manager:ListDistributedGrants",
+                "lightsail:GetBuckets",
+                "lightsail:GetCertificates",
+                "lightsail:GetContainerServices",
+                "lightsail:GetDisks",
+                "logs:DescribeDestinations",
+                "logs:DescribeLogGroups",
+                "logs:DescribeLogStreams",
+                "lookoutmetrics:ListAlerts",
+                "lookoutmetrics:ListAnomalyDetectors",
+                "lookoutvision:ListProjects",
+                "m2:ListEnvironments",
+                "macie2:ListAllowLists",
+                "macie2:ListCustomDataIdentifiers",
+                "macie2:ListFindingsFilters",
+                "managedblockchain:ListAccessors",
+                "mediapackage-vod:ListAssets",
+                "mediapackage-vod:ListPackagingConfigurations",
+                "mediapackage-vod:ListPackagingGroups",
+                "mediapackage:ListChannels",
+                "mediapackage:ListOriginEndpoints",
+                "mediastore:ListContainers",
+                "mediatailor:ListChannels",
+                "mediatailor:ListLiveSources",
+                "mediatailor:ListPlaybackConfigurations",
+                "mediatailor:ListSourceLocations",
+                "memorydb:DescribeACLs",
+                "memorydb:DescribeClusters",
+                "memorydb:DescribeParameterGroups",
+                "memorydb:DescribeSnapshots",
+                "memorydb:DescribeSubnetGroups",
+                "memorydb:DescribeUsers",
+                "mobiletargeting:GetApps",
+                "mobiletargeting:GetCampaigns",
+                "mobiletargeting:GetSegments",
+                "mobiletargeting:ListTemplates",
+                "mq:ListBrokers",
+                "mq:ListConfigurations",
+                "network-firewall:ListFirewallPolicies",
+                "network-firewall:ListFirewalls",
+                "networkmanager:DescribeGlobalNetworks",
+                "networkmanager:GetDevices",
+                "networkmanager:GetLinks",
+                "networkmanager:ListAttachments",
+                "networkmanager:ListCoreNetworks",
+                "oam:ListSinks",
+                "omics:ListReferenceStores",
+                "omics:ListRunGroups",
+                "omics:ListWorkflows",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListDelegatedAdministrators",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListRoots",
+                "outposts:ListSites",
+                "panorama:ListPackages",
+                "personalize:ListDatasetGroups",
+                "personalize:ListDatasets",
+                "personalize:ListSchemas",
+                "personalize:ListSolutions",
+                "pipes:ListPipes",
+                "profile:ListDomains",
+                "proton:ListEnvironmentAccountConnections",
+                "proton:ListEnvironmentTemplates",
+                "proton:ListServiceTemplates",
+                "qldb:ListJournalKinesisStreamsForLedger",
+                "qldb:ListLedgers",
+                "quicksight:DescribeAccountSubscription",
+                "quicksight:ListDataSets",
+                "quicksight:ListDataSources",
+                "quicksight:ListTemplates",
+                "quicksight:ListThemes",
+                "ram:GetResourceShares",
+                "rds:DescribeBlueGreenDeployments",
+                "rds:DescribeDBClusterEndpoints",
+                "rds:DescribeDBClusterParameterGroups",
+                "rds:DescribeDBClusterSnapshots",
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBEngineVersions",
+                "rds:DescribeDBInstanceAutomatedBackups",
+                "rds:DescribeDBInstances",
+                "rds:DescribeDBParameterGroups",
+                "rds:DescribeDBProxies",
+                "rds:DescribeDBProxyEndpoints",
+                "rds:DescribeDBSecurityGroups",
+                "rds:DescribeDBSnapshots",
+                "rds:DescribeDBSubnetGroups",
+                "rds:DescribeEventSubscriptions",
+                "rds:DescribeGlobalClusters",
+                "rds:DescribeOptionGroups",
+                "rds:DescribeReservedDBInstances",
+                "redshift:DescribeClusterParameterGroups",
+                "redshift:DescribeClusterSnapshots",
+                "redshift:DescribeClusterSubnetGroups",
+                "redshift:DescribeClusters",
+                "redshift:DescribeEventSubscriptions",
+                "redshift:DescribeHsmClientCertificates",
+                "redshift:DescribeScheduledActions",
+                "redshift:DescribeSnapshotCopyGrants",
+                "redshift:DescribeSnapshotSchedules",
+                "redshift:DescribeUsageLimits",
+                "refactor-spaces:ListApplications",
+                "refactor-spaces:ListEnvironments",
+                "refactor-spaces:ListRoutes",
+                "refactor-spaces:ListServices",
+                "rekognition:DescribeProjects",
+                "resiliencehub:ListApps",
+                "resiliencehub:ListResiliencyPolicies",
+                "resource-explorer-2:GetIndex",
+                "resource-explorer-2:ListIndexes",
+                "resource-explorer-2:ListViews",
+                "resource-groups:ListGroups",
+                "robomaker:ListRobotApplications",
+                "robomaker:ListSimulationApplications",
+                "route53-recovery-control-config:ListClusters",
+                "route53-recovery-control-config:ListControlPanels",
+                "route53-recovery-control-config:ListSafetyRules",
+                "route53-recovery-readiness:ListReadinessChecks",
+                "route53-recovery-readiness:ListRecoveryGroups",
+                "route53-recovery-readiness:ListResourceSets",
+                "route53:ListHealthChecks",
+                "route53:ListHostedZones",
+                "route53domains:ListDomains",
+                "route53resolver:ListFirewallDomainLists",
+                "route53resolver:ListFirewallRuleGroupAssociations",
+                "route53resolver:ListFirewallRuleGroups",
+                "route53resolver:ListResolverEndpoints",
+                "route53resolver:ListResolverQueryLogConfigs",
+                "route53resolver:ListResolverRules",
+                "rum:ListAppMonitors",
+                "s3:GetBucketLocation",
+                "s3:ListAccessPoints",
+                "s3:ListAllMyBuckets",
+                "s3:ListBucket",
+                "s3:ListMultiRegionAccessPoints",
+                "s3:ListStorageLensConfigurations",
+                "sagemaker:ListActions",
+                "sagemaker:ListAlgorithms",
+                "sagemaker:ListAppImageConfigs",
+                "sagemaker:ListApps",
+                "sagemaker:ListArtifacts",
+                "sagemaker:ListClusters",
+                "sagemaker:ListCodeRepositories",
+                "sagemaker:ListContexts",
+                "sagemaker:ListDataQualityJobDefinitions",
+                "sagemaker:ListDomains",
+                "sagemaker:ListEndpointConfigs",
+                "sagemaker:ListEndpoints",
+                "sagemaker:ListExperiments",
+                "sagemaker:ListFeatureGroups",
+                "sagemaker:ListFlowDefinitions",
+                "sagemaker:ListHubs",
+                "sagemaker:ListHumanTaskUis",
+                "sagemaker:ListImageVersions",
+                "sagemaker:ListImages",
+                "sagemaker:ListInferenceComponents",
+                "sagemaker:ListInferenceExperiments",
+                "sagemaker:ListMlflowTrackingServers",
+                "sagemaker:ListModelBiasJobDefinitions",
+                "sagemaker:ListModelCardVersions",
+                "sagemaker:ListModelCards",
+                "sagemaker:ListModelExplainabilityJobDefinitions",
+                "sagemaker:ListModelPackageGroups",
+                "sagemaker:ListModelPackages",
+                "sagemaker:ListModelQualityJobDefinitions",
+                "sagemaker:ListModels",
+                "sagemaker:ListMonitoringSchedules",
+                "sagemaker:ListNotebookInstanceLifecycleConfigs",
+                "sagemaker:ListNotebookInstances",
+                "sagemaker:ListPipelines",
+                "sagemaker:ListProjects",
+                "sagemaker:ListSpaces",
+                "sagemaker:ListStudioLifecycleConfigs",
+                "sagemaker:ListTrialComponents",
+                "sagemaker:ListTrials",
+                "sagemaker:ListUserProfiles",
+                "sagemaker:ListWorkforces",
+                "sagemaker:ListWorkteams",
+                "scheduler:ListScheduleGroups",
+                "scheduler:ListSchedules",
+                "schemas:ListDiscoverers",
+                "secretsmanager:ListSecrets",
+                "servicecatalog:ListApplications",
+                "servicecatalog:ListAttributeGroups",
+                "servicediscovery:ListServices",
+                "ses:ListConfigurationSets",
+                "ses:ListContactLists",
+                "ses:ListDedicatedIpPools",
+                "ses:ListEmailIdentities",
+                "shield:ListProtectionGroups",
+                "shield:ListProtections",
+                "signer:ListSigningProfiles",
+                "sns:ListTopics",
+                "sqs:ListQueues",
+                "ssm-incidents:ListResponsePlans",
+                "ssm:DescribeAutomationExecutions",
+                "ssm:DescribeInstanceInformation",
+                "ssm:DescribeMaintenanceWindowTargets",
+                "ssm:DescribeMaintenanceWindowTasks",
+                "ssm:DescribeMaintenanceWindows",
+                "ssm:DescribeParameters",
+                "ssm:DescribePatchBaselines",
+                "ssm:DescribeSessions",
+                "ssm:ListAssociations",
+                "ssm:ListDocuments",
+                "ssm:ListInventoryEntries",
+                "ssm:ListResourceDataSync",
+                "states:ListActivities",
+                "states:ListStateMachines",
+                "storagegateway:ListGateways",
+                "synthetics:DescribeCanaries",
+                "synthetics:ListGroups",
+                "timestream:ListDatabases",
+                "timestream:ListScheduledQueries",
+                "transfer:ListAgreements",
+                "transfer:ListCertificates",
+                "transfer:ListConnectors",
+                "transfer:ListProfiles",
+                "transfer:ListServers",
+                "transfer:ListUsers",
+                "transfer:ListWorkflows",
+                "wafv2:ListWebACLs",
+                "wisdom:ListAssistants",
+                "wisdom:listAssistantAssociations",
+                "wisdom:listKnowledgeBases",
+                "workspaces:DescribeConnectionAliases",
+                "workspaces:DescribeWorkspaces",
+                "xray:GetGroups"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-10-25T20:35:29.000Z",
-    "lastUpdatedDate": "2025-06-23T10:07:07.000Z"
+    "lastUpdatedDate": "2025-07-23T15:22:07.000Z"
   },
   "AWSFaultInjectionSimulatorSSMAccess": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSFaultInjectionSimulatorSSMAccess",
@@ -688713,8 +689880,8 @@
   },
   "AmazonDataZoneFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonDataZoneFullAccess",
-    "latestVersionId": "v6",
-    "versionsCount": 6,
+    "latestVersionId": "v7",
+    "versionsCount": 7,
     "versions": {
       "v1": {
         "createdDate": "2023-09-22T20:06:52.000Z",
@@ -690027,10 +691194,396 @@
             }
           ]
         }
+      },
+      "v7": {
+        "createdDate": "2023-09-22T20:06:52.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonDataZoneStatement",
+              "Effect": "Allow",
+              "Action": [
+                "datazone:*"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "ReadOnlyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey",
+                "kms:ListAliases",
+                "iam:ListRoles",
+                "sso:DescribeRegisteredRegions",
+                "s3:ListAllMyBuckets",
+                "redshift:DescribeClusters",
+                "redshift-serverless:ListWorkgroups",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "secretsmanager:ListSecrets",
+                "iam:ListUsers",
+                "glue:GetDatabases",
+                "codeconnections:ListConnections",
+                "codeconnections:ListTagsForResource",
+                "codewhisperer:ListProfiles",
+                "bedrock:ListInferenceProfiles",
+                "bedrock:ListFoundationModels",
+                "bedrock:ListTagsForResource",
+                "aoss:ListSecurityPolicies"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "BucketReadOnlyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "arn:aws:s3:::*"
+            },
+            {
+              "Sid": "CreateBucketStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-datazone*",
+                "arn:aws:s3:::amazon-sagemaker*"
+              ]
+            },
+            {
+              "Sid": "ConfigureBucketStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutBucketCORS",
+                "s3:PutBucketPolicy",
+                "s3:PutBucketVersioning"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-sagemaker*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RamCreateResourceStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ram:CreateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "ram:RequestedResourceType": "datazone:Domain"
+                }
+              }
+            },
+            {
+              "Sid": "RamResourceStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ram:DeleteResourceShare",
+                "ram:AssociateResourceShare",
+                "ram:DisassociateResourceShare",
+                "ram:RejectResourceShareInvitation"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:ResourceShareName": [
+                    "DataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "RamResourceReadOnlyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ram:GetResourceShares",
+                "ram:GetResourceShareInvitations",
+                "ram:GetResourceShareAssociations",
+                "ram:ListResourceSharePermissions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RamAssociateResourceSharePermissionStatement",
+              "Effect": "Allow",
+              "Action": "ram:AssociateResourceSharePermission",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ram:PermissionArn": [
+                    "arn:aws:ram::aws:permission/AWSRAMDefaultPermissionAmazonDataZoneDomain",
+                    "arn:aws:ram::aws:permission/AWSRAMPermissionAmazonDataZoneDomainFullAccessWithPortalAccess",
+                    "arn:aws:ram::aws:permission/AWSRAMPermissionsAmazonDatazoneDomainExtendedServiceAccess",
+                    "arn:aws:ram::aws:permission/AWSRAMPermissionsAmazonDatazoneDomainExtendedServiceWithPortalAccess"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMPassRoleStatement",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonSageMaker*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:passedToService": "datazone.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IAMGetPolicyStatement",
+              "Effect": "Allow",
+              "Action": "iam:GetPolicy",
+              "Resource": [
+                "arn:aws:iam::*:policy/service-role/AmazonDataZoneRedshiftAccessPolicy*"
+              ]
+            },
+            {
+              "Sid": "DataZoneTagOnCreateDomainProjectTags",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:AmazonDataZone-*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonDataZoneDomain",
+                    "AmazonDataZoneProject"
+                  ]
+                },
+                "StringLike": {
+                  "aws:RequestTag/AmazonDataZoneDomain": "dzd*",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "dzd*"
+                }
+              }
+            },
+            {
+              "Sid": "DataZoneTagOnCreate",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:AmazonDataZone-*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonDataZoneDomain"
+                  ]
+                },
+                "StringLike": {
+                  "aws:RequestTag/AmazonDataZoneDomain": "dzd*",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "dzd*"
+                }
+              }
+            },
+            {
+              "Sid": "CreateSecretStatement",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:AmazonDataZone-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AmazonDataZoneDomain": "dzd*"
+                }
+              }
+            },
+            {
+              "Sid": "ConnectionStatement",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:GetConnection"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*"
+              ]
+            },
+            {
+              "Sid": "TagCodeConnectionsStatement",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*"
+              ],
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "for-use-with-all-datazone-projects"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:RequestTag/for-use-with-all-datazone-projects": "true"
+                }
+              }
+            },
+            {
+              "Sid": "UntagCodeConnectionsStatement",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:UntagResource"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*"
+              ],
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": "for-use-with-all-datazone-projects"
+                }
+              }
+            },
+            {
+              "Sid": "SSMParameterStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter",
+                "ssm:GetParametersByPath",
+                "ssm:PutParameter",
+                "ssm:DeleteParameter"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:parameter/amazon/datazone/q*",
+                "arn:aws:ssm:*:*:parameter/amazon/datazone/genAI*",
+                "arn:aws:ssm:*:*:parameter/amazon/datazone/profiles*"
+              ]
+            },
+            {
+              "Sid": "UseKMSKeyPermissionsStatement",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/EnableKeyForAmazonDataZone": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/EnableKeyForAmazonDataZone": "false"
+                },
+                "StringLike": {
+                  "kms:ViaService": "ssm.*.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SecurityPolicyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "aoss:GetSecurityPolicy",
+                "aoss:CreateSecurityPolicy"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aoss:collection": "genai-studio-*"
+                }
+              }
+            },
+            {
+              "Sid": "GetFoundationModelStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetFoundationModel",
+                "bedrock:GetFoundationModelAvailability"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*::foundation-model/*"
+              ]
+            },
+            {
+              "Sid": "GetInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:inference-profile/*",
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ]
+            },
+            {
+              "Sid": "ApplicationInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:CreateInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "true",
+                  "aws:RequestTag/AmazonDataZoneDomain": "false"
+                }
+              }
+            },
+            {
+              "Sid": "TagApplicationInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "true",
+                  "aws:RequestTag/AmazonDataZoneProject": "true",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "false",
+                  "aws:RequestTag/AmazonDataZoneDomain": "false"
+                }
+              }
+            },
+            {
+              "Sid": "DeleteApplicationInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:DeleteInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "true",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "false"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-09-22T20:06:52.000Z",
-    "lastUpdatedDate": "2025-05-22T18:07:07.000Z"
+    "lastUpdatedDate": "2025-07-23T19:22:08.000Z"
   },
   "AmazonDataZoneRedshiftManageAccessRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonDataZoneRedshiftManageAccessRolePolicy",
@@ -836920,8 +838473,8 @@
   },
   "SageMakerStudioFullAccess": {
     "arn": "arn:aws:iam::aws:policy/SageMakerStudioFullAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2024-11-28T00:06:07.000Z",
@@ -838452,10 +840005,446 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2024-11-28T00:06:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonDataZoneStatement",
+              "Effect": "Allow",
+              "Action": [
+                "datazone:*"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "ReadOnlyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey",
+                "kms:ListAliases",
+                "iam:ListRoles",
+                "iam:ListPolicies",
+                "sso:DescribeRegisteredRegions",
+                "s3:ListAllMyBuckets",
+                "redshift:DescribeClusters",
+                "redshift-serverless:ListWorkgroups",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "secretsmanager:ListSecrets",
+                "iam:ListUsers",
+                "glue:GetDatabases",
+                "codeconnections:ListConnections",
+                "codeconnections:ListTagsForResource",
+                "codewhisperer:ListProfiles",
+                "bedrock:ListInferenceProfiles",
+                "bedrock:ListFoundationModels",
+                "bedrock:ListTagsForResource",
+                "aoss:ListSecurityPolicies",
+                "quicksight:DescribeAccountSubscription",
+                "cloudformation:ValidateTemplate"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "BucketReadOnlyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation",
+                "s3:ListBucketVersions"
+              ],
+              "Resource": "arn:aws:s3:::*"
+            },
+            {
+              "Sid": "ReadManagedBlueprintTemplatesStatement",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": [
+                "arn:aws:s3:::default-env-blueprint-*/*",
+                "arn:aws:s3:*:*:accesspoint/env-blueprint-accesspoint*"
+              ],
+              "Condition": {
+                "ArnLike": {
+                  "s3:DataAccessPointArn": "arn:aws:s3:*:*:accesspoint/env-blueprint-accesspoint"
+                },
+                "StringNotEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CreateBucketStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-datazone*",
+                "arn:aws:s3:::amazon-sagemaker*"
+              ]
+            },
+            {
+              "Sid": "ConfigureBucketStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutBucketCORS",
+                "s3:PutBucketPolicy",
+                "s3:PutBucketVersioning"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-sagemaker*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "PutObjectStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutObject",
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-sagemaker*/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RamCreateResourceStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ram:CreateResourceShare"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "ram:RequestedResourceType": "datazone:Domain"
+                }
+              }
+            },
+            {
+              "Sid": "RamResourceStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ram:DeleteResourceShare",
+                "ram:AssociateResourceShare",
+                "ram:DisassociateResourceShare",
+                "ram:RejectResourceShareInvitation"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "ram:ResourceShareName": [
+                    "DataZone*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "RamResourceReadOnlyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ram:GetResourceShares",
+                "ram:GetResourceShareInvitations",
+                "ram:GetResourceShareAssociations",
+                "ram:ListResourceSharePermissions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RamAssociateResourceSharePermissionStatement",
+              "Effect": "Allow",
+              "Action": "ram:AssociateResourceSharePermission",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ram:PermissionArn": [
+                    "arn:aws:ram::aws:permission/AWSRAMDefaultPermissionAmazonDataZoneDomain",
+                    "arn:aws:ram::aws:permission/AWSRAMPermissionAmazonDataZoneDomainFullAccessWithPortalAccess",
+                    "arn:aws:ram::aws:permission/AWSRAMPermissionsAmazonDatazoneDomainExtendedServiceAccess",
+                    "arn:aws:ram::aws:permission/AWSRAMPermissionsAmazonDatazoneDomainExtendedServiceWithPortalAccess"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IAMPassRoleStatement",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonDataZone*",
+                "arn:aws:iam::*:role/service-role/AmazonSageMaker*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:passedToService": "datazone.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "IAMGetPolicyStatement",
+              "Effect": "Allow",
+              "Action": "iam:GetPolicy",
+              "Resource": [
+                "arn:aws:iam::*:policy/service-role/AmazonDataZoneRedshiftAccessPolicy*"
+              ]
+            },
+            {
+              "Sid": "DataZoneTagOnCreateDomainProjectTags",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:AmazonDataZone-*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonDataZoneDomain",
+                    "AmazonDataZoneProject"
+                  ]
+                },
+                "StringLike": {
+                  "aws:RequestTag/AmazonDataZoneDomain": "dzd*",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "dzd*"
+                }
+              }
+            },
+            {
+              "Sid": "DataZoneTagOnCreate",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:TagResource"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:AmazonDataZone-*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonDataZoneDomain"
+                  ]
+                },
+                "StringLike": {
+                  "aws:RequestTag/AmazonDataZoneDomain": "dzd*",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "dzd*"
+                }
+              }
+            },
+            {
+              "Sid": "CreateSecretStatement",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:AmazonDataZone-*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/AmazonDataZoneDomain": "dzd*"
+                }
+              }
+            },
+            {
+              "Sid": "ConnectionStatement",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:GetConnection"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*"
+              ]
+            },
+            {
+              "Sid": "TagCodeConnectionsStatement",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:host/*"
+              ],
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "for-use-with-all-datazone-projects"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:RequestTag/for-use-with-all-datazone-projects": "true"
+                }
+              }
+            },
+            {
+              "Sid": "UntagCodeConnectionsStatement",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:UntagResource"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:host/*"
+              ],
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": "for-use-with-all-datazone-projects"
+                }
+              }
+            },
+            {
+              "Sid": "SSMParameterStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter",
+                "ssm:GetParametersByPath",
+                "ssm:PutParameter",
+                "ssm:DeleteParameter"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:parameter/amazon/datazone/q*",
+                "arn:aws:ssm:*:*:parameter/amazon/datazone/genAI*",
+                "arn:aws:ssm:*:*:parameter/amazon/datazone/profiles*"
+              ]
+            },
+            {
+              "Sid": "UseKMSKeyPermissionsStatement",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/EnableKeyForAmazonDataZone": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/EnableKeyForAmazonDataZone": "false"
+                },
+                "StringLike": {
+                  "kms:ViaService": "ssm.*.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SecurityPolicyStatement",
+              "Effect": "Allow",
+              "Action": [
+                "aoss:GetSecurityPolicy",
+                "aoss:CreateSecurityPolicy"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aoss:collection": "bedrock-ide-*"
+                }
+              }
+            },
+            {
+              "Sid": "GetFoundationModelStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetFoundationModel",
+                "bedrock:GetFoundationModelAvailability"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*::foundation-model/*"
+              ]
+            },
+            {
+              "Sid": "GetInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:inference-profile/*",
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ]
+            },
+            {
+              "Sid": "ApplicationInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:CreateInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AmazonDataZoneProject": "true",
+                  "aws:RequestTag/AmazonDataZoneDomain": "false"
+                }
+              }
+            },
+            {
+              "Sid": "TagApplicationInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "true",
+                  "aws:RequestTag/AmazonDataZoneProject": "true",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "false",
+                  "aws:RequestTag/AmazonDataZoneDomain": "false"
+                }
+              }
+            },
+            {
+              "Sid": "DeleteApplicationInferenceProfileStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:DeleteInferenceProfile"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:application-inference-profile/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "true",
+                  "aws:ResourceTag/AmazonDataZoneDomain": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ModelAccessUseCaseStatement",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetUseCaseForModelAccess",
+                "bedrock:PutUseCaseForModelAccess"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-28T00:06:07.000Z",
-    "lastUpdatedDate": "2025-06-06T19:07:07.000Z"
+    "lastUpdatedDate": "2025-07-23T19:22:06.000Z"
   },
   "DeclarativePoliciesEC2Report": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/DeclarativePoliciesEC2Report",
