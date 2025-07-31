@@ -862570,5 +862570,29 @@
     },
     "createdDate": "2025-07-17T16:37:07.000Z",
     "lastUpdatedDate": "2025-07-25T20:22:06.000Z"
+  },
+  "BudgetsServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/BudgetsServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-07-30T21:07:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "billing:GetBillingViewData"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-07-30T21:07:06.000Z",
+    "lastUpdatedDate": "2025-07-30T21:07:06.000Z"
   }
 }
