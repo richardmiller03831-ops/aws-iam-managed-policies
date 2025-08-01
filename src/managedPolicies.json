@@ -676952,8 +676952,8 @@
   },
   "Ec2InstanceConnectEndpoint": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/Ec2InstanceConnectEndpoint",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-01-24T20:19:21.000Z",
@@ -677040,10 +677040,122 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-01-24T20:19:21.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeAvailabilityZones"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": "arn:aws:ec2:*:*:subnet/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "InstanceConnectEndpointId"
+                  ]
+                },
+                "StringLike": {
+                  "aws:RequestTag/InstanceConnectEndpointId": [
+                    "eice-*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyNetworkInterfaceAttribute"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/InstanceConnectEndpointId": [
+                    "eice-*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateNetworkInterface"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "InstanceConnectEndpointId"
+                  ]
+                },
+                "StringLike": {
+                  "aws:RequestTag/InstanceConnectEndpointId": [
+                    "eice-*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssignIpv6Addresses",
+                "ec2:UnassignIpv6Addresses"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/InstanceConnectEndpointId": [
+                    "eice-*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "ec2:ModifyNetworkInterfaceAttribute",
+              "Resource": "arn:aws:ec2:*:*:security-group/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteNetworkInterface"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/InstanceConnectEndpointId": [
+                    "eice-*"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-01-24T20:19:21.000Z",
-    "lastUpdatedDate": "2023-01-24T20:19:21.000Z"
+    "lastUpdatedDate": "2025-07-31T17:49:06.000Z"
   },
   "AmazonCognitoUnauthenticatedIdentities": {
     "arn": "arn:aws:iam::aws:policy/AmazonCognitoUnauthenticatedIdentities",
