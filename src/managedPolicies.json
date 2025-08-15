@@ -866129,8 +866129,8 @@
   },
   "AmazonEVSServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonEVSServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2025-05-16T23:37:06.000Z",
@@ -866328,10 +866328,178 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2025-05-16T23:37:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DescribeNetworkStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeNetworkInterfaces"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateEniInSubnetStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "ManageSubnetStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteSubnet"
+              ],
+              "Resource": "arn:aws:ec2:*:*:subnet/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonEVSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "CreateEniWithTagStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AmazonEVSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "TagOnCreateNetworkInterface",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AmazonEVSManaged": "false"
+                },
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateNetworkInterface"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManageEniStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:DeleteNetworkInterface",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:AssignIpv6Addresses"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonEVSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ManageInstanceStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:TerminateInstances",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:DescribeInstanceAttribute"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonEVSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "DescribeInstanceAndVolumeStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeVolumes"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ManageVolumeStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteVolume",
+                "ec2:DetachVolume"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:volume/*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonEVSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ManageSecretStatement",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:DeleteSecret"
+              ],
+              "Resource": [
+                "arn:aws:secretsmanager:*:*:secret:*"
+              ],
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonEVSManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "UpdateSecurityGroupStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyNetworkInterfaceAttribute"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*"
+            },
+            {
+              "Sid": "CloudWatchPutMetricDataStatement",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/Usage",
+                    "AWS/EVS"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2025-05-16T23:37:06.000Z",
-    "lastUpdatedDate": "2025-08-05T18:34:07.000Z"
+    "lastUpdatedDate": "2025-08-14T16:04:06.000Z"
   },
   "AWSPrivateCAConnectorForKubernetesPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSPrivateCAConnectorForKubernetesPolicy",
@@ -869812,5 +869980,156 @@
     },
     "createdDate": "2025-08-11T17:19:07.000Z",
     "lastUpdatedDate": "2025-08-11T17:19:07.000Z"
+  },
+  "AWSManagementConsoleBasicUserAccess": {
+    "arn": "arn:aws:iam::aws:policy/AWSManagementConsoleBasicUserAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-08-14T20:34:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "uxc:GetAccountColor",
+                "ec2:DescribeRegions",
+                "notifications:GetFeatureOptInStatus",
+                "notifications:ListManagedNotificationEvents",
+                "notifications:ListNotificationConfigurations",
+                "notifications:ListNotificationEvents",
+                "notifications:ListNotificationHubs",
+                "notifications:GetManagedNotificationChildEvent",
+                "notifications:GetManagedNotificationEvent",
+                "notifications:GetNotificationEvent",
+                "notifications:ListManagedNotificationChildEvents",
+                "cloudshell:CreateEnvironment",
+                "cloudshell:CreateSession",
+                "cloudshell:GetEnvironmentStatus",
+                "cloudshell:StartEnvironment",
+                "cloudshell:DeleteEnvironment",
+                "cloudshell:PutCredentials",
+                "cloudshell:StopEnvironment",
+                "cloudshell:ApproveCommand",
+                "q:StartConversation",
+                "q:SendMessage",
+                "q:ListConversations",
+                "q:GetConversation",
+                "q:PassRequest",
+                "resource-explorer-2:ListIndexes",
+                "resource-explorer-2:Search"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-08-14T20:34:08.000Z",
+    "lastUpdatedDate": "2025-08-14T20:34:08.000Z"
+  },
+  "AWSManagementConsoleAdministratorAccess": {
+    "arn": "arn:aws:iam::aws:policy/job-function/AWSManagementConsoleAdministratorAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-08-14T21:19:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "uxc:GetAccountColor",
+                "uxc:PutAccountColor",
+                "uxc:DeleteAccountColor",
+                "ec2:DescribeRegions",
+                "notifications:GetFeatureOptInStatus",
+                "notifications:AssociateChannel",
+                "notifications:AssociateManagedNotificationAccountContact",
+                "notifications:AssociateManagedNotificationAdditionalChannel",
+                "notifications:CreateEventRule",
+                "notifications:CreateNotificationConfiguration",
+                "notifications:DeleteEventRule",
+                "notifications:DeleteNotificationConfiguration",
+                "notifications:DeregisterNotificationHub",
+                "notifications:DisableNotificationsAccessForOrganization",
+                "notifications:DisassociateChannel",
+                "notifications:DisassociateManagedNotificationAccountContact",
+                "notifications:DisassociateManagedNotificationAdditionalChannel",
+                "notifications:EnableNotificationsAccessForOrganization",
+                "notifications:GetEventRule",
+                "notifications:GetManagedNotificationChildEvent",
+                "notifications:GetManagedNotificationConfiguration",
+                "notifications:GetManagedNotificationEvent",
+                "notifications:GetNotificationConfiguration",
+                "notifications:GetNotificationEvent",
+                "notifications:GetNotificationsAccessForOrganization",
+                "notifications:ListChannels",
+                "notifications:ListEventRules",
+                "notifications:ListManagedNotificationChannelAssociations",
+                "notifications:ListManagedNotificationChildEvents",
+                "notifications:ListManagedNotificationConfigurations",
+                "notifications:ListManagedNotificationEvents",
+                "notifications:ListNotificationConfigurations",
+                "notifications:ListNotificationEvents",
+                "notifications:ListNotificationHubs",
+                "notifications:ListTagsForResource",
+                "notifications:RegisterNotificationHub",
+                "notifications:TagResource",
+                "notifications:UntagResource",
+                "notifications:UpdateEventRule",
+                "notifications:UpdateNotificationConfiguration",
+                "cloudshell:CreateEnvironment",
+                "cloudshell:CreateSession",
+                "cloudshell:GetEnvironmentStatus",
+                "cloudshell:DeleteEnvironment",
+                "cloudshell:GetFileDownloadUrls",
+                "cloudshell:GetFileUploadUrls",
+                "cloudshell:DescribeEnvironments",
+                "cloudshell:PutCredentials",
+                "cloudshell:StartEnvironment",
+                "cloudshell:StopEnvironment",
+                "cloudshell:ApproveCommand",
+                "q:StartConversation",
+                "q:SendMessage",
+                "q:ListConversations",
+                "q:GetConversation",
+                "q:PassRequest",
+                "resource-explorer-2:AssociateDefaultView",
+                "resource-explorer-2:BatchGetView",
+                "resource-explorer-2:CreateIndex",
+                "resource-explorer-2:CreateView",
+                "resource-explorer-2:DeleteIndex",
+                "resource-explorer-2:DeleteView",
+                "resource-explorer-2:DisassociateDefaultView",
+                "resource-explorer-2:GetAccountLevelServiceConfiguration",
+                "resource-explorer-2:GetDefaultView",
+                "resource-explorer-2:GetIndex",
+                "resource-explorer-2:GetManagedView",
+                "resource-explorer-2:GetView",
+                "resource-explorer-2:ListIndexes",
+                "resource-explorer-2:ListIndexesForMembers",
+                "resource-explorer-2:ListManagedViews",
+                "resource-explorer-2:ListSupportedResourceTypes",
+                "resource-explorer-2:ListTagsForResource",
+                "resource-explorer-2:ListViews",
+                "resource-explorer-2:Search",
+                "resource-explorer-2:TagResource",
+                "resource-explorer-2:UntagResource",
+                "resource-explorer-2:UpdateIndexType",
+                "resource-explorer-2:UpdateView"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-08-14T21:19:07.000Z",
+    "lastUpdatedDate": "2025-08-14T21:19:07.000Z"
   }
 }
