@@ -871577,5 +871577,33 @@
     },
     "createdDate": "2025-08-18T22:49:07.000Z",
     "lastUpdatedDate": "2025-08-18T22:49:07.000Z"
+  },
+  "AmazonSageMakerHyperPodTrainingOperatorAccess": {
+    "arn": "arn:aws:iam::aws:policy/AmazonSageMakerHyperPodTrainingOperatorAccess",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-08-19T17:04:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowDescribeClusterNodeOnHyperPodClusters",
+              "Effect": "Allow",
+              "Action": "sagemaker:DescribeClusterNode",
+              "Resource": "arn:aws:sagemaker:*:*:cluster/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SageMaker": "true"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-08-19T17:04:07.000Z",
+    "lastUpdatedDate": "2025-08-19T17:04:07.000Z"
   }
 }
