@@ -861412,8 +861412,8 @@
   },
   "AmazonAuroraDSQLConsoleFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonAuroraDSQLConsoleFullAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2024-12-03T15:36:07.000Z",
@@ -861597,15 +861597,98 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2024-12-03T15:36:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DsqlAllPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "dsql:CreateCluster",
+                "dsql:GetCluster",
+                "dsql:UpdateCluster",
+                "dsql:DeleteCluster",
+                "dsql:ListClusters",
+                "dsql:TagResource",
+                "dsql:UntagResource",
+                "dsql:ListTagsForResource",
+                "dsql:DbConnectAdmin",
+                "dsql:DbConnect",
+                "dsql:PutMultiRegionProperties",
+                "dsql:PutWitnessRegion",
+                "dsql:AddPeerCluster",
+                "dsql:RemovePeerCluster",
+                "dsql:GetVpcEndpointServiceName",
+                "dsql:StartBackupJob",
+                "dsql:GetBackupJob",
+                "dsql:StopBackupJob",
+                "dsql:StartRestoreJob",
+                "dsql:GetRestoreJob",
+                "dsql:StopRestoreJob",
+                "dsql:InjectError"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DsqlConsolePermissions",
+              "Effect": "Allow",
+              "Action": [
+                "tag:GetTagKeys",
+                "tag:GetTagValues",
+                "cloudwatch:GetMetricData",
+                "ec2:DescribeVpcEndpoints",
+                "kms:ListAliases",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "KMSCryptographicPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:Encrypt",
+                "kms:GenerateDataKey",
+                "kms:ReEncryptTo",
+                "kms:ReEncryptFrom"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "dsql.*.amazonaws.com"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "kms:EncryptionContextKeys": "aws:dsql:ClusterId"
+                }
+              }
+            },
+            {
+              "Sid": "CreateDsqlServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "dsql.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-12-03T15:36:07.000Z",
-    "lastUpdatedDate": "2025-05-21T21:22:07.000Z"
+    "lastUpdatedDate": "2025-08-22T19:19:07.000Z"
   },
   "AmazonAuroraDSQLFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonAuroraDSQLFullAccess",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2024-12-03T15:36:07.000Z",
@@ -861795,10 +861878,103 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2024-12-03T15:36:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DsqlAllPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "dsql:CreateCluster",
+                "dsql:GetCluster",
+                "dsql:UpdateCluster",
+                "dsql:DeleteCluster",
+                "dsql:ListClusters",
+                "dsql:TagResource",
+                "dsql:UntagResource",
+                "dsql:ListTagsForResource",
+                "dsql:DbConnectAdmin",
+                "dsql:DbConnect",
+                "dsql:PutMultiRegionProperties",
+                "dsql:PutWitnessRegion",
+                "dsql:AddPeerCluster",
+                "dsql:RemovePeerCluster",
+                "dsql:GetVpcEndpointServiceName",
+                "dsql:StartBackupJob",
+                "dsql:GetBackupJob",
+                "dsql:StopBackupJob",
+                "dsql:StartRestoreJob",
+                "dsql:GetRestoreJob",
+                "dsql:StopRestoreJob",
+                "dsql:InjectError"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RelatedServicesPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateDsqlServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "dsql.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "KMSDescribePermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "dsql.*.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "KMSCryptographicPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:Encrypt",
+                "kms:GenerateDataKey",
+                "kms:ReEncryptTo",
+                "kms:ReEncryptFrom"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": [
+                    "dsql.*.amazonaws.com"
+                  ]
+                },
+                "ForAnyValue:StringEquals": {
+                  "kms:EncryptionContextKeys": "aws:dsql:ClusterId"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-12-03T15:36:07.000Z",
-    "lastUpdatedDate": "2025-05-21T21:22:07.000Z"
+    "lastUpdatedDate": "2025-08-22T19:04:07.000Z"
   },
   "AmazonSageMakerTrainingPlanCreateAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerTrainingPlanCreateAccess",
