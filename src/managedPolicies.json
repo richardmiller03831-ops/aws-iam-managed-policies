@@ -675031,8 +675031,8 @@
   },
   "AmazonOpenSearchIngestionServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonOpenSearchIngestionServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-11-18T16:49:50.000Z",
@@ -675110,10 +675110,88 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-11-18T16:49:50.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeVpcEndpoints"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:route-table/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": "ec2:CreateVpcEndpoint",
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc-endpoint/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/OSISManaged": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyVpcEndpoint",
+                "ec2:DeleteVpcEndpoints"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc-endpoint/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/OSISManaged": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateVpcEndpoint"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "cloudwatch:PutMetricData",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": "AWS/OSIS"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-11-18T16:49:50.000Z",
-    "lastUpdatedDate": "2022-11-18T16:49:50.000Z"
+    "lastUpdatedDate": "2025-08-28T18:19:07.000Z"
   },
   "AWSReachabilityAnalyzerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSReachabilityAnalyzerServiceRolePolicy",
@@ -877388,5 +877466,236 @@
     },
     "createdDate": "2025-08-26T19:19:07.000Z",
     "lastUpdatedDate": "2025-08-26T19:19:07.000Z"
+  },
+  "AWSTransformApplicationDeploymentPolicy": {
+    "arn": "arn:aws:iam::aws:policy/service-role/AWSTransformApplicationDeploymentPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-08-28T06:34:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStacks",
+                "cloudformation:DescribeStackEvents"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/AWSTransform-Deploy-Infra-stack*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/CreatedBy": "AWSTransform",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": "arn:aws:cloudformation:*:*:stack/AWSTransform-Deploy-Infra-stack*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:UpdateStack"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/CreatedBy": "AWSTransform",
+                  "aws:ResourceTag/CreatedBy": "AWSTransform",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": "arn:aws:cloudformation:*:*:stack/AWSTransform-Deploy-Infra-stack*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Deny",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "ForAnyValue:StringNotEquals": {
+                  "aws:TagKeys": [
+                    "CreatedBy",
+                    "ApplicationName",
+                    "TransformationType",
+                    "aws:cloudformation:stack-name",
+                    "aws:cloudformation:logical-id",
+                    "aws:cloudformation:stack-id"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "cloudformation.amazonaws.com"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": "arn:aws:ec2:*:*:instance/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "cloudformation.amazonaws.com"
+                }
+              },
+              "Resource": [
+                "arn:aws:ec2:*::image/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "cloudformation.amazonaws.com"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "cloudformation.amazonaws.com"
+                },
+                "StringEquals": {
+                  "aws:ResourceTag/CreatedFor": "AWSTransform",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:GetInstanceProfile"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/CreatedFor": "AWSTransform",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": [
+                "arn:aws:iam::*:role/AWSTransform-Deploy-EC2-Instance-Role",
+                "arn:aws:iam::*:instance-profile/AWSTransform-Deploy-EC2-Instance-Profile"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "ec2.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": [
+                "arn:aws:iam::*:role/AWSTransform-Deploy-EC2-Instance-Role"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameters"
+              ],
+              "Resource": "arn:aws:ssm:*::parameter/aws/service/ami-amazon-linux-latest*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DeleteStack"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/CreatedBy": "AWSTransform",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              },
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/AWSTransform-Deploy-Infra-stack*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:TerminateInstances",
+                "ec2:StopInstances",
+                "ec2:StartInstances",
+                "ec2:ModifyInstanceAttribute"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/CreatedBy": "AWSTransform",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "cloudformation.amazonaws.com"
+                }
+              },
+              "Resource": "arn:aws:ec2:*:*:instance/*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-08-28T06:34:07.000Z",
+    "lastUpdatedDate": "2025-08-28T06:34:07.000Z"
   }
 }
