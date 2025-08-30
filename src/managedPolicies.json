@@ -870218,8 +870218,8 @@
   },
   "AWSServiceRoleForAWSTransform": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForAWSTransform",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2025-05-15T13:37:07.000Z",
@@ -870243,10 +870243,45 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2025-05-15T13:37:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PublishCloudWatchMetrics",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/Transform"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "UserManagementPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "sso:DescribeApplication",
+                "sso:GetApplicationAssignmentConfiguration",
+                "sso:ListApplicationAssignmentsForPrincipal"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2025-05-15T13:37:07.000Z",
-    "lastUpdatedDate": "2025-05-15T13:37:07.000Z"
+    "lastUpdatedDate": "2025-08-29T17:49:08.000Z"
   },
   "CloudTrailEventContext": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudTrailEventContext",
