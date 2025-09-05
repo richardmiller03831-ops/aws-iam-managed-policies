@@ -478422,8 +478422,8 @@
   },
   "AmazonTimestreamConsoleFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonTimestreamConsoleFullAccess",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2020-09-30T21:47:18.000Z",
@@ -478759,10 +478759,125 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2020-09-30T21:47:18.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "timestream:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "kms:DescribeKey",
+                "kms:ListKeys",
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": [
+                "arn:aws:kms:*:*:key/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "kms:EncryptionContextKeys": "aws:timestream:database-name"
+                },
+                "Bool": {
+                  "kms:GrantIsForAWSResource": true
+                },
+                "StringLike": {
+                  "kms:ViaService": "timestream.*.amazonaws.com"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dbqms:CreateFavoriteQuery",
+                "dbqms:DescribeFavoriteQueries",
+                "dbqms:UpdateFavoriteQuery",
+                "dbqms:DeleteFavoriteQueries",
+                "dbqms:GetQueryString",
+                "dbqms:CreateQueryHistory",
+                "dbqms:DescribeQueryHistory",
+                "dbqms:UpdateQueryHistory",
+                "dbqms:DeleteQueryHistory"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "sns:ListTopics",
+                "iam:ListRoles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "pricing:GetProducts"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSMarketplaceViewSubscriptions",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ViewSubscriptions"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AWSMarketplaceAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:SearchAgreements",
+                "aws-marketplace:AcceptAgreementRequest",
+                "aws-marketplace:CreateAgreementRequest",
+                "aws-marketplace:ListEntitlementDetails",
+                "aws-marketplace:DescribeAgreement",
+                "aws-marketplace:Subscribe"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws-marketplace:ProductId": [
+                    "prod-xcc5llpq4vlbc",
+                    "prod-5jijo74ujy36m"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-09-30T21:47:18.000Z",
-    "lastUpdatedDate": "2025-06-17T13:37:06.000Z"
+    "lastUpdatedDate": "2025-09-04T15:04:08.000Z"
   },
   "AWSServiceRoleForCloudWatchAlarmsActionSSMServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForCloudWatchAlarmsActionSSMServiceRolePolicy",
@@ -869551,8 +869666,8 @@
   },
   "SageMakerStudioQueryExecutionRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioQueryExecutionRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2025-01-31T19:52:07.000Z",
@@ -869628,10 +869743,85 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2025-01-31T19:52:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GlueGetConnectionOnCatalog",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetConnection"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog"
+              ]
+            },
+            {
+              "Sid": "GlueGetConnectionsForProject",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetConnection",
+                "glue:GetConnections",
+                "glue:GetTags"
+              ],
+              "Resource": "arn:aws:glue:*:*:connection/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "false"
+                }
+              }
+            },
+            {
+              "Sid": "S3GetObjectForAthenaSpillBucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*/dzd*/*/dev/sys/athena/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalTag/SageMakerStudioQueryExecutionRole": "true"
+                }
+              }
+            },
+            {
+              "Sid": "S3ListBucketOwnershipCheckForAthenaSpillBucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amazon-sagemaker-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalTag/SageMakerStudioQueryExecutionRole": "true"
+                }
+              }
+            },
+            {
+              "Sid": "InvokeFunctionPermissionsForAthenaCatalogLambda",
+              "Effect": "Allow",
+              "Action": "lambda:InvokeFunction",
+              "Resource": "arn:aws:lambda:*:*:function:*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalTag/SageMakerStudioQueryExecutionRole": "true",
+                  "aws:ResourceTag/federated_athena_datacatalog": "true"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2025-01-31T19:52:07.000Z",
-    "lastUpdatedDate": "2025-01-31T19:52:07.000Z"
+    "lastUpdatedDate": "2025-09-04T17:49:08.000Z"
   },
   "SageMakerStudioEMRServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioEMRServiceRolePolicy",
