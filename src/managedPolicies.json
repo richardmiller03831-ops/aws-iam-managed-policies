@@ -321474,8 +321474,8 @@
   },
   "AWSSSOReadOnly": {
     "arn": "arn:aws:iam::aws:policy/AWSSSOReadOnly",
-    "latestVersionId": "v9",
-    "versionsCount": 9,
+    "latestVersionId": "v10",
+    "versionsCount": 10,
     "versions": {
       "v1": {
         "createdDate": "2018-06-27T20:24:34.000Z",
@@ -321833,15 +321833,72 @@
             }
           ]
         }
+      },
+      "v10": {
+        "createdDate": "2018-06-27T20:24:34.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSSSOReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "ds:DescribeDirectories",
+                "ds:DescribeTrusts",
+                "iam:ListPolicies",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeAccount",
+                "organizations:ListParents",
+                "organizations:ListChildren",
+                "organizations:ListAccounts",
+                "organizations:ListRoots",
+                "organizations:ListAccountsForParent",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListDelegatedAdministrators",
+                "sso:Describe*",
+                "sso:Get*",
+                "sso:List*",
+                "sso:Search*",
+                "sso-directory:DescribeDirectory",
+                "access-analyzer:ValidatePolicy",
+                "signin:ListTrustedIdentityPropagationApplicationsForConsole"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowKMSKeyUseViaAWSIAMIdentityCenterService",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "sso.*.amazonaws.com",
+                  "kms:EncryptionContext:aws:sso:instance-arn": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowKMSKeyDiscovery",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListAliases",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-06-27T20:24:34.000Z",
-    "lastUpdatedDate": "2024-04-26T00:44:59.000Z"
+    "lastUpdatedDate": "2025-09-16T19:49:08.000Z"
   },
   "AWSSSOMasterAccountAdministrator": {
     "arn": "arn:aws:iam::aws:policy/AWSSSOMasterAccountAdministrator",
-    "latestVersionId": "v10",
-    "versionsCount": 10,
+    "latestVersionId": "v11",
+    "versionsCount": 11,
     "versions": {
       "v1": {
         "createdDate": "2018-06-27T20:36:51.000Z",
@@ -322433,15 +322490,140 @@
             }
           ]
         }
+      },
+      "v11": {
+        "createdDate": "2018-06-27T20:36:51.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSSSOCreateSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/sso.amazonaws.com/AWSServiceRoleForSSO",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "sso.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AWSSSOMasterAccountAdministrator",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/sso.amazonaws.com/AWSServiceRoleForSSO",
+              "Condition": {
+                "StringLike": {
+                  "iam:PassedToService": "sso.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AWSSSOMemberAccountAdministrator",
+              "Effect": "Allow",
+              "Action": [
+                "ds:DescribeTrusts",
+                "ds:UnauthorizeApplication",
+                "ds:DescribeDirectories",
+                "ds:AuthorizeApplication",
+                "iam:ListPolicies",
+                "organizations:EnableAWSServiceAccess",
+                "organizations:ListRoots",
+                "organizations:ListAccounts",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListAccountsForParent",
+                "organizations:DescribeOrganization",
+                "organizations:ListChildren",
+                "organizations:DescribeAccount",
+                "organizations:ListParents",
+                "organizations:ListDelegatedAdministrators",
+                "sso:*",
+                "sso-directory:*",
+                "identitystore:*",
+                "identitystore-auth:*",
+                "ds:CreateAlias",
+                "access-analyzer:ValidatePolicy",
+                "signin:CreateTrustedIdentityPropagationApplicationForConsole",
+                "signin:ListTrustedIdentityPropagationApplicationsForConsole"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSSOManageDelegatedAdministrator",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:RegisterDelegatedAdministrator",
+                "organizations:DeregisterDelegatedAdministrator"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": "sso.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowDeleteSyncProfile",
+              "Effect": "Allow",
+              "Action": [
+                "identity-sync:DeleteSyncProfile"
+              ],
+              "Resource": [
+                "arn:aws:identity-sync:*:*:profile/*"
+              ]
+            },
+            {
+              "Sid": "AllowKMSKeyUseViaAWSIAMIdentityCenterService",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKeyWithoutPlaintext",
+                "kms:Encrypt",
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "sso.*.amazonaws.com",
+                  "kms:EncryptionContext:aws:sso:instance-arn": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowKMSKeyUseViaAWSIdentityStoreService",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKeyWithoutPlaintext",
+                "kms:Encrypt",
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "identitystore.*.amazonaws.com",
+                  "kms:EncryptionContext:aws:identitystore:identitystore-arn": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowKMSKeyDiscovery",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListAliases",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-06-27T20:36:51.000Z",
-    "lastUpdatedDate": "2024-09-26T17:13:59.000Z"
+    "lastUpdatedDate": "2025-09-16T19:49:07.000Z"
   },
   "AWSSSOMemberAccountAdministrator": {
     "arn": "arn:aws:iam::aws:policy/AWSSSOMemberAccountAdministrator",
-    "latestVersionId": "v8",
-    "versionsCount": 8,
+    "latestVersionId": "v9",
+    "versionsCount": 9,
     "versions": {
       "v1": {
         "createdDate": "2018-06-27T20:45:42.000Z",
@@ -322754,10 +322936,103 @@
             }
           ]
         }
+      },
+      "v9": {
+        "createdDate": "2018-06-27T20:45:42.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSSSOMemberAccountAdministrator",
+              "Effect": "Allow",
+              "Action": [
+                "ds:DescribeDirectories",
+                "ds:AuthorizeApplication",
+                "ds:UnauthorizeApplication",
+                "ds:DescribeTrusts",
+                "iam:ListPolicies",
+                "organizations:EnableAWSServiceAccess",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeAccount",
+                "organizations:ListRoots",
+                "organizations:ListAccounts",
+                "organizations:ListAccountsForParent",
+                "organizations:ListParents",
+                "organizations:ListChildren",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListDelegatedAdministrators",
+                "sso:*",
+                "sso-directory:*",
+                "identitystore:*",
+                "identitystore-auth:*",
+                "ds:CreateAlias",
+                "access-analyzer:ValidatePolicy",
+                "signin:CreateTrustedIdentityPropagationApplicationForConsole",
+                "signin:ListTrustedIdentityPropagationApplicationsForConsole"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSSOManageDelegatedAdministrator",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:RegisterDelegatedAdministrator",
+                "organizations:DeregisterDelegatedAdministrator"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:ServicePrincipal": "sso.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowKMSKeyUseViaAWSIAMIdentityCenterService",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKeyWithoutPlaintext",
+                "kms:Encrypt",
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "sso.*.amazonaws.com",
+                  "kms:EncryptionContext:aws:sso:instance-arn": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowKMSKeyUseViaAWSIdentityStoreService",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKeyWithoutPlaintext",
+                "kms:Encrypt",
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "identitystore.*.amazonaws.com",
+                  "kms:EncryptionContext:aws:identitystore:identitystore-arn": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowKMSKeyDiscovery",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListAliases",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-06-27T20:45:42.000Z",
-    "lastUpdatedDate": "2024-04-26T00:31:10.000Z"
+    "lastUpdatedDate": "2025-09-16T19:49:08.000Z"
   },
   "AmazonMacieHandshakeRole": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonMacieHandshakeRole",
@@ -332980,8 +333255,8 @@
   },
   "AWSSSODirectoryReadOnly": {
     "arn": "arn:aws:iam::aws:policy/AWSSSODirectoryReadOnly",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2018-10-31T23:49:32.000Z",
@@ -333063,15 +333338,52 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2018-10-31T23:49:32.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSSSODirectoryReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "sso-directory:Search*",
+                "sso-directory:Describe*",
+                "sso-directory:List*",
+                "sso-directory:Get*",
+                "identitystore:Describe*",
+                "identitystore:List*",
+                "identitystore-auth:ListSessions",
+                "identitystore-auth:BatchGetSession"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowKMSKeyUseViaAWSIdentityStoreService",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "identitystore.*.amazonaws.com",
+                  "kms:EncryptionContext:aws:identitystore:identitystore-arn": "*"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-10-31T23:49:32.000Z",
-    "lastUpdatedDate": "2022-11-16T18:17:48.000Z"
+    "lastUpdatedDate": "2025-09-16T19:49:07.000Z"
   },
   "AWSSSODirectoryAdministrator": {
     "arn": "arn:aws:iam::aws:policy/AWSSSODirectoryAdministrator",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2018-10-31T23:54:00.000Z",
@@ -333142,10 +333454,43 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2018-10-31T23:54:00.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AWSSSODirectoryAdministrator",
+              "Effect": "Allow",
+              "Action": [
+                "sso-directory:*",
+                "identitystore:*",
+                "identitystore-auth:*",
+                "sso:ListDirectoryAssociations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowKMSKeyUseViaAWSIdentityStoreService",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "kms:ViaService": "identitystore.*.amazonaws.com",
+                  "kms:EncryptionContext:aws:identitystore:identitystore-arn": "*"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-10-31T23:54:00.000Z",
-    "lastUpdatedDate": "2022-10-20T20:34:07.000Z"
+    "lastUpdatedDate": "2025-09-16T19:49:08.000Z"
   },
   "AWSOrganizationsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSOrganizationsFullAccess",
