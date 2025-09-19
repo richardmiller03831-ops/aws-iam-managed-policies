@@ -886821,8 +886821,8 @@
   },
   "AWSServiceRoleForAWSTransform": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForAWSTransform",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2025-05-15T13:37:07.000Z",
@@ -886881,10 +886881,77 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2025-05-15T13:37:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PublishCloudWatchMetrics",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/Transform"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "UserManagementPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "sso:DescribeApplication",
+                "sso:GetApplicationAssignmentConfiguration",
+                "sso:ListApplicationAssignmentsForPrincipal"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AllowKmsAccessViaIdentityCenter",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ArnLike": {
+                  "kms:EncryptionContext:aws:sso:instance-arn": "arn:*:sso:::instance/*"
+                },
+                "StringLike": {
+                  "kms:ViaService": "sso.*.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowKmsAccessViaIdentityStore",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ArnLike": {
+                  "kms:EncryptionContext:aws:identitystore:identitystore-arn": "arn:*:identitystore::*:identitystore/*"
+                },
+                "StringLike": {
+                  "kms:ViaService": "identitystore.*.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2025-05-15T13:37:07.000Z",
-    "lastUpdatedDate": "2025-08-29T17:49:08.000Z"
+    "lastUpdatedDate": "2025-09-18T20:34:07.000Z"
   },
   "CloudTrailEventContext": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudTrailEventContext",
