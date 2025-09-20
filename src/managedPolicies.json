@@ -894749,5 +894749,96 @@
     },
     "createdDate": "2025-09-15T14:34:06.000Z",
     "lastUpdatedDate": "2025-09-15T14:34:06.000Z"
+  },
+  "BedrockAgentCoreNetworkServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/BedrockAgentCoreNetworkServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-09-19T22:04:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowCreateEniInAnySubnet",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:subnet/*"
+            },
+            {
+              "Sid": "AllowCreateEniWithSecurityGroups",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:security-group/*"
+            },
+            {
+              "Sid": "AllowCreateEniWithBedrockManagedRequestTag",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AmazonBedrockAgentCoreManaged"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:RequestTag/AmazonBedrockAgentCoreManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowTagEniOnCreate",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateNetworkInterface"
+                }
+              }
+            },
+            {
+              "Sid": "AllowManageEniWhenBedrockManaged",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteNetworkInterface",
+                "ec2:AssignPrivateIpAddresses",
+                "ec2:UnassignPrivateIpAddresses",
+                "ec2:CreateNetworkInterfacePermission"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonBedrockAgentCoreManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowGetSecurityGroupsForVpc",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:GetSecurityGroupsForVPC"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc/*"
+            },
+            {
+              "Sid": "AllowDescribeNetworkingResources",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-09-19T22:04:06.000Z",
+    "lastUpdatedDate": "2025-09-19T22:04:06.000Z"
   }
 }
