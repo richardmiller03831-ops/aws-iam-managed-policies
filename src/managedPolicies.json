@@ -251767,8 +251767,8 @@
   },
   "AWSCloud9User": {
     "arn": "arn:aws:iam::aws:policy/AWSCloud9User",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2017-11-30T16:16:17.000Z",
@@ -252334,15 +252334,124 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2017-11-30T16:16:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:UpdateUserSettings",
+                "cloud9:GetUserSettings",
+                "cloud9:GetMigrationExperiences",
+                "iam:GetUser",
+                "iam:ListUsers",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:CreateEnvironmentEC2",
+                "cloud9:CreateEnvironmentSSH"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "cloud9:OwnerArn": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:GetUserPublicKey"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "cloud9:UserArn": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:DescribeEnvironmentMemberships"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "Null": {
+                  "cloud9:UserArn": "true",
+                  "cloud9:EnvironmentId": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "cloud9.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession",
+                "ssm:GetConnectionStatus"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "ssm:resourceTag/aws:cloud9:environment": "*"
+                },
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloud9.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssmmessages:OpenDataChannel"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:session/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-11-30T16:16:17.000Z",
-    "lastUpdatedDate": "2025-01-27T10:07:06.000Z"
+    "lastUpdatedDate": "2025-09-25T11:49:07.000Z"
   },
   "AWSCloud9Administrator": {
     "arn": "arn:aws:iam::aws:policy/AWSCloud9Administrator",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2017-11-30T16:17:28.000Z",
@@ -252540,15 +252649,82 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2017-11-30T16:17:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:*",
+                "iam:GetUser",
+                "iam:ListUsers",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "cloud9.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession",
+                "ssm:GetConnectionStatus"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "ssm:resourceTag/aws:cloud9:environment": "*"
+                },
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloud9.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssmmessages:OpenDataChannel"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:session/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-11-30T16:17:28.000Z",
-    "lastUpdatedDate": "2023-10-11T12:59:29.000Z"
+    "lastUpdatedDate": "2025-09-25T11:49:08.000Z"
   },
   "AWSCloud9EnvironmentMember": {
     "arn": "arn:aws:iam::aws:policy/AWSCloud9EnvironmentMember",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2017-11-30T16:18:28.000Z",
@@ -252754,10 +252930,78 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2017-11-30T16:18:28.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:GetUserSettings",
+                "cloud9:UpdateUserSettings",
+                "cloud9:GetMigrationExperiences",
+                "iam:GetUser",
+                "iam:ListUsers"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloud9:DescribeEnvironmentMemberships"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "Null": {
+                  "cloud9:UserArn": "true",
+                  "cloud9:EnvironmentId": "true"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession",
+                "ssm:GetConnectionStatus"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "ssm:resourceTag/aws:cloud9:environment": "*"
+                },
+                "StringEquals": {
+                  "aws:CalledViaFirst": "cloud9.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ssmmessages:OpenDataChannel"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:session/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-11-30T16:18:28.000Z",
-    "lastUpdatedDate": "2025-01-27T10:07:07.000Z"
+    "lastUpdatedDate": "2025-09-25T11:49:06.000Z"
   },
   "AlexaForBusinessFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AlexaForBusinessFullAccess",
@@ -750956,8 +751200,8 @@
   },
   "SecurityLakeResourceManagementServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/SecurityLakeResourceManagementServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2024-11-14T22:10:14.000Z",
@@ -751184,10 +751428,236 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2024-11-14T22:10:14.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReadEventBridgeRules",
+              "Effect": "Allow",
+              "Action": [
+                "events:ListRules"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ManageSecurityLakeEventRules",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule"
+              ],
+              "Resource": "arn:aws:events:*:*:rule/AmazonSecurityLake-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ManageSecurityLakeLambdaConfigurations",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:GetEventSourceMapping",
+                "lambda:GetFunction",
+                "lambda:PutFunctionConcurrency",
+                "lambda:GetProvisionedConcurrencyConfig",
+                "lambda:GetFunctionConcurrency",
+                "lambda:GetRuntimeManagementConfig",
+                "lambda:PutProvisionedConcurrencyConfig",
+                "lambda:PublishVersion",
+                "lambda:DeleteFunctionConcurrency",
+                "lambda:DeleteEventSourceMapping",
+                "lambda:GetAlias",
+                "lambda:GetPolicy",
+                "lambda:GetFunctionConfiguration",
+                "lambda:UpdateFunctionConfiguration"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:SecurityLake_Glue_Partition_Updater_Lambda*",
+                "arn:aws:lambda:*:*:function:AmazonSecurityLakeMetastoreManager-*-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowListLambdaEventSourceMappings",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:ListEventSourceMappings"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowUpdateLambdaEventSourceMapping",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:UpdateEventSourceMapping"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ArnLike": {
+                  "lambda:FunctionArn": "arn:aws:lambda:*:*:function:AmazonSecurityLakeMetastoreManager-*-*"
+                }
+              }
+            },
+            {
+              "Sid": "AllowUpdateLambdaConfigs",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:UpdateFunctionConfiguration"
+              ],
+              "Resource": "arn:aws:lambda:*:*:function:AmazonSecurityLakeMetastoreManager-*-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ManageSecurityLakeGlueResources",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreatePartition",
+                "glue:BatchCreatePartition",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:UpdateTable",
+                "glue:GetDatabase"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:table/amazon_security_lake_glue_db*/*",
+                "arn:aws:glue:*:*:database/amazon_security_lake_glue_db*",
+                "arn:aws:glue:*:*:catalog"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowDataLakeConfigurationManagement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:PutObject",
+                "s3:GetObjectAttributes",
+                "s3:GetBucketNotification",
+                "s3:PutBucketNotification",
+                "s3:GetLifecycleConfiguration",
+                "s3:PutLifecycleConfiguration",
+                "s3:GetEncryptionConfiguration",
+                "s3:GetReplicationConfiguration"
+              ],
+              "Resource": [
+                "arn:aws:s3:::aws-security-data-lake*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowMetaDataCompactionAndManagement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:DeleteObject",
+                "s3:RestoreObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::aws-security-data-lake*/metadata/*.avro",
+                "arn:aws:s3:::aws-security-data-lake*/metadata/*.metadata.json"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ReadSecurityLakeLambdaLogs",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogStreams",
+                "logs:StartQuery",
+                "logs:GetLogEvents",
+                "logs:GetQueryResults",
+                "logs:GetLogRecord"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/lambda/AmazonSecurityLakeMetastoreManager-*-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ManageSecurityLakeSQSQueue",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:StartMessageMoveTask",
+                "sqs:DeleteMessage",
+                "sqs:GetQueueUrl",
+                "sqs:ListDeadLetterSourceQueues",
+                "sqs:ChangeMessageVisibility",
+                "sqs:ListMessageMoveTasks",
+                "sqs:ReceiveMessage",
+                "sqs:SendMessage",
+                "sqs:GetQueueAttributes",
+                "sqs:SetQueueAttributes"
+              ],
+              "Resource": [
+                "arn:aws:sqs:*:*:SecurityLake_*",
+                "arn:aws:sqs:*:*:AmazonSecurityLakeManager-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowDataLakeManagement",
+              "Effect": "Allow",
+              "Action": [
+                "lakeformation:GetDataLakeSettings",
+                "lakeformation:ListPermissions"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-11-14T22:10:14.000Z",
-    "lastUpdatedDate": "2024-11-14T22:10:14.000Z"
+    "lastUpdatedDate": "2025-09-25T17:19:07.000Z"
   },
   "SQSUnlockQueuePolicy": {
     "arn": "arn:aws:iam::aws:policy/root-task/SQSUnlockQueuePolicy",
@@ -887405,8 +887875,8 @@
   },
   "AWSSystemsManagerJustInTimeAccessTokenPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSSystemsManagerJustInTimeAccessTokenPolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2025-04-17T21:07:06.000Z",
@@ -887527,10 +887997,131 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2025-04-17T21:07:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SsmStartSession",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:managed-instance/*",
+                "arn:aws:ssm:*:*:document/SSM-SessionManagerRunShell"
+              ]
+            },
+            {
+              "Sid": "TerminateAndResumeSessionAndOpenDataChannel",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:TerminateSession",
+                "ssm:ResumeSession",
+                "ssmmessages:OpenDataChannel"
+              ],
+              "Resource": "arn:aws:ssm:*:*:session/*"
+            },
+            {
+              "Sid": "GuiConnect",
+              "Effect": "Allow",
+              "Action": [
+                "ssm-guiconnect:CancelConnection",
+                "ssm-guiconnect:GetConnection",
+                "ssm-guiconnect:StartConnection"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SessionManagerKmsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKey"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManagerJustInTimeNodeAccessManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "RdpKmsPermission",
+              "Effect": "Allow",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "arn:aws:kms:*:*:key/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/SystemsManagerJustInTimeNodeAccessManaged": "true"
+                },
+                "StringLike": {
+                  "kms:ViaService": "ssm-guiconnect.*.amazonaws.com"
+                },
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "RdpStartSession",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:managed-instance/*",
+                "arn:aws:ssm:*:*:document/AWS-StartPortForwardingSession"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "ssm-guiconnect.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SsmRdpSsoSetup",
+              "Effect": "Allow",
+              "Action": [
+                "sso:ListDirectoryAssociations*",
+                "identitystore:DescribeUser",
+                "ssm:GetCommandInvocation"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "ssm-guiconnect.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SsmRdpSsoSetupSendCommand",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:managed-instance/*",
+                "arn:aws:ssm:*:*:document/AWSSSO-CreateSSOUser"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaFirst": "ssm-guiconnect.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2025-04-17T21:07:06.000Z",
-    "lastUpdatedDate": "2025-04-17T21:07:06.000Z"
+    "lastUpdatedDate": "2025-09-25T20:04:08.000Z"
   },
   "AWSQuickSetupManageJITNAResourcesExecutionPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSQuickSetupManageJITNAResourcesExecutionPolicy",
