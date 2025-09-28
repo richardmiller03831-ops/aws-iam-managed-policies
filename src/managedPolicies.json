@@ -578902,8 +578902,8 @@
   },
   "AmazonSageMakerAdmin-ServiceCatalogProductsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerAdmin-ServiceCatalogProductsServiceRolePolicy",
-    "latestVersionId": "v9",
-    "versionsCount": 9,
+    "latestVersionId": "v10",
+    "versionsCount": 10,
     "versions": {
       "v1": {
         "createdDate": "2020-11-27T18:48:07.000Z",
@@ -582693,10 +582693,509 @@
             }
           ]
         }
+      },
+      "v10": {
+        "createdDate": "2020-11-27T18:48:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonSageMakerServiceCatalogAPIGatewayPermission",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:GET",
+                "apigateway:POST",
+                "apigateway:PUT",
+                "apigateway:PATCH",
+                "apigateway:DELETE"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/sagemaker:launch-source": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogAPIGatewayPostPermission",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:POST"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": [
+                    "sagemaker:launch-source"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogAPIGatewayPatchPermission",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:PATCH"
+              ],
+              "Resource": [
+                "arn:aws:apigateway:*::/account"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCFnMutatePermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:UpdateStack",
+                "cloudformation:DeleteStack"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:stack/SC-*",
+              "Condition": {
+                "ArnLikeIfExists": {
+                  "cloudformation:RoleArn": [
+                    "arn:aws:sts::*:assumed-role/AmazonSageMakerServiceCatalog*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCFnTagPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:TagResource",
+                "cloudformation:UntagResource"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:stack/SC-*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/sagemaker:project-name": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCFnReadPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStackEvents",
+                "cloudformation:DescribeStacks"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:stack/SC-*"
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCFnTemplatePermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:GetTemplateSummary",
+                "cloudformation:ValidateTemplate"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCodeBuildPermission",
+              "Effect": "Allow",
+              "Action": [
+                "codebuild:CreateProject",
+                "codebuild:DeleteProject",
+                "codebuild:UpdateProject"
+              ],
+              "Resource": [
+                "arn:aws:codebuild:*:*:project/sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCodeCommitPermission",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:CreateCommit",
+                "codecommit:CreateRepository",
+                "codecommit:DeleteRepository",
+                "codecommit:GetRepository",
+                "codecommit:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:codecommit:*:*:sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCodeCommitListPermission",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:ListRepositories"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCodePipelinePermission",
+              "Effect": "Allow",
+              "Action": [
+                "codepipeline:CreatePipeline",
+                "codepipeline:DeletePipeline",
+                "codepipeline:GetPipeline",
+                "codepipeline:GetPipelineState",
+                "codepipeline:StartPipelineExecution",
+                "codepipeline:TagResource",
+                "codepipeline:UpdatePipeline"
+              ],
+              "Resource": [
+                "arn:aws:codepipeline:*:*:sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCIAMUserPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:CreateUserPool",
+                "cognito-idp:TagResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": [
+                    "sagemaker:launch-source"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCIAMPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:CreateGroup",
+                "cognito-idp:CreateUserPoolDomain",
+                "cognito-idp:CreateUserPoolClient",
+                "cognito-idp:DeleteGroup",
+                "cognito-idp:DeleteUserPool",
+                "cognito-idp:DeleteUserPoolClient",
+                "cognito-idp:DeleteUserPoolDomain",
+                "cognito-idp:DescribeUserPool",
+                "cognito-idp:DescribeUserPoolClient",
+                "cognito-idp:UpdateUserPool",
+                "cognito-idp:UpdateUserPoolClient"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/sagemaker:launch-source": "*"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogECRPermission",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:CreateRepository",
+                "ecr:DeleteRepository",
+                "ecr:TagResource"
+              ],
+              "Resource": [
+                "arn:aws:ecr:*:*:repository/sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogEventBridgePermission",
+              "Effect": "Allow",
+              "Action": [
+                "events:DescribeRule",
+                "events:DeleteRule",
+                "events:DisableRule",
+                "events:EnableRule",
+                "events:PutRule",
+                "events:PutTargets",
+                "events:RemoveTargets"
+              ],
+              "Resource": [
+                "arn:aws:events:*:*:rule/sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogFirehosePermission",
+              "Effect": "Allow",
+              "Action": [
+                "firehose:CreateDeliveryStream",
+                "firehose:DeleteDeliveryStream",
+                "firehose:DescribeDeliveryStream",
+                "firehose:StartDeliveryStreamEncryption",
+                "firehose:StopDeliveryStreamEncryption",
+                "firehose:UpdateDestination"
+              ],
+              "Resource": "arn:aws:firehose:*:*:deliverystream/sagemaker-*"
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogGluePermission",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateDatabase",
+                "glue:DeleteDatabase"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/sagemaker-*",
+                "arn:aws:glue:*:*:table/sagemaker-*",
+                "arn:aws:glue:*:*:userDefinedFunction/sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogGlueClassiferPermission",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateClassifier",
+                "glue:DeleteClassifier",
+                "glue:DeleteCrawler",
+                "glue:DeleteJob",
+                "glue:DeleteTrigger",
+                "glue:DeleteWorkflow",
+                "glue:StopCrawler"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogGlueWorkflowPermission",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateWorkflow"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:workflow/sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogGlueJobPermission",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateJob"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:job/sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogGlueCrawlerPermission",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateCrawler",
+                "glue:GetCrawler"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:crawler/sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogGlueTriggerPermission",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateTrigger",
+                "glue:GetTrigger"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:trigger/sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogPassRolePermission",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AmazonSageMakerServiceCatalog*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogLambdaPermission",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:AddPermission",
+                "lambda:CreateFunction",
+                "lambda:DeleteFunction",
+                "lambda:GetFunction",
+                "lambda:GetFunctionConfiguration",
+                "lambda:InvokeFunction",
+                "lambda:RemovePermission"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogLambdaTagPermission",
+              "Effect": "Allow",
+              "Action": "lambda:TagResource",
+              "Resource": [
+                "arn:aws:lambda:*:*:function:sagemaker-*"
+              ],
+              "Condition": {
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "sagemaker:*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogLogGroupPermission",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:DeleteLogGroup",
+                "logs:DeleteLogStream",
+                "logs:DescribeLogGroups",
+                "logs:DescribeLogStreams",
+                "logs:PutRetentionPolicy"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/apigateway/AccessLogs/*",
+                "arn:aws:logs:*:*:log-group::log-stream:*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogS3ReadPermission",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "s3:ExistingObjectTag/servicecatalog:provisioning": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogS3ReadSagemakerResourcePermission",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": [
+                "arn:aws:s3:::sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogS3MutatePermission",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:DeleteBucket",
+                "s3:DeleteBucketPolicy",
+                "s3:GetBucketPolicy",
+                "s3:PutBucketAcl",
+                "s3:PutBucketNotification",
+                "s3:PutBucketPolicy",
+                "s3:PutBucketPublicAccessBlock",
+                "s3:PutBucketLogging",
+                "s3:PutEncryptionConfiguration",
+                "s3:PutBucketCORS",
+                "s3:PutBucketTagging",
+                "s3:PutObjectTagging"
+              ],
+              "Resource": "arn:aws:s3:::sagemaker-*"
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogSageMakerPermission",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateEndpoint",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateModel",
+                "sagemaker:CreateWorkteam",
+                "sagemaker:DeleteEndpoint",
+                "sagemaker:DeleteEndpointConfig",
+                "sagemaker:DeleteModel",
+                "sagemaker:DeleteWorkteam",
+                "sagemaker:DescribeModel",
+                "sagemaker:DescribeEndpointConfig",
+                "sagemaker:DescribeEndpoint",
+                "sagemaker:DescribeWorkteam",
+                "sagemaker:CreateCodeRepository",
+                "sagemaker:DescribeCodeRepository",
+                "sagemaker:UpdateCodeRepository",
+                "sagemaker:DeleteCodeRepository"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogSageMakerTagPermission",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:AddTags"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:endpoint/*",
+                "arn:aws:sagemaker:*:*:endpoint-config/*",
+                "arn:aws:sagemaker:*:*:model/*",
+                "arn:aws:sagemaker:*:*:pipeline/*",
+                "arn:aws:sagemaker:*:*:project/*",
+                "arn:aws:sagemaker:*:*:model-package/*"
+              ],
+              "Condition": {
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "sagemaker:*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogSageMakerImagePermission",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateImage",
+                "sagemaker:DeleteImage",
+                "sagemaker:DescribeImage",
+                "sagemaker:UpdateImage",
+                "sagemaker:ListTags"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:image/*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogStepFunctionPermission",
+              "Effect": "Allow",
+              "Action": [
+                "states:CreateStateMachine",
+                "states:DeleteStateMachine",
+                "states:UpdateStateMachine"
+              ],
+              "Resource": [
+                "arn:aws:states:*:*:stateMachine:sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCodeStarPermission",
+              "Effect": "Allow",
+              "Action": "codestar-connections:PassConnection",
+              "Resource": [
+                "arn:aws:codestar-connections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "codestar-connections:PassedToService": "codepipeline.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerServiceCatalogCodeConnectionPermission",
+              "Effect": "Allow",
+              "Action": "codeconnections:PassConnection",
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*",
+                "arn:aws:codestar-connections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "codeconnections:PassedToService": "codepipeline.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-11-27T18:48:07.000Z",
-    "lastUpdatedDate": "2024-07-01T07:33:43.000Z"
+    "lastUpdatedDate": "2025-09-27T04:34:07.000Z"
   },
   "AmazonDevOpsGuruServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonDevOpsGuruServiceRolePolicy",
@@ -653962,8 +654461,8 @@
   },
   "AmazonSageMakerServiceCatalogProductsCodePipelineServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonSageMakerServiceCatalogProductsCodePipelineServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2022-02-22T09:53:17.000Z",
@@ -654149,10 +654648,130 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2022-02-22T09:53:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonSageMakerCodePipelineCFnPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateChangeSet",
+                "cloudformation:CreateStack",
+                "cloudformation:DescribeChangeSet",
+                "cloudformation:DeleteChangeSet",
+                "cloudformation:DeleteStack",
+                "cloudformation:DescribeStacks",
+                "cloudformation:ExecuteChangeSet",
+                "cloudformation:SetStackPolicy",
+                "cloudformation:UpdateStack"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:stack/sagemaker-*"
+            },
+            {
+              "Sid": "AmazonSageMakerCodePipelineCFnTagPermission",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:TagResource",
+                "cloudformation:UntagResource"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:stack/sagemaker-*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": [
+                    "sagemaker:project-name"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerCodePipelineS3Permission",
+              "Effect": "Allow",
+              "Action": [
+                "s3:AbortMultipartUpload",
+                "s3:DeleteObject",
+                "s3:GetObject",
+                "s3:GetObjectVersion",
+                "s3:PutObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerCodePipelinePassRolePermission",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AmazonSageMakerServiceCatalogProductsCloudformationRole"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerCodePipelineCodeBuildPermission",
+              "Effect": "Allow",
+              "Action": [
+                "codebuild:BatchGetBuilds",
+                "codebuild:StartBuild"
+              ],
+              "Resource": [
+                "arn:aws:codebuild:*:*:project/sagemaker-*",
+                "arn:aws:codebuild:*:*:build/sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerCodePipelineCodeCommitPermission",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:CancelUploadArchive",
+                "codecommit:GetBranch",
+                "codecommit:GetCommit",
+                "codecommit:GetUploadArchiveStatus",
+                "codecommit:UploadArchive"
+              ],
+              "Resource": "arn:aws:codecommit:*:*:sagemaker-*"
+            },
+            {
+              "Sid": "AmazonSageMakerCodePipelineCodeStarConnectionPermission",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-connections:UseConnection"
+              ],
+              "Resource": [
+                "arn:aws:codestar-connections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "aws:ResourceTag/sagemaker": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerCodePipelineCodeConnectionPermission",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:UseConnection"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*",
+                "arn:aws:codestar-connections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "aws:ResourceTag/sagemaker": "true"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-02-22T09:53:17.000Z",
-    "lastUpdatedDate": "2024-06-11T18:37:51.000Z"
+    "lastUpdatedDate": "2025-09-27T04:34:07.000Z"
   },
   "AmazonSageMakerServiceCatalogProductsEventsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonSageMakerServiceCatalogProductsEventsServiceRolePolicy",
@@ -654640,8 +655259,8 @@
   },
   "AmazonSageMakerServiceCatalogProductsCodeBuildServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerServiceCatalogProductsCodeBuildServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2022-03-25T04:27:46.000Z",
@@ -655475,10 +656094,447 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2022-03-25T04:27:46.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonSageMakerCodeBuildCodeCommitPermission",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:CancelUploadArchive",
+                "codecommit:GetBranch",
+                "codecommit:GetCommit",
+                "codecommit:GetUploadArchiveStatus",
+                "codecommit:UploadArchive"
+              ],
+              "Resource": "arn:aws:codecommit:*:*:sagemaker-*"
+            },
+            {
+              "Sid": "AmazonSageMakerCodeBuildECRReadPermission",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:BatchCheckLayerAvailability",
+                "ecr:BatchGetImage",
+                "ecr:DescribeImageScanFindings",
+                "ecr:DescribeRegistry",
+                "ecr:DescribeImageReplicationStatus",
+                "ecr:DescribeRepositories",
+                "ecr:DescribeImageReplicationStatus",
+                "ecr:GetAuthorizationToken",
+                "ecr:GetDownloadUrlForLayer"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerCodeBuildECRWritePermission",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:CompleteLayerUpload",
+                "ecr:CreateRepository",
+                "ecr:InitiateLayerUpload",
+                "ecr:PutImage",
+                "ecr:UploadLayerPart"
+              ],
+              "Resource": [
+                "arn:aws:ecr:*:*:repository/sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerCodeBuildPassRoletPermission",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AmazonSageMakerServiceCatalogProductsEventsRole",
+                "arn:aws:iam::*:role/service-role/AmazonSageMakerServiceCatalogProductsCodePipelineRole",
+                "arn:aws:iam::*:role/service-role/AmazonSageMakerServiceCatalogProductsCloudformationRole",
+                "arn:aws:iam::*:role/service-role/AmazonSageMakerServiceCatalogProductsCodeBuildRole",
+                "arn:aws:iam::*:role/service-role/AmazonSageMakerServiceCatalogProductsExecutionRole"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "events.amazonaws.com",
+                    "codepipeline.amazonaws.com",
+                    "cloudformation.amazonaws.com",
+                    "codebuild.amazonaws.com",
+                    "sagemaker.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerCodeBuildLogPermission",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogDelivery",
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:DeleteLogDelivery",
+                "logs:DescribeLogGroups",
+                "logs:DescribeLogStreams",
+                "logs:DescribeResourcePolicies",
+                "logs:DescribeDestinations",
+                "logs:DescribeExportTasks",
+                "logs:DescribeMetricFilters",
+                "logs:DescribeQueries",
+                "logs:DescribeQueryDefinitions",
+                "logs:DescribeSubscriptionFilters",
+                "logs:GetLogDelivery",
+                "logs:GetLogEvents",
+                "logs:ListLogDeliveries",
+                "logs:PutLogEvents",
+                "logs:PutResourcePolicy",
+                "logs:UpdateLogDelivery"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/codebuild/*"
+            },
+            {
+              "Sid": "AmazonSageMakerCodeBuildS3Permission",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:DeleteBucket",
+                "s3:GetBucketAcl",
+                "s3:GetBucketCors",
+                "s3:GetBucketLocation",
+                "s3:ListAllMyBuckets",
+                "s3:ListBucket",
+                "s3:ListBucketMultipartUploads",
+                "s3:PutBucketCors",
+                "s3:AbortMultipartUpload",
+                "s3:DeleteObject",
+                "s3:GetObject",
+                "s3:GetObjectVersion",
+                "s3:PutObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::aws-glue-*",
+                "arn:aws:s3:::sagemaker-*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerCodeBuildSageMakerPermission",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:AddAssociation",
+                "sagemaker:AddTags",
+                "sagemaker:AssociateTrialComponent",
+                "sagemaker:BatchDescribeModelPackage",
+                "sagemaker:BatchGetMetrics",
+                "sagemaker:BatchGetRecord",
+                "sagemaker:BatchPutMetrics",
+                "sagemaker:CreateAction",
+                "sagemaker:CreateAlgorithm",
+                "sagemaker:CreateApp",
+                "sagemaker:CreateAppImageConfig",
+                "sagemaker:CreateArtifact",
+                "sagemaker:CreateAutoMLJob",
+                "sagemaker:CreateCodeRepository",
+                "sagemaker:CreateCompilationJob",
+                "sagemaker:CreateContext",
+                "sagemaker:CreateDataQualityJobDefinition",
+                "sagemaker:CreateDeviceFleet",
+                "sagemaker:CreateDomain",
+                "sagemaker:CreateEdgePackagingJob",
+                "sagemaker:CreateEndpoint",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateExperiment",
+                "sagemaker:CreateFeatureGroup",
+                "sagemaker:CreateFlowDefinition",
+                "sagemaker:CreateHumanTaskUi",
+                "sagemaker:CreateHyperParameterTuningJob",
+                "sagemaker:CreateImage",
+                "sagemaker:CreateImageVersion",
+                "sagemaker:CreateInferenceRecommendationsJob",
+                "sagemaker:CreateLabelingJob",
+                "sagemaker:CreateLineageGroupPolicy",
+                "sagemaker:CreateModel",
+                "sagemaker:CreateModelBiasJobDefinition",
+                "sagemaker:CreateModelExplainabilityJobDefinition",
+                "sagemaker:CreateModelPackage",
+                "sagemaker:CreateModelPackageGroup",
+                "sagemaker:CreateModelQualityJobDefinition",
+                "sagemaker:CreateMonitoringSchedule",
+                "sagemaker:CreateNotebookInstance",
+                "sagemaker:CreateNotebookInstanceLifecycleConfig",
+                "sagemaker:CreatePipeline",
+                "sagemaker:CreatePresignedDomainUrl",
+                "sagemaker:CreatePresignedNotebookInstanceUrl",
+                "sagemaker:CreateProcessingJob",
+                "sagemaker:CreateProject",
+                "sagemaker:CreateTrainingJob",
+                "sagemaker:CreateTransformJob",
+                "sagemaker:CreateTrial",
+                "sagemaker:CreateTrialComponent",
+                "sagemaker:CreateUserProfile",
+                "sagemaker:CreateWorkforce",
+                "sagemaker:CreateWorkteam",
+                "sagemaker:DeleteAction",
+                "sagemaker:DeleteAlgorithm",
+                "sagemaker:DeleteApp",
+                "sagemaker:DeleteAppImageConfig",
+                "sagemaker:DeleteArtifact",
+                "sagemaker:DeleteAssociation",
+                "sagemaker:DeleteCodeRepository",
+                "sagemaker:DeleteContext",
+                "sagemaker:DeleteDataQualityJobDefinition",
+                "sagemaker:DeleteDeviceFleet",
+                "sagemaker:DeleteDomain",
+                "sagemaker:DeleteEndpoint",
+                "sagemaker:DeleteEndpointConfig",
+                "sagemaker:DeleteExperiment",
+                "sagemaker:DeleteFeatureGroup",
+                "sagemaker:DeleteFlowDefinition",
+                "sagemaker:DeleteHumanLoop",
+                "sagemaker:DeleteHumanTaskUi",
+                "sagemaker:DeleteImage",
+                "sagemaker:DeleteImageVersion",
+                "sagemaker:DeleteLineageGroupPolicy",
+                "sagemaker:DeleteModel",
+                "sagemaker:DeleteModelBiasJobDefinition",
+                "sagemaker:DeleteModelExplainabilityJobDefinition",
+                "sagemaker:DeleteModelPackage",
+                "sagemaker:DeleteModelPackageGroup",
+                "sagemaker:DeleteModelPackageGroupPolicy",
+                "sagemaker:DeleteModelQualityJobDefinition",
+                "sagemaker:DeleteMonitoringSchedule",
+                "sagemaker:DeleteNotebookInstance",
+                "sagemaker:DeleteNotebookInstanceLifecycleConfig",
+                "sagemaker:DeletePipeline",
+                "sagemaker:DeleteProject",
+                "sagemaker:DeleteRecord",
+                "sagemaker:DeleteTags",
+                "sagemaker:DeleteTrial",
+                "sagemaker:DeleteTrialComponent",
+                "sagemaker:DeleteUserProfile",
+                "sagemaker:DeleteWorkforce",
+                "sagemaker:DeleteWorkteam",
+                "sagemaker:DeregisterDevices",
+                "sagemaker:DescribeAction",
+                "sagemaker:DescribeAlgorithm",
+                "sagemaker:DescribeApp",
+                "sagemaker:DescribeAppImageConfig",
+                "sagemaker:DescribeArtifact",
+                "sagemaker:DescribeAutoMLJob",
+                "sagemaker:DescribeCodeRepository",
+                "sagemaker:DescribeCompilationJob",
+                "sagemaker:DescribeContext",
+                "sagemaker:DescribeDataQualityJobDefinition",
+                "sagemaker:DescribeDevice",
+                "sagemaker:DescribeDeviceFleet",
+                "sagemaker:DescribeDomain",
+                "sagemaker:DescribeEdgePackagingJob",
+                "sagemaker:DescribeEndpoint",
+                "sagemaker:DescribeEndpointConfig",
+                "sagemaker:DescribeExperiment",
+                "sagemaker:DescribeFeatureGroup",
+                "sagemaker:DescribeFlowDefinition",
+                "sagemaker:DescribeHumanLoop",
+                "sagemaker:DescribeHumanTaskUi",
+                "sagemaker:DescribeHyperParameterTuningJob",
+                "sagemaker:DescribeImage",
+                "sagemaker:DescribeImageVersion",
+                "sagemaker:DescribeInferenceRecommendationsJob",
+                "sagemaker:DescribeLabelingJob",
+                "sagemaker:DescribeLineageGroup",
+                "sagemaker:DescribeModel",
+                "sagemaker:DescribeModelBiasJobDefinition",
+                "sagemaker:DescribeModelExplainabilityJobDefinition",
+                "sagemaker:DescribeModelPackage",
+                "sagemaker:DescribeModelPackageGroup",
+                "sagemaker:DescribeModelQualityJobDefinition",
+                "sagemaker:DescribeMonitoringSchedule",
+                "sagemaker:DescribeNotebookInstance",
+                "sagemaker:DescribeNotebookInstanceLifecycleConfig",
+                "sagemaker:DescribePipeline",
+                "sagemaker:DescribePipelineDefinitionForExecution",
+                "sagemaker:DescribePipelineExecution",
+                "sagemaker:DescribeProcessingJob",
+                "sagemaker:DescribeProject",
+                "sagemaker:DescribeSubscribedWorkteam",
+                "sagemaker:DescribeTrainingJob",
+                "sagemaker:DescribeTransformJob",
+                "sagemaker:DescribeTrial",
+                "sagemaker:DescribeTrialComponent",
+                "sagemaker:DescribeUserProfile",
+                "sagemaker:DescribeWorkforce",
+                "sagemaker:DescribeWorkteam",
+                "sagemaker:DisableSagemakerServicecatalogPortfolio",
+                "sagemaker:DisassociateTrialComponent",
+                "sagemaker:EnableSagemakerServicecatalogPortfolio",
+                "sagemaker:GetDeviceFleetReport",
+                "sagemaker:GetDeviceRegistration",
+                "sagemaker:GetLineageGroupPolicy",
+                "sagemaker:GetModelPackageGroupPolicy",
+                "sagemaker:GetRecord",
+                "sagemaker:GetSagemakerServicecatalogPortfolioStatus",
+                "sagemaker:GetSearchSuggestions",
+                "sagemaker:InvokeEndpoint",
+                "sagemaker:InvokeEndpointAsync",
+                "sagemaker:ListActions",
+                "sagemaker:ListAlgorithms",
+                "sagemaker:ListAppImageConfigs",
+                "sagemaker:ListApps",
+                "sagemaker:ListArtifacts",
+                "sagemaker:ListAssociations",
+                "sagemaker:ListAutoMLJobs",
+                "sagemaker:ListCandidatesForAutoMLJob",
+                "sagemaker:ListCodeRepositories",
+                "sagemaker:ListCompilationJobs",
+                "sagemaker:ListContexts",
+                "sagemaker:ListDataQualityJobDefinitions",
+                "sagemaker:ListDeviceFleets",
+                "sagemaker:ListDevices",
+                "sagemaker:ListDomains",
+                "sagemaker:ListEdgePackagingJobs",
+                "sagemaker:ListEndpointConfigs",
+                "sagemaker:ListEndpoints",
+                "sagemaker:ListExperiments",
+                "sagemaker:ListFeatureGroups",
+                "sagemaker:ListFlowDefinitions",
+                "sagemaker:ListHumanLoops",
+                "sagemaker:ListHumanTaskUis",
+                "sagemaker:ListHyperParameterTuningJobs",
+                "sagemaker:ListImageVersions",
+                "sagemaker:ListImages",
+                "sagemaker:ListInferenceRecommendationsJobs",
+                "sagemaker:ListLabelingJobs",
+                "sagemaker:ListLabelingJobsForWorkteam",
+                "sagemaker:ListLineageGroups",
+                "sagemaker:ListModelBiasJobDefinitions",
+                "sagemaker:ListModelExplainabilityJobDefinitions",
+                "sagemaker:ListModelMetadata",
+                "sagemaker:ListModelPackageGroups",
+                "sagemaker:ListModelPackages",
+                "sagemaker:ListModelQualityJobDefinitions",
+                "sagemaker:ListModels",
+                "sagemaker:ListMonitoringExecutions",
+                "sagemaker:ListMonitoringSchedules",
+                "sagemaker:ListNotebookInstanceLifecycleConfigs",
+                "sagemaker:ListNotebookInstances",
+                "sagemaker:ListPipelineExecutionSteps",
+                "sagemaker:ListPipelineExecutions",
+                "sagemaker:ListPipelineParametersForExecution",
+                "sagemaker:ListPipelines",
+                "sagemaker:ListProcessingJobs",
+                "sagemaker:ListProjects",
+                "sagemaker:ListSubscribedWorkteams",
+                "sagemaker:ListTags",
+                "sagemaker:ListTrainingJobs",
+                "sagemaker:ListTrainingJobsForHyperParameterTuningJob",
+                "sagemaker:ListTransformJobs",
+                "sagemaker:ListTrialComponents",
+                "sagemaker:ListTrials",
+                "sagemaker:ListUserProfiles",
+                "sagemaker:ListWorkforces",
+                "sagemaker:ListWorkteams",
+                "sagemaker:PutLineageGroupPolicy",
+                "sagemaker:PutModelPackageGroupPolicy",
+                "sagemaker:PutRecord",
+                "sagemaker:QueryLineage",
+                "sagemaker:RegisterDevices",
+                "sagemaker:RenderUiTemplate",
+                "sagemaker:Search",
+                "sagemaker:SendHeartbeat",
+                "sagemaker:SendPipelineExecutionStepFailure",
+                "sagemaker:SendPipelineExecutionStepSuccess",
+                "sagemaker:StartHumanLoop",
+                "sagemaker:StartMonitoringSchedule",
+                "sagemaker:StartNotebookInstance",
+                "sagemaker:StartPipelineExecution",
+                "sagemaker:StopAutoMLJob",
+                "sagemaker:StopCompilationJob",
+                "sagemaker:StopEdgePackagingJob",
+                "sagemaker:StopHumanLoop",
+                "sagemaker:StopHyperParameterTuningJob",
+                "sagemaker:StopInferenceRecommendationsJob",
+                "sagemaker:StopLabelingJob",
+                "sagemaker:StopMonitoringSchedule",
+                "sagemaker:StopNotebookInstance",
+                "sagemaker:StopPipelineExecution",
+                "sagemaker:StopProcessingJob",
+                "sagemaker:StopTrainingJob",
+                "sagemaker:StopTransformJob",
+                "sagemaker:UpdateAction",
+                "sagemaker:UpdateAppImageConfig",
+                "sagemaker:UpdateArtifact",
+                "sagemaker:UpdateCodeRepository",
+                "sagemaker:UpdateContext",
+                "sagemaker:UpdateDeviceFleet",
+                "sagemaker:UpdateDevices",
+                "sagemaker:UpdateDomain",
+                "sagemaker:UpdateEndpoint",
+                "sagemaker:UpdateEndpointWeightsAndCapacities",
+                "sagemaker:UpdateExperiment",
+                "sagemaker:UpdateImage",
+                "sagemaker:UpdateModelPackage",
+                "sagemaker:UpdateMonitoringSchedule",
+                "sagemaker:UpdateNotebookInstance",
+                "sagemaker:UpdateNotebookInstanceLifecycleConfig",
+                "sagemaker:UpdatePipeline",
+                "sagemaker:UpdatePipelineExecution",
+                "sagemaker:UpdateProject",
+                "sagemaker:UpdateTrainingJob",
+                "sagemaker:UpdateTrial",
+                "sagemaker:UpdateTrialComponent",
+                "sagemaker:UpdateUserProfile",
+                "sagemaker:UpdateWorkforce",
+                "sagemaker:UpdateWorkteam"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:endpoint/*",
+                "arn:aws:sagemaker:*:*:endpoint-config/*",
+                "arn:aws:sagemaker:*:*:model/*",
+                "arn:aws:sagemaker:*:*:pipeline/*",
+                "arn:aws:sagemaker:*:*:project/*",
+                "arn:aws:sagemaker:*:*:model-package/*"
+              ]
+            },
+            {
+              "Sid": "AmazonSageMakerCodeBuildCodeStarConnectionPermission",
+              "Effect": "Allow",
+              "Action": [
+                "codestar-connections:UseConnection"
+              ],
+              "Resource": [
+                "arn:aws:codestar-connections:*:*:connection/*",
+                "arn:aws:codeconnections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "aws:ResourceTag/sagemaker": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AmazonSageMakerCodeBuildCodeConnectionPermission",
+              "Effect": "Allow",
+              "Action": [
+                "codeconnections:UseConnection"
+              ],
+              "Resource": [
+                "arn:aws:codeconnections:*:*:connection/*",
+                "arn:aws:codestar-connections:*:*:connection/*"
+              ],
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "aws:ResourceTag/sagemaker": "true"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-03-25T04:27:46.000Z",
-    "lastUpdatedDate": "2024-06-11T18:45:27.000Z"
+    "lastUpdatedDate": "2025-09-27T04:19:07.000Z"
   },
   "AmazonSageMakerServiceCatalogProductsLambdaServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonSageMakerServiceCatalogProductsLambdaServiceRolePolicy",
