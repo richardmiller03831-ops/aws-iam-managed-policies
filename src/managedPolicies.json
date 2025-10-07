@@ -134381,8 +134381,8 @@
   },
   "CloudWatchReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchReadOnlyAccess",
-    "latestVersionId": "v10",
-    "versionsCount": 10,
+    "latestVersionId": "v11",
+    "versionsCount": 11,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:01.000Z",
@@ -134763,10 +134763,84 @@
             }
           ]
         }
+      },
+      "v11": {
+        "createdDate": "2015-02-06T18:40:01.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatchReadOnlyAccessPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-signals:BatchGet*",
+                "application-signals:Get*",
+                "application-signals:List*",
+                "autoscaling:Describe*",
+                "cloudwatch:BatchGet*",
+                "cloudwatch:Describe*",
+                "cloudwatch:GenerateQuery",
+                "cloudwatch:Get*",
+                "cloudwatch:List*",
+                "logs:Get*",
+                "logs:List*",
+                "logs:StartQuery",
+                "logs:StopQuery",
+                "logs:Describe*",
+                "logs:TestMetricFilter",
+                "logs:FilterLogEvents",
+                "logs:StartLiveTail",
+                "logs:StopLiveTail",
+                "oam:ListSinks",
+                "observabilityadmin:GetCentralizationRuleForOrganization",
+                "observabilityadmin:ListCentralizationRulesForOrganization",
+                "observabilityadmin:GetTelemetryEvaluationStatus",
+                "observabilityadmin:GetTelemetryEvaluationStatusForOrganization",
+                "observabilityadmin:GetTelemetryRule",
+                "observabilityadmin:GetTelemetryRuleForOrganization",
+                "observabilityadmin:ListResourceTelemetry",
+                "observabilityadmin:ListResourceTelemetryForOrganization",
+                "observabilityadmin:ListTelemetryRules",
+                "observabilityadmin:ListTelemetryRulesForOrganization",
+                "observabilityadmin:GetTelemetryEnrichmentStatus",
+                "observabilityadmin:ListTagsForResource",
+                "sns:Get*",
+                "sns:List*",
+                "rum:BatchGet*",
+                "rum:Get*",
+                "rum:List*",
+                "synthetics:Describe*",
+                "synthetics:Get*",
+                "synthetics:List*",
+                "xray:BatchGet*",
+                "xray:Get*",
+                "xray:List*",
+                "xray:StartTraceRetrieval",
+                "xray:CancelTraceRetrieval"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "OAMReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "oam:ListAttachedLinks"
+              ],
+              "Resource": "arn:aws:oam:*:*:sink/*"
+            },
+            {
+              "Sid": "CloudWatchReadOnlyGetRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:GetRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:01.000Z",
-    "lastUpdatedDate": "2024-11-21T17:51:05.000Z"
+    "lastUpdatedDate": "2025-10-06T21:34:07.000Z"
   },
   "CloudWatchLogsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess",
