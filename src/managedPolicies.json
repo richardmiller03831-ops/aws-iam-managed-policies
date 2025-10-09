@@ -134381,8 +134381,8 @@
   },
   "CloudWatchReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchReadOnlyAccess",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:01.000Z",
@@ -134837,10 +134837,111 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2015-02-06T18:40:01.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatchReadOnlyAccessPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-signals:BatchGet*",
+                "application-signals:Get*",
+                "application-signals:List*",
+                "autoscaling:Describe*",
+                "cloudtrail:ListChannels",
+                "cloudwatch:BatchGet*",
+                "cloudwatch:Describe*",
+                "cloudwatch:GenerateQuery",
+                "cloudwatch:Get*",
+                "cloudwatch:List*",
+                "logs:Get*",
+                "logs:List*",
+                "logs:StartQuery",
+                "logs:StopQuery",
+                "logs:Describe*",
+                "logs:TestMetricFilter",
+                "logs:FilterLogEvents",
+                "logs:StartLiveTail",
+                "logs:StopLiveTail",
+                "oam:ListSinks",
+                "observabilityadmin:GetCentralizationRuleForOrganization",
+                "observabilityadmin:ListCentralizationRulesForOrganization",
+                "observabilityadmin:GetTelemetryEvaluationStatus",
+                "observabilityadmin:GetTelemetryEvaluationStatusForOrganization",
+                "observabilityadmin:GetTelemetryRule",
+                "observabilityadmin:GetTelemetryRuleForOrganization",
+                "observabilityadmin:ListResourceTelemetry",
+                "observabilityadmin:ListResourceTelemetryForOrganization",
+                "observabilityadmin:ListTelemetryRules",
+                "observabilityadmin:ListTelemetryRulesForOrganization",
+                "observabilityadmin:GetTelemetryEnrichmentStatus",
+                "observabilityadmin:ListTagsForResource",
+                "sns:Get*",
+                "sns:List*",
+                "rum:BatchGet*",
+                "rum:Get*",
+                "rum:List*",
+                "synthetics:Describe*",
+                "synthetics:Get*",
+                "synthetics:List*",
+                "xray:BatchGet*",
+                "xray:Get*",
+                "xray:List*",
+                "xray:StartTraceRetrieval",
+                "xray:CancelTraceRetrieval"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "OAMReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "oam:ListAttachedLinks"
+              ],
+              "Resource": "arn:aws:oam:*:*:sink/*"
+            },
+            {
+              "Sid": "CloudWatchReadOnlyGetRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:GetRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals"
+            },
+            {
+              "Sid": "CloudWatchCloudTrailPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:GetChannel"
+              ],
+              "Resource": "arn:aws:cloudtrail:*:*:channel/aws-service-channel/application-signals/*"
+            },
+            {
+              "Sid": "CloudWatchServiceQuotaPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "servicequotas:GetServiceQuota"
+              ],
+              "Resource": [
+                "arn:aws:servicequotas:*:*:s3/*",
+                "arn:aws:servicequotas:*:*:dynamodb/*",
+                "arn:aws:servicequotas:*:*:kinesis/*",
+                "arn:aws:servicequotas:*:*:sns/*",
+                "arn:aws:servicequotas:*:*:bedrock/*",
+                "arn:aws:servicequotas:*:*:lambda/*",
+                "arn:aws:servicequotas:*:*:fargate/*",
+                "arn:aws:servicequotas:*:*:elasticloadbalancing/*",
+                "arn:aws:servicequotas:*:*:ec2/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:01.000Z",
-    "lastUpdatedDate": "2025-10-06T21:34:07.000Z"
+    "lastUpdatedDate": "2025-10-08T17:34:07.000Z"
   },
   "CloudWatchLogsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess",
@@ -718167,8 +718268,8 @@
   },
   "CloudWatchFullAccessV2": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchFullAccessV2",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2023-08-01T11:32:57.000Z",
@@ -718342,10 +718443,108 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2023-08-01T11:32:57.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CloudWatchFullAccessPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-signals:*",
+                "autoscaling:DescribeAutoScalingGroups",
+                "autoscaling:DescribePolicies",
+                "cloudwatch:*",
+                "logs:*",
+                "sns:CreateTopic",
+                "sns:ListSubscriptions",
+                "sns:ListSubscriptionsByTopic",
+                "sns:ListTopics",
+                "sns:Subscribe",
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion",
+                "iam:GetRole",
+                "oam:ListSinks",
+                "rum:*",
+                "synthetics:*",
+                "xray:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsServiceLinkedRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "application-signals.cloudwatch.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "EventsServicePermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/events.amazonaws.com/AWSServiceRoleForCloudWatchEvents*",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "events.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "OAMReadPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "oam:ListAttachedLinks"
+              ],
+              "Resource": "arn:aws:oam:*:*:sink/*"
+            },
+            {
+              "Sid": "CloudWatchCloudTrailPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:CreateServiceLinkedChannel",
+                "cloudtrail:GetChannel"
+              ],
+              "Resource": "arn:aws:cloudtrail:*:*:channel/aws-service-channel/application-signals/*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsCloudTrailListPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:ListChannels"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchServiceQuotaPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "servicequotas:GetServiceQuota"
+              ],
+              "Resource": [
+                "arn:aws:servicequotas:*:*:s3/*",
+                "arn:aws:servicequotas:*:*:dynamodb/*",
+                "arn:aws:servicequotas:*:*:kinesis/*",
+                "arn:aws:servicequotas:*:*:sns/*",
+                "arn:aws:servicequotas:*:*:bedrock/*",
+                "arn:aws:servicequotas:*:*:lambda/*",
+                "arn:aws:servicequotas:*:*:fargate/*",
+                "arn:aws:servicequotas:*:*:elasticloadbalancing/*",
+                "arn:aws:servicequotas:*:*:ec2/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-08-01T11:32:57.000Z",
-    "lastUpdatedDate": "2024-05-17T22:20:49.000Z"
+    "lastUpdatedDate": "2025-10-08T17:34:07.000Z"
   },
   "AmazonSageMakerPartnerServiceCatalogProductsLambdaServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AmazonSageMakerPartnerServiceCatalogProductsLambdaServiceRolePolicy",
