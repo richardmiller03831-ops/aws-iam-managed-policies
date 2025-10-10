@@ -374788,8 +374788,8 @@
   },
   "AWSControlTowerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSControlTowerServiceRolePolicy",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2019-05-03T18:19:11.000Z",
@@ -376534,10 +376534,221 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2019-05-03T18:19:11.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:CreateStackInstances",
+                "cloudformation:CreateStackSet",
+                "cloudformation:DeleteStack",
+                "cloudformation:DeleteStackInstances",
+                "cloudformation:DeleteStackSet",
+                "cloudformation:DescribeStackInstance",
+                "cloudformation:DescribeStacks",
+                "cloudformation:DescribeStackSet",
+                "cloudformation:DescribeStackSetOperation",
+                "cloudformation:ListStackInstances",
+                "cloudformation:UpdateStack",
+                "cloudformation:UpdateStackInstances",
+                "cloudformation:UpdateStackSet"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:type/resource/AWS-IAM-Role"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:CreateStackInstances",
+                "cloudformation:CreateStackSet",
+                "cloudformation:DeleteStack",
+                "cloudformation:DeleteStackInstances",
+                "cloudformation:DeleteStackSet",
+                "cloudformation:DescribeStackInstance",
+                "cloudformation:DescribeStacks",
+                "cloudformation:DescribeStackSet",
+                "cloudformation:DescribeStackSetOperation",
+                "cloudformation:GetTemplate",
+                "cloudformation:ListStackInstances",
+                "cloudformation:UpdateStack",
+                "cloudformation:UpdateStackInstances",
+                "cloudformation:UpdateStackSet"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/AWSControlTower*/*",
+                "arn:aws:cloudformation:*:*:stack/StackSet-AWSControlTower*/*",
+                "arn:aws:cloudformation:*:*:stackset/AWSControlTower*:*",
+                "arn:aws:cloudformation:*:*:stackset-target/AWSControlTower*/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:CreateTrail",
+                "cloudtrail:DeleteTrail",
+                "cloudtrail:GetTrailStatus",
+                "cloudtrail:StartLogging",
+                "cloudtrail:StopLogging",
+                "cloudtrail:UpdateTrail",
+                "cloudtrail:PutEventSelectors",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:PutRetentionPolicy"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:aws-controltower/CloudTrailLogs:*",
+                "arn:aws:cloudtrail:*:*:trail/aws-controltower*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::aws-controltower*/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "sts:AssumeRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/AWSControlTowerExecution",
+                "arn:aws:iam::*:role/AWSControlTowerBlueprintAccess"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:DescribeTrails",
+                "ec2:DescribeAvailabilityZones",
+                "iam:ListRoles",
+                "logs:CreateLogGroup",
+                "logs:DescribeLogGroups",
+                "organizations:CreateAccount",
+                "organizations:DescribeAccount",
+                "organizations:DescribeCreateAccountStatus",
+                "organizations:DescribeOrganization",
+                "organizations:DescribeOrganizationalUnit",
+                "organizations:DescribePolicy",
+                "organizations:ListAccounts",
+                "organizations:ListAccountsForParent",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:ListChildren",
+                "organizations:ListOrganizationalUnitsForParent",
+                "organizations:ListParents",
+                "organizations:ListPoliciesForTarget",
+                "organizations:ListTargetsForPolicy",
+                "organizations:ListRoots",
+                "organizations:MoveAccount",
+                "servicecatalog:AssociatePrincipalWithPortfolio"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:GetUser",
+                "iam:ListAttachedRolePolicies",
+                "iam:GetRolePolicy"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AWSControlTowerStackSetRole",
+                "arn:aws:iam::*:role/service-role/AWSControlTowerCloudTrailRole",
+                "arn:aws:iam::*:role/service-role/AWSControlTowerConfigAggregatorRoleForOrganizations"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "config:DeleteConfigurationAggregator",
+                "config:PutConfigurationAggregator",
+                "config:TagResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/aws-control-tower": "managed-by-control-tower"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "organizations:EnableAWSServiceAccess",
+                "organizations:DisableAWSServiceAccess"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "organizations:ServicePrincipal": [
+                    "config.amazonaws.com",
+                    "cloudtrail.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "cloudtrail.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "account:EnableRegion",
+                "account:ListRegions",
+                "account:GetRegionOptStatus"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowActionsForCloudFormationHooksIntegration",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:SetTypeConfiguration",
+                "cloudformation:DeactivateType",
+                "cloudformation:ActivateType"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:type/hook/AWS-ControlTower*"
+            },
+            {
+              "Sid": "AllowActionsForCloudFormationStackSetOrganizationsTrustedAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:ActivateOrganizationsAccess",
+                "cloudformation:DescribeOrganizationsAccess"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-05-03T18:19:11.000Z",
-    "lastUpdatedDate": "2025-01-13T18:22:06.000Z"
+    "lastUpdatedDate": "2025-10-09T21:04:07.000Z"
   },
   "AmazonRoute53ResolverFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonRoute53ResolverFullAccess",
@@ -908486,8 +908697,8 @@
   },
   "BedrockAgentCoreFullAccess": {
     "arn": "arn:aws:iam::aws:policy/BedrockAgentCoreFullAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2025-07-16T13:37:07.000Z",
@@ -908953,10 +909164,259 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2025-07-16T13:37:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "BedrockAgentCoreFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock-agentcore:*"
+              ],
+              "Resource": "arn:aws:bedrock-agentcore:*:*:*"
+            },
+            {
+              "Sid": "IAMListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:GetRolePolicy",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListRolePolicies",
+                "iam:ListRoles"
+              ],
+              "Resource": "arn:aws:iam::*:role/*"
+            },
+            {
+              "Sid": "BedrockAgentCorePassRoleAccess",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/*BedrockAgentCore*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "bedrock-agentcore.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SecretsManagerAccess",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret",
+                "secretsmanager:PutSecretValue",
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:DeleteSecret"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:bedrock-agentcore*"
+            },
+            {
+              "Sid": "BedrockAgentCoreKMSReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListKeys",
+                "kms:DescribeKey"
+              ],
+              "Resource": [
+                "arn:aws:kms:*:*:key/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BedrockAgentCoreKMSAccess",
+              "Effect": "Allow",
+              "Action": [
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+              ],
+              "Resource": [
+                "arn:aws:kms:*:*:key/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "bedrock-agentcore.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "BedrockAgentCoreS3Access",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::bedrock-agentcore-gateway-*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "bedrock-agentcore.amazonaws.com",
+                  "s3:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BedrockAgentCoreGatewayLambdaAccess",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:ListFunctions"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:*"
+              ]
+            },
+            {
+              "Sid": "LoggingAccess",
+              "Effect": "Allow",
+              "Action": [
+                "logs:Get*",
+                "logs:List*",
+                "logs:StartQuery",
+                "logs:StopQuery",
+                "logs:Describe*",
+                "logs:TestMetricFilter",
+                "logs:FilterLogEvents"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/bedrock-agentcore/*",
+                "arn:aws:logs:*:*:log-group:/aws/application-signals/data:*",
+                "arn:aws:logs:*:*:log-group:aws/spans:*"
+              ]
+            },
+            {
+              "Sid": "ObservabilityReadOnlyPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-signals:BatchGet*",
+                "application-signals:Get*",
+                "application-signals:List*",
+                "autoscaling:Describe*",
+                "cloudwatch:BatchGet*",
+                "cloudwatch:Describe*",
+                "cloudwatch:GenerateQuery",
+                "cloudwatch:Get*",
+                "cloudwatch:List*",
+                "oam:ListSinks",
+                "rum:BatchGet*",
+                "rum:Get*",
+                "rum:List*",
+                "synthetics:Describe*",
+                "synthetics:Get*",
+                "synthetics:List*",
+                "xray:BatchGet*",
+                "xray:Get*",
+                "xray:List*",
+                "xray:StartTraceRetrieval",
+                "xray:CancelTraceRetrieval",
+                "logs:DescribeLogGroups",
+                "logs:StartLiveTail",
+                "logs:StopLiveTail"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TransactionSearchXRayPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "xray:GetTraceSegmentDestination",
+                "xray:UpdateTraceSegmentDestination",
+                "xray:GetIndexingRules",
+                "xray:UpdateIndexingRule"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "TransactionSearchLogGroupPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutRetentionPolicy"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/application-signals/data:*",
+                "arn:aws:logs:*:*:log-group:aws/spans:*"
+              ]
+            },
+            {
+              "Sid": "TransactionSearchLogsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeResourcePolicies"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "TransactionSearchApplicationSignalsPermissions",
+              "Effect": "Allow",
+              "Action": [
+                "application-signals:StartDiscovery"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsCreateServiceLinkedRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "application-signals.cloudwatch.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CloudWatchApplicationSignalsGetRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:GetRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/application-signals.cloudwatch.amazonaws.com/AWSServiceRoleForCloudWatchApplicationSignals"
+            },
+            {
+              "Sid": "CreateBedrockAgentCoreNetworkServiceLinkedRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/network.bedrock-agentcore.amazonaws.com/AWSServiceRoleForBedrockAgentCoreNetwork",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "network.bedrock-agentcore.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CreateBedrockAgentCoreRuntimeIdentityServiceLinkedRolePermissions",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/runtime-identity.bedrock-agentcore.amazonaws.com/AWSServiceRoleForBedrockAgentCoreRuntimeIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "runtime-identity.bedrock-agentcore.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2025-07-16T13:37:07.000Z",
-    "lastUpdatedDate": "2025-09-23T00:19:06.000Z"
+    "lastUpdatedDate": "2025-10-09T18:19:08.000Z"
   },
   "AWSRolesAnywhereFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSRolesAnywhereFullAccess",
@@ -914791,5 +915251,50 @@
     },
     "createdDate": "2025-10-03T18:34:07.000Z",
     "lastUpdatedDate": "2025-10-03T18:34:07.000Z"
+  },
+  "AWSEC2CapacityManagerServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSEC2CapacityManagerServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-10-09T22:04:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowOrganizationsDefaultReadActions",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListAccounts",
+                "organizations:ListChildren",
+                "organizations:ListAWSServiceAccessForOrganization",
+                "organizations:DescribeOrganization"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowOrganizationsListDelegatedAdministratorsAction",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:ListDelegatedAdministrators"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLikeIfExists": {
+                  "organizations:ServicePrincipal": [
+                    "ec2.capacitymanager.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-10-09T22:04:07.000Z",
+    "lastUpdatedDate": "2025-10-09T22:04:07.000Z"
   }
 }
