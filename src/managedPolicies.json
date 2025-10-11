@@ -899312,8 +899312,8 @@
   },
   "AIOpsOperatorAccess": {
     "arn": "arn:aws:iam::aws:policy/AIOpsOperatorAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2024-12-02T23:51:07.000Z",
@@ -899535,10 +899535,125 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2024-12-02T23:51:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AIOpsOperatorAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aiops:CreateInvestigation",
+                "aiops:CreateInvestigationEvent",
+                "aiops:CreateInvestigationResource",
+                "aiops:DeleteInvestigation",
+                "aiops:Get*",
+                "aiops:List*",
+                "aiops:UpdateInvestigation",
+                "aiops:UpdateInvestigationEvent",
+                "aiops:ValidateInvestigationGroup",
+                "aiops:PutFact",
+                "aiops:UpdateReport",
+                "aiops:GenerateReport",
+                "aiops:CreateReport"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SSOManagementAccess",
+              "Effect": "Allow",
+              "Action": [
+                "identitystore:DescribeUser",
+                "sso:DescribeInstance",
+                "sso-directory:DescribeUsers"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSTSContextSetting",
+              "Effect": "Allow",
+              "Action": [
+                "sts:SetContext"
+              ],
+              "Resource": "arn:aws:sts::*:self"
+            },
+            {
+              "Sid": "SSMSettingServiceIntegration",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetServiceSetting"
+              ],
+              "Resource": "arn:aws:ssm:*:*:servicesetting/integrations/*"
+            },
+            {
+              "Sid": "SSMIntegrationTagAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:AddTagsToResource",
+                "ssm:CreateOpsItem"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/Integration": [
+                    "CloudWatch"
+                  ]
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": "Integration"
+                }
+              }
+            },
+            {
+              "Sid": "SSMOpsItemIntegration",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DeleteOpsItem",
+                "ssm:UpdateOpsItem"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/Integration": [
+                    "CloudWatch"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "SSMTagOperation",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:AddTagsToResource"
+              ],
+              "Resource": "arn:aws:ssm:*:*:opsitem/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/Integration": [
+                    "CloudWatch"
+                  ]
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": "Integration"
+                }
+              }
+            },
+            {
+              "Sid": "SSMOpsSummaryIntegration",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetOpsSummary"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-12-02T23:51:07.000Z",
-    "lastUpdatedDate": "2025-06-24T00:52:06.000Z"
+    "lastUpdatedDate": "2025-10-10T21:49:07.000Z"
   },
   "AuroraDsqlServiceLinkedRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AuroraDsqlServiceLinkedRolePolicy",
@@ -915296,5 +915411,77 @@
     },
     "createdDate": "2025-10-09T22:04:07.000Z",
     "lastUpdatedDate": "2025-10-09T22:04:07.000Z"
+  },
+  "AIOpsAssistantIncidentReportPolicy": {
+    "arn": "arn:aws:iam::aws:policy/AIOpsAssistantIncidentReportPolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-10-10T22:04:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Statement1",
+              "Effect": "Allow",
+              "Action": [
+                "aiops:PutFact",
+                "aiops:UpdateReport",
+                "aiops:GetReport",
+                "aiops:GenerateReport",
+                "aiops:CreateReport",
+                "aiops:GetFact",
+                "aiops:ListFacts",
+                "aiops:GetFactVersions",
+                "aiops:GetInvestigation",
+                "aiops:ListInvestigationEvents",
+                "aiops:GetInvestigationEvent"
+              ],
+              "Resource": [
+                "arn:aws:aiops:*:*:investigation-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalAccount": [
+                    "${aws:ResourceAccount}"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-10-10T22:04:07.000Z",
+    "lastUpdatedDate": "2025-10-10T22:04:07.000Z"
+  },
+  "BedrockAgentCoreRuntimeIdentityServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/BedrockAgentCoreRuntimeIdentityServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-10-11T01:04:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": {
+            "Sid": "AllowWorkloadIdentityAccess",
+            "Effect": "Allow",
+            "Action": [
+              "bedrock-agentcore:GetWorkloadAccessToken",
+              "bedrock-agentcore:GetWorkloadAccessTokenForJWT",
+              "bedrock-agentcore:GetWorkloadAccessTokenForUserId"
+            ],
+            "Resource": [
+              "arn:aws:bedrock-agentcore:*:*:workload-identity-directory/default",
+              "arn:aws:bedrock-agentcore:*:*:workload-identity-directory/default/workload-identity/*"
+            ]
+          }
+        }
+      }
+    },
+    "createdDate": "2025-10-11T01:04:08.000Z",
+    "lastUpdatedDate": "2025-10-11T01:04:08.000Z"
   }
 }
