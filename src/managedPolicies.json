@@ -628328,8 +628328,8 @@
   },
   "AmazonEKSConnectorServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonEKSConnectorServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2021-09-04T20:31:08.000Z",
@@ -628407,10 +628407,97 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2021-09-04T20:31:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AccessSSMService",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CreateActivation",
+                "ssm:DescribeInstanceInformation",
+                "ssm:DeleteActivation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConnectorAgentStartSession",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartSession"
+              ],
+              "Resource": [
+                "arn:aws:eks:*:*:cluster/*",
+                "arn:aws:ssm:*::document/AmazonEKS-ExecuteNonInteractiveCommand"
+              ]
+            },
+            {
+              "Sid": "ConnectorAgentDeregister",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DeregisterManagedInstance"
+              ],
+              "Resource": [
+                "arn:aws:eks:*:*:cluster/*"
+              ]
+            },
+            {
+              "Sid": "PassAnyRoleToSsm",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "ssm.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "PutManagedEventRule",
+              "Effect": "Allow",
+              "Action": "events:PutRule",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "events:ManagedBy": "eks-connector.amazonaws.com"
+                },
+                "ForAllValues:StringEquals": {
+                  "events:source": "aws.ssm"
+                }
+              }
+            },
+            {
+              "Sid": "PutManagedEventTarget",
+              "Effect": "Allow",
+              "Action": "events:PutTargets",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "events:ManagedBy": "eks-connector.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "OpenDataChannel",
+              "Effect": "Allow",
+              "Action": [
+                "ssmmessages:OpenDataChannel"
+              ],
+              "Resource": "arn:aws:ssm:*:*:session/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-09-04T20:31:08.000Z",
-    "lastUpdatedDate": "2021-09-04T20:31:08.000Z"
+    "lastUpdatedDate": "2025-10-15T22:34:07.000Z"
   },
   "KafkaConnectServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/KafkaConnectServiceRolePolicy",
@@ -680621,8 +680708,8 @@
   },
   "AWSIoTFleetwiseServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSIoTFleetwiseServiceRolePolicy",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2022-09-21T23:27:48.000Z",
@@ -680645,10 +680732,33 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2022-09-21T23:27:48.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/IoTFleetWise",
+                    "AWS/Usage"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-09-21T23:27:48.000Z",
-    "lastUpdatedDate": "2022-09-21T23:27:48.000Z"
+    "lastUpdatedDate": "2025-10-16T04:04:07.000Z"
   },
   "AWSSupportPlansReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSSupportPlansReadOnlyAccess",
@@ -746488,8 +746598,8 @@
   },
   "AmazonTimestreamInfluxDBFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonTimestreamInfluxDBFullAccess",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2024-03-14T22:53:22.000Z",
@@ -746848,10 +746958,116 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2024-03-14T22:53:22.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "TimestreamInfluxDBStatement",
+              "Effect": "Allow",
+              "Action": [
+                "timestream-influxdb:CreateDbParameterGroup",
+                "timestream-influxdb:GetDbParameterGroup",
+                "timestream-influxdb:ListDbParameterGroups",
+                "timestream-influxdb:CreateDbInstance",
+                "timestream-influxdb:DeleteDbInstance",
+                "timestream-influxdb:GetDbInstance",
+                "timestream-influxdb:ListDbInstances",
+                "timestream-influxdb:TagResource",
+                "timestream-influxdb:UntagResource",
+                "timestream-influxdb:ListTagsForResource",
+                "timestream-influxdb:UpdateDbInstance",
+                "timestream-influxdb:CreateDbCluster",
+                "timestream-influxdb:GetDbCluster",
+                "timestream-influxdb:UpdateDbCluster",
+                "timestream-influxdb:DeleteDbCluster",
+                "timestream-influxdb:ListDbClusters",
+                "timestream-influxdb:ListDbInstancesForCluster"
+              ],
+              "Resource": "arn:aws:timestream-influxdb:*:*:*"
+            },
+            {
+              "Sid": "ServiceLinkedRoleStatement",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/timestream-influxdb.amazonaws.com/AWSServiceRoleForTimestreamInfluxDB",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "timestream-influxdb.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "NetworkValidationStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeRouteTables"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateEniInSubnetStatement",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BucketValidationStatement",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketPolicy"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*"
+              ]
+            },
+            {
+              "Sid": "MPViewAccessStatement",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ViewSubscriptions"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "MPSubscriptionAccessStatement",
+              "Effect": "Allow",
+              "Action": "aws-marketplace:Subscribe",
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws-marketplace:ProductId": [
+                    "prod-xcc5llpq4vlbc",
+                    "prod-rjppt7huo35fm"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-03-14T22:53:22.000Z",
-    "lastUpdatedDate": "2025-04-17T18:22:07.000Z"
+    "lastUpdatedDate": "2025-10-15T21:19:07.000Z"
   },
   "AWSEC2VssSnapshotPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSEC2VssSnapshotPolicy",
@@ -916895,5 +917111,58 @@
     },
     "createdDate": "2025-10-11T01:04:08.000Z",
     "lastUpdatedDate": "2025-10-11T01:04:08.000Z"
+  },
+  "DynamoDBGlobalTableSettingsManagementServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/DynamoDBGlobalTableSettingsManagementServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2025-10-15T17:34:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DynamoDBActionsNeededToReplicateSettings",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:RegisterScalableTarget",
+                "application-autoscaling:DescribeScalableTargets",
+                "application-autoscaling:PutScalingPolicy",
+                "application-autoscaling:DescribeScalingPolicies"
+              ],
+              "Resource": [
+                "arn:aws:application-autoscaling:*:*:scalable-target/*",
+                "arn:aws:autoscaling:*:*:scalingPolicy:*:resource/dynamodb/table/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "application-autoscaling:service-namespace": [
+                    "dynamodb"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DynamoDBReplicationServiceRolePolicy",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "dynamodb.application-autoscaling.amazonaws.com"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2025-10-15T17:34:07.000Z",
+    "lastUpdatedDate": "2025-10-15T17:34:07.000Z"
   }
 }
